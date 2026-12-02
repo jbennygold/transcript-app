@@ -1,4 +1,4 @@
-// Auto-generated - do not edit - 342 episodes - updated 2026-12-01
+// Auto-generated - do not edit - 342 episodes - updated 2026-12-02
 import { EpisodeMetadata } from '@/types/episode-metadata';
 export const episodeMetadata: EpisodeMetadata[] = [
   {
@@ -16439,7 +16439,7 @@ export const episodeMetadata: EpisodeMetadata[] = [
     "tildaJason": "N/A",
     "tildaGuest": null,
     "tildaCorey": null,
-    "showLink": "",
+    "showLink": "https://www.patreon.com/EscapeHatch/posts/bloodsport-1988-176872743",
     "artworkLink": "https://i.scdn.co/image/ab6765630000ba8a084ffca8d309b8036966898e",
     "letterboxdLink": "https://letterboxd.com/film/bloodsport/",
     "imdbLink": "https://www.imdb.com/title/tt0092675/",
