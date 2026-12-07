@@ -16492,6 +16492,34 @@ export const episodeMetadata: EpisodeMetadata[] = [
     "showLink": "",
     "artworkLink": "",
     "letterboxdLink": "",
-    "imdbLink": ""
+    "imdbLink": "",
+    "tmdbId": 75612,
+    "tmdbPosterPath": "/eO3r38fwnhb58M1YgcjQBd3VNcp.jpg",
+    "genres": [
+      "Action",
+      "Science Fiction",
+      "Adventure",
+      "Mystery"
+    ],
+    "directors": [
+      "Joseph Kosinski"
+    ],
+    "cinematographers": [
+      "Claudio Miranda"
+    ],
+    "cast": [
+      "Tom Cruise",
+      "Morgan Freeman",
+      "Olga Kurylenko",
+      "Andrea Riseborough",
+      "Nikolaj Coster-Waldau",
+      "Melissa Leo",
+      "Zoë Bell",
+      "Abigail Lowe"
+    ],
+    "composers": [
+      "Joseph Trapanese",
+      "Anthony Gonzalez"
+    ]
   }
 ];
