@@ -1,4 +1,4 @@
-// Auto-generated - do not edit - 342 episodes - updated 2026-12-06
+// Auto-generated - do not edit - 343 episodes - updated 2026-12-07
 import { EpisodeMetadata } from '@/types/episode-metadata';
 export const episodeMetadata: EpisodeMetadata[] = [
   {
@@ -16468,5 +16468,30 @@ export const episodeMetadata: EpisodeMetadata[] = [
     "composers": [
       "Paul Hertzog"
     ]
+  },
+  {
+    "pod": "EH",
+    "season": 9,
+    "episode": 332,
+    "film": "Oblivion (2013)",
+    "filmYear": 2013,
+    "releaseDate": "12/5/2026",
+    "length": "1:51:08",
+    "reviewer": "",
+    "guest": "Jordan Hoffman",
+    "mmmCount": 0,
+    "thatsGreatCount": 0,
+    "notableMoments": "",
+    "hFlex": "N/A",
+    "jFlex": "N/A",
+    "kevsQuestion": "N/A",
+    "tildaH": "N/A",
+    "tildaJason": "N/A",
+    "tildaGuest": null,
+    "tildaCorey": null,
+    "showLink": "",
+    "artworkLink": "",
+    "letterboxdLink": "",
+    "imdbLink": ""
   }
 ];
