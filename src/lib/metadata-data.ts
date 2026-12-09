@@ -1,4 +1,4 @@
-// Auto-generated - do not edit - 343 episodes - updated 2026-12-08
+// Auto-generated - do not edit - 343 episodes - updated 2026-12-09
 import { EpisodeMetadata } from '@/types/episode-metadata';
 export const episodeMetadata: EpisodeMetadata[] = [
   {
@@ -16490,7 +16490,7 @@ export const episodeMetadata: EpisodeMetadata[] = [
     "tildaGuest": null,
     "tildaCorey": null,
     "showLink": "https://www.patreon.com/EscapeHatch/posts/oblivion-2013-177441213",
-    "artworkLink": "",
+    "artworkLink": "https://i.scdn.co/image/ab6765630000ba8add104f1ce3e6877e489bbc7d",
     "letterboxdLink": "https://letterboxd.com/film/oblivion/",
     "imdbLink": "https://www.imdb.com/title/tt1483013/",
     "tmdbId": 75612,
