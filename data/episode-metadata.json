@@ -16543,6 +16543,34 @@
     "showLink": "https://www.patreon.com/EscapeHatch/posts/iron-giant-1999-177860977",
     "artworkLink": "https://i.scdn.co/image/ab6765630000ba8a9ab01fee24954fa6da19c17a",
     "letterboxdLink": "https://letterboxd.com/film/the-iron-giant/",
-    "imdbLink": "https://www.imdb.com/title/tt0129167/"
+    "imdbLink": "https://www.imdb.com/title/tt0129167/",
+    "tmdbId": 10386,
+    "tmdbPosterPath": "/k1Cv5CHJvqGWK1xJDUJz8DojFEy.jpg",
+    "genres": [
+      "Animation",
+      "Drama",
+      "Family",
+      "Science Fiction",
+      "Adventure"
+    ],
+    "directors": [
+      "Brad Bird"
+    ],
+    "cinematographers": [
+      "Steven Wilzbach"
+    ],
+    "cast": [
+      "Jennifer Aniston",
+      "Harry Connick Jr.",
+      "Vin Diesel",
+      "James Gammon",
+      "Cloris Leachman",
+      "Christopher McDonald",
+      "John Mahoney",
+      "Eli Marienthal"
+    ],
+    "composers": [
+      "Michael Kamen"
+    ]
   }
 ]
