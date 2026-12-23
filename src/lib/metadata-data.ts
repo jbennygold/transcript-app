@@ -1,4 +1,4 @@
-// Auto-generated - do not edit - 344 episodes - updated 2026-12-22
+// Auto-generated - do not edit - 345 episodes - updated 2026-12-23
 import { EpisodeMetadata } from '@/types/episode-metadata';
 export const episodeMetadata: EpisodeMetadata[] = [
   {
@@ -16574,5 +16574,30 @@ export const episodeMetadata: EpisodeMetadata[] = [
     "composers": [
       "Michael Kamen"
     ]
+  },
+  {
+    "pod": "EH",
+    "season": 9,
+    "episode": 334,
+    "film": "Dune: Part Three (2026)",
+    "filmYear": 2026,
+    "releaseDate": "12/18/2026",
+    "length": "",
+    "reviewer": "",
+    "guest": null,
+    "mmmCount": 0,
+    "thatsGreatCount": 0,
+    "notableMoments": "",
+    "hFlex": "N/A",
+    "jFlex": "N/A",
+    "kevsQuestion": "N/A",
+    "tildaH": "N/A",
+    "tildaJason": "N/A",
+    "tildaGuest": null,
+    "tildaCorey": null,
+    "showLink": "",
+    "artworkLink": "",
+    "letterboxdLink": "",
+    "imdbLink": ""
   }
 ];
