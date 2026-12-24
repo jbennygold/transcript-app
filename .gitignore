@@ -65,3 +65,6 @@ transcribed-episodes.txt
 unresolved-episodes.json
 
 .env*.local
+
+# Editor backup of .env.local
+.env.local.save
