@@ -1,4 +1,4 @@
-// Auto-generated - do not edit - 345 episodes - updated 2026-12-23
+// Auto-generated - do not edit - 345 episodes - updated 2026-12-24
 import { EpisodeMetadata } from '@/types/episode-metadata';
 export const episodeMetadata: EpisodeMetadata[] = [
   {
@@ -16582,7 +16582,7 @@ export const episodeMetadata: EpisodeMetadata[] = [
     "film": "Dune: Part Three (2026)",
     "filmYear": 2026,
     "releaseDate": "12/18/2026",
-    "length": "",
+    "length": "1:53:17",
     "reviewer": "",
     "guest": null,
     "mmmCount": 0,
@@ -16596,8 +16596,8 @@ export const episodeMetadata: EpisodeMetadata[] = [
     "tildaGuest": null,
     "tildaCorey": null,
     "showLink": "",
-    "artworkLink": "",
-    "letterboxdLink": "",
-    "imdbLink": ""
+    "artworkLink": "https://i.scdn.co/image/ab6765630000ba8a0fa0b0666a613cee3e82710d",
+    "letterboxdLink": "https://letterboxd.com/film/dune-part-three/",
+    "imdbLink": "https://www.imdb.com/title/tt31378509/"
   }
 ];
