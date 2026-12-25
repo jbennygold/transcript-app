@@ -144,7 +144,7 @@ export default async function SharePage({ params }: PageProps) {
           </div>
 
           <h1 className="text-2xl font-bold text-gray-900 mb-6">
-            "{share.query}"
+            &quot;{share.query}&quot;
           </h1>
 
           <MarkdownContent content={share.answer} sources={share.sources?.transcripts} />

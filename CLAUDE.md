@@ -21,6 +21,7 @@ Run these for every change. They need no API keys:
 ```bash
 npm test                      # every file in the test:* scripts, in one parallel run
 npx tsc --noEmit
+npm run lint                  # must have no errors; the existing warnings are known
 npm run regression:queries    # the only check CI runs
 npm run regression:routing
 ```
@@ -30,8 +31,6 @@ Then, depending on what changed:
 - **Retrieval or ranking:** `npm run regression:retrieval`. Uses `.env.local` and calls paid APIs.
 - **Answers, prompts or agent search:** with the dev server running, `npm run eval -- --tag <tag>` or `-- --name "<case>"`. Ask before running the full eval; it is slow and costs money.
 - **UI:** open the page in the dev server and check it.
-
-`npm run lint` doesn't work: it calls `next lint`, which Next 16 removed.
 
 New tests: add the file to one of the `test:*` scripts, or `npm test` won't run it. These existing tests aren't in any script, so run them directly when you touch their modules: `query-classifier`, `routing-policy`, `sheet-snapshot`, `sse-heartbeat`, `transcript-list`, `trivia` (all `src/lib/*.test.ts`):
 
