@@ -247,7 +247,7 @@ const AGENT_TOOLS: Anthropic.Tool[] = [
 async function executeToolCall(
   toolName: string,
   toolInput: Record<string, unknown>,
-): Promise<{ result: string; sources: TranscriptSource[] }> {
+): Promise<{ result: string; sources: TranscriptSource[]; readTranscript?: boolean }> {
   const sources: TranscriptSource[] = [];
 
   switch (toolName) {
@@ -287,7 +287,7 @@ async function executeToolCall(
       if (!text) {
         return { result: `Episode ${epNum} not found.`, sources: [] };
       }
-      return { result: text, sources: [] };
+      return { result: text, sources: [], readTranscript: true };
     }
 
     case 'search_episodes': {
@@ -404,6 +404,8 @@ export async function runAgentSearch(
   let toolCallCount = 0;
   let toolErrorCount = 0;
   let transcriptCharsUsed = 0;
+  // A full transcript is strong evidence even though it adds no sources.
+  let hasReadTranscript = false;
   let fallbackReason: AgentSearchResult['fallbackReason'] = null;
   const startTime = Date.now();
 
@@ -471,7 +473,7 @@ export async function runAgentSearch(
       const sources = Array.from(collectedSources.values());
 
       // Check weak evidence
-      if (sources.length < AGENT_WEAK_EVIDENCE_THRESHOLD) {
+      if (sources.length < AGENT_WEAK_EVIDENCE_THRESHOLD && !hasReadTranscript) {
         fallbackReason = 'weak_evidence';
       }
 
@@ -512,10 +514,12 @@ export async function runAgentSearch(
       onProgress?.(`Using ${toolUse.name}...`);
 
       try {
-        const { result, sources } = await executeToolCall(
+        const { result, sources, readTranscript } = await executeToolCall(
           toolUse.name,
           toolUse.input as Record<string, unknown>,
         );
+
+        if (readTranscript) hasReadTranscript = true;
 
         // Deduplicate and collect sources
         for (const source of sources) {
@@ -578,7 +582,7 @@ export async function runAgentSearch(
     );
 
     const sources = Array.from(collectedSources.values());
-    if (sources.length < AGENT_WEAK_EVIDENCE_THRESHOLD && !fallbackReason) {
+    if (sources.length < AGENT_WEAK_EVIDENCE_THRESHOLD && !hasReadTranscript && !fallbackReason) {
       fallbackReason = 'weak_evidence';
     }
 
