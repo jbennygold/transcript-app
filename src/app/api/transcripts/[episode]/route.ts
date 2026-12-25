@@ -5,7 +5,6 @@ import { Transcript } from '@/types/transcript';
 import {
   loadTranscript as loadBlobTranscript,
   saveTranscript as saveBlobTranscript,
-  deleteTranscript as deleteBlobTranscript,
   loadRawTranscript,
 } from '@/lib/blob-storage';
 import { parseEpisodeParam } from '@/lib/episode-format';
@@ -95,63 +94,39 @@ export async function DELETE(
     return NextResponse.json({ error: 'Invalid episode number' }, { status: 400 });
   }
 
-  // Try to restore from raw (unmapped) transcript
-  const rawTranscript = await loadRawTranscript(episodeNumber);
-  if (rawTranscript) {
-    // Overwrite the mapped transcript with the raw one
-    await saveBlobTranscript(rawTranscript);
-
-    // Also overwrite filesystem if writable (local dev)
-    const filePath = path.join(process.cwd(), 'transcripts', `episode_${episodeNumber}.json`);
-    try {
-      fs.writeFileSync(filePath, JSON.stringify(rawTranscript, null, 2), 'utf-8');
-    } catch {
-      // Read-only filesystem (production) — fine, Blob is the source of truth
-    }
-
-    return NextResponse.json({
-      success: true,
-      episode: episodeNumber,
-      action: 'restored_raw',
-      speakers: Array.from(new Set(rawTranscript.dialogues.map(d => d.name))),
-    });
-  }
-
-  // No raw transcript available — fall back to full delete
-  const deleted: string[] = [];
-  const errors: string[] = [];
-
-  const filePath = path.join(process.cwd(), 'transcripts', `episode_${episodeNumber}.json`);
-  if (fs.existsSync(filePath)) {
-    try {
-      fs.unlinkSync(filePath);
-      deleted.push('filesystem');
-    } catch (err) {
-      errors.push(`filesystem: ${err instanceof Error ? err.message : 'unknown error'}`);
-    }
-  }
-
+  // Restore from the raw (unmapped) transcript. Never delete here: without a
+  // raw copy, the mapped transcript may be the only one left.
+  let rawTranscript: Transcript | null;
   try {
-    const success = await deleteBlobTranscript(episodeNumber);
-    if (success) {
-      deleted.push('blob');
-    }
-  } catch (err) {
-    errors.push(`blob: ${err instanceof Error ? err.message : 'unknown error'}`);
+    rawTranscript = await loadRawTranscript(episodeNumber);
+    if (rawTranscript) await saveBlobTranscript(rawTranscript);
+  } catch (error) {
+    console.error('Failed to reset transcript:', error);
+    return NextResponse.json(
+      { error: 'Could not restore the original transcript. Try again.' },
+      { status: 502 }
+    );
   }
 
-  if (deleted.length === 0 && errors.length === 0) {
+  if (!rawTranscript) {
     return NextResponse.json(
-      { message: 'No transcript found to delete', episode: episodeNumber },
+      { error: 'No original transcript is saved for this episode, so it cannot be reset. Nothing was changed.' },
       { status: 404 }
     );
+  }
+
+  // Also overwrite filesystem if writable (local dev)
+  const filePath = path.join(process.cwd(), 'transcripts', `episode_${episodeNumber}.json`);
+  try {
+    fs.writeFileSync(filePath, JSON.stringify(rawTranscript, null, 2), 'utf-8');
+  } catch {
+    // Read-only filesystem (production) — fine, Blob is the source of truth
   }
 
   return NextResponse.json({
     success: true,
     episode: episodeNumber,
-    action: 'deleted',
-    deleted,
-    errors: errors.length > 0 ? errors : undefined,
+    action: 'restored_raw',
+    speakers: Array.from(new Set(rawTranscript.dialogues.map(d => d.name))),
   });
 }

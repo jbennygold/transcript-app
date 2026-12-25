@@ -220,20 +220,20 @@ export async function saveRawTranscript(transcript: Transcript): Promise<string 
 }
 
 /**
- * Load the raw (unmapped) transcript from Blob storage
+ * Load the raw (unmapped) transcript from Blob storage.
+ * Returns null only when no raw copy exists. Throws if one exists but can't be
+ * read in full, so callers can't mistake a failed read for a missing copy.
  */
 export async function loadRawTranscript(episodeNumber: number | string): Promise<Transcript | null> {
   const pathname = `${RAW_TRANSCRIPT_PREFIX}episode_${episodeNumber}.json`;
 
-  try {
-    const blobs = await list({ prefix: pathname });
-    const match = blobs.blobs.find(b => b.pathname === pathname);
-    if (!match) return null;
+  const blobs = await list({ prefix: pathname });
+  const match = blobs.blobs.find(b => b.pathname === pathname);
+  if (!match) return null;
 
-    return (await fetchBlobJson<Transcript>(match.url, match.size))?.data ?? null;
-  } catch {
-    return null;
-  }
+  const result = await fetchBlobJson<Transcript>(match.url, match.size);
+  if (!result?.fresh) throw new Error(`Could not read ${pathname}`);
+  return result.data;
 }
 
 /**

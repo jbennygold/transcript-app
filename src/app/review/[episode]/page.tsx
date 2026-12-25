@@ -1,7 +1,7 @@
 'use client';
 
 import { useEffect, useState, useCallback, useMemo } from 'react';
-import { useParams, useRouter } from 'next/navigation';
+import { useParams } from 'next/navigation';
 import Link from 'next/link';
 import { Transcript, DialogueEntry } from '@/types/transcript';
 import { useAudioSync } from '@/hooks/useAudioSync';
@@ -20,7 +20,6 @@ export default function EditorPage() {
 
 function Editor({ auth }: { auth: string }) {
   const { episode } = useParams<{ episode: string }>();
-  const router = useRouter();
   const [transcriptMeta, setTranscriptMeta] = useState<Omit<Transcript, 'dialogues'> | null>(null);
   const {
     state: dialogues,
@@ -211,16 +210,15 @@ function Editor({ auth }: { auth: string }) {
         method: 'DELETE',
         headers: { Authorization: `Bearer ${auth}` },
       });
-      if (!response.ok) throw new Error('Failed to reset episode');
-      const data = await response.json();
-      if (data.action === 'restored_raw') {
-        // Reload the restored raw transcript
-        window.location.reload();
-      } else {
-        router.push('/review');
+      if (!response.ok) {
+        const data = await response.json().catch(() => null);
+        throw new Error(data?.error || 'Failed to reset episode');
       }
+      // Reload the restored raw transcript
+      window.location.reload();
     } catch (err) {
-      setError(err instanceof Error ? err.message : 'Failed to reset');
+      // Not setError: that replaces the editor and would drop unsaved edits
+      window.alert(err instanceof Error ? err.message : 'Failed to reset');
       setResetting(false);
     }
   };
