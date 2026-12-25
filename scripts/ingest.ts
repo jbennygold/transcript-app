@@ -4,7 +4,7 @@ import * as crypto from 'crypto';
 import OpenAI from 'openai';
 import * as dotenv from 'dotenv';
 import { list, put } from '@vercel/blob';
-import { fetchBlobJson, MUTABLE_BLOB_CACHE_MAX_AGE } from '../src/lib/blob-storage';
+import { fetchBlobJson, listBlobTranscripts, MUTABLE_BLOB_CACHE_MAX_AGE } from '../src/lib/blob-storage';
 import { parseEpisodeParam, type EpisodeId } from '../src/lib/episode-format';
 import Anthropic from '@anthropic-ai/sdk';
 import { CostTracker } from '../src/lib/llm-cost';
@@ -1041,37 +1041,20 @@ async function generateEmbeddings(texts: string[]): Promise<number[][]> {
   return embeddings;
 }
 
+// Throws rather than skipping a transcript it can't read: the ingest would
+// otherwise replace the live index with one that is missing that episode.
 async function loadBlobTranscripts(): Promise<{ name: string; transcript: Transcript }[]> {
-  const results: { name: string; transcript: Transcript }[] = [];
-
   if (!process.env.BLOB_READ_WRITE_TOKEN) {
     console.log('BLOB_READ_WRITE_TOKEN not set, skipping Blob storage');
-    return results;
+    return [];
   }
 
-  try {
-    const blobs = await list({ prefix: 'transcripts/' });
-
-    for (const blob of blobs.blobs) {
-      if (blob.pathname.endsWith('.json')) {
-        try {
-          const response = await fetch(blob.url);
-          if (response.ok) {
-            const transcript: Transcript = await response.json();
-            results.push({
-              name: blob.pathname.replace('transcripts/', ''),
-              transcript,
-            });
-          }
-        } catch (err) {
-          console.warn(`  Warning: Could not load ${blob.pathname}:`, err);
-        }
-      }
-    }
-  } catch (err) {
-    console.warn('Warning: Could not access Blob storage:', err);
+  const results: { name: string; transcript: Transcript }[] = [];
+  for (const { url, pathname, size, uploadedAt } of await listBlobTranscripts()) {
+    const loaded = await fetchBlobJson<Transcript>(url, size, 'patient', uploadedAt);
+    if (!loaded?.fresh) throw new Error(`Could not read a current copy of ${pathname}`);
+    results.push({ name: path.basename(pathname), transcript: loaded.data });
   }
-
   return results;
 }
 
@@ -1106,9 +1089,7 @@ async function getBlobTranscriptFingerprint(): Promise<{ hash: string; count: nu
   }
 
   try {
-    const blobs = await list({ prefix: 'transcripts/' });
-    const entries = blobs.blobs
-      .filter((blob) => blob.pathname.endsWith('.json'))
+    const entries = (await listBlobTranscripts())
       .map((blob) => ({
         pathname: blob.pathname,
         size: blob.size,

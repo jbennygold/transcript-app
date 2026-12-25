@@ -10,13 +10,12 @@
 
 import * as fs from 'fs';
 import * as path from 'path';
-import { list } from '@vercel/blob';
 import * as dotenv from 'dotenv';
+import { listBlobTranscripts } from '../src/lib/blob-storage';
 
 dotenv.config({ path: '.env.local' });
 
 const TRANSCRIPTS_DIR = './transcripts';
-const TRANSCRIPT_PREFIX = 'transcripts/';
 
 async function main() {
   const dryRun = process.argv.includes('--dry-run');
@@ -33,8 +32,7 @@ async function main() {
   console.log(`Local transcripts: ${localFiles.size}`);
 
   // List all blob transcripts
-  const blobResult = await list({ prefix: TRANSCRIPT_PREFIX });
-  const blobTranscripts = blobResult.blobs.filter(b => b.pathname.endsWith('.json'));
+  const blobTranscripts = await listBlobTranscripts();
   console.log(`Blob transcripts: ${blobTranscripts.length}`);
 
   // Find missing locally
