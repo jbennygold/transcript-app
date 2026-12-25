@@ -4,6 +4,7 @@ import { useEffect, useState, useCallback, useMemo } from 'react';
 import { useParams } from 'next/navigation';
 import Link from 'next/link';
 import { Transcript, DialogueEntry } from '@/types/transcript';
+import { fetchTranscript } from '@/lib/fetch-transcript';
 import { useAudioSync } from '@/hooks/useAudioSync';
 import { useUndoRedo } from '@/hooks/useUndoRedo';
 import AudioPlayer from '@/components/AudioPlayer';
@@ -32,6 +33,7 @@ function Editor({ auth }: { auth: string }) {
   } = useUndoRedo<DialogueEntry[]>([]);
   const [hasUnsavedChanges, setHasUnsavedChanges] = useState(false);
   const [loading, setLoading] = useState(true);
+  const [waitingForLatest, setWaitingForLatest] = useState(false);
   const [saving, setSaving] = useState(false);
   const [publishing, setPublishing] = useState(false);
   const [publishStatus, setPublishStatus] = useState<'idle' | 'success' | 'error'>('idle');
@@ -69,11 +71,13 @@ function Editor({ auth }: { auth: string }) {
   }, []);
 
   useEffect(() => {
-    async function fetchTranscript() {
+    const controller = new AbortController();
+    async function loadEpisode() {
       try {
-        const response = await fetch(`/api/transcripts/${episode}`);
-        if (!response.ok) throw new Error('Failed to fetch transcript');
-        const data: Transcript = await response.json();
+        const data = await fetchTranscript(episode, {
+          onWait: () => setWaitingForLatest(true),
+          signal: controller.signal,
+        });
         const { dialogues: loadedDialogues, ...meta } = data;
         setTranscriptMeta(meta);
         resetDialogues(loadedDialogues);
@@ -109,12 +113,17 @@ function Editor({ auth }: { auth: string }) {
           // Failed to fetch guest, continue without it
         }
       } catch (err) {
+        if (controller.signal.aborted) return;
         setError(err instanceof Error ? err.message : 'Unknown error');
       } finally {
-        setLoading(false);
+        if (!controller.signal.aborted) {
+          setLoading(false);
+          setWaitingForLatest(false);
+        }
       }
     }
-    fetchTranscript();
+    loadEpisode();
+    return () => controller.abort();
   }, [episode]);
 
   const handleSpeakerChange = useCallback((index: number, speaker: string) => {
@@ -339,8 +348,11 @@ function Editor({ auth }: { auth: string }) {
 
   if (loading) {
     return (
-      <main className="min-h-screen p-8 flex justify-center items-center">
+      <main className="min-h-screen p-8 flex flex-col gap-4 justify-center items-center">
         <div className="animate-spin rounded-full h-8 w-8 border-b-2 border-gray-900"></div>
+        {waitingForLatest && (
+          <p className="text-gray-600">This transcript was just changed. Waiting for the latest version...</p>
+        )}
       </main>
     );
   }

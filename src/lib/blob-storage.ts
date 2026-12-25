@@ -176,6 +176,9 @@ export async function loadTranscriptChecked(
   }
 }
 
+/** The CDN is still serving a version from before the last save. Retrying soon works. */
+export class StaleTranscriptError extends Error {}
+
 /**
  * Load a transcript that will be edited and saved back. Returns null only when
  * none exists. Throws if one exists but a current copy can't be confirmed, so
@@ -191,7 +194,8 @@ export async function loadTranscriptForUpdate(
   if (!match) return null;
 
   const result = await fetchBlobJson<Transcript>(match.url, match.size, 'fast', new Date(match.uploadedAt));
-  if (!result?.fresh) throw new Error(`Could not read a current copy of ${pathname}`);
+  if (!result) throw new Error(`Could not read ${pathname}`);
+  if (!result.fresh) throw new StaleTranscriptError(`Could not read a current copy of ${pathname}`);
   return result.data;
 }
 

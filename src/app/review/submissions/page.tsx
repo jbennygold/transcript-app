@@ -6,6 +6,7 @@ import CleanupReview, { type CleanupDecision } from '@/components/CleanupReview'
 import type { CleanupChange } from '@/app/api/cleanup-transcript/route';
 import { resolveReportAnchor } from '@/lib/resolve-report-anchor';
 import type { Transcript } from '@/types/transcript';
+import { fetchTranscript } from '@/lib/fetch-transcript';
 
 interface SubmittedReport {
   id: string;
@@ -338,18 +339,15 @@ function EpisodeSubmissions({
   const [summary, setSummary] = useState<string | null>(null);
 
   useEffect(() => {
-    let cancelled = false;
-    fetch(`/api/transcripts/${episodeNumber}`)
-      .then((r) => (r.ok ? r.json() : Promise.reject(new Error('not found'))))
-      .then((t: Transcript) => {
-        if (!cancelled) setTranscript(t);
+    const controller = new AbortController();
+    fetchTranscript(String(episodeNumber), { signal: controller.signal })
+      .then((t) => {
+        if (!controller.signal.aborted) setTranscript(t);
       })
       .catch(() => {
-        if (!cancelled) setError('Could not load this episode’s transcript.');
+        if (!controller.signal.aborted) setError('Could not load this episode’s transcript.');
       });
-    return () => {
-      cancelled = true;
-    };
+    return () => controller.abort();
   }, [episodeNumber]);
 
   // Resolve each report against the current transcript (for DISPLAY only —

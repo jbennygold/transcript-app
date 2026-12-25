@@ -3,9 +3,10 @@ import fs from 'fs';
 import path from 'path';
 import { Transcript } from '@/types/transcript';
 import {
-  loadTranscript as loadBlobTranscript,
+  loadTranscriptForUpdate,
   saveTranscript as saveBlobTranscript,
   loadRawTranscript,
+  StaleTranscriptError,
 } from '@/lib/blob-storage';
 import { parseEpisodeParam } from '@/lib/episode-format';
 import { checkAuth } from '@/lib/podreview-auth';
@@ -19,7 +20,7 @@ export async function GET(
 
   if (episodeNumber !== null) {
     try {
-      const blobTranscript = await loadBlobTranscript(episodeNumber);
+      const blobTranscript = await loadTranscriptForUpdate(episodeNumber);
       if (blobTranscript) {
         return NextResponse.json(blobTranscript, {
           headers: {
@@ -27,8 +28,19 @@ export async function GET(
           },
         });
       }
-    } catch {
-      // Blob storage not available
+    } catch (error) {
+      // The editors save back what they load, so never hand them an old version.
+      if (error instanceof StaleTranscriptError) {
+        return NextResponse.json(
+          { error: 'The latest version of this transcript is not available yet. Try again in a minute.' },
+          { status: 503, headers: { 'Cache-Control': 'no-store' } }
+        );
+      }
+      console.error('Failed to load transcript:', error);
+      return NextResponse.json(
+        { error: 'Could not load the transcript. Try again.' },
+        { status: 502, headers: { 'Cache-Control': 'no-store' } }
+      );
     }
   }
 

@@ -7,6 +7,7 @@ import { upload } from '@vercel/blob/client';
 import { RequireReviewAuth } from '@/components/ReviewAuth';
 import SpeakerMapper from '@/components/SpeakerMapper';
 import type { Transcript, DialogueEntry } from '@/types/transcript';
+import { fetchTranscript } from '@/lib/fetch-transcript';
 
 type WorkflowStep = 'upload' | 'transcribing' | 'mapping' | 'preview' | 'saving';
 
@@ -99,11 +100,7 @@ function NewEpisodeContent({ auth }: { auth: string }) {
       const guestNamePromise = fetchGuestName(episodeNum);
 
       // Fetch transcript
-      const response = await fetch(`/api/transcripts/episode_${episodeNum}`);
-      if (!response.ok) {
-        throw new Error('Failed to load transcript');
-      }
-      const transcript = await response.json();
+      const transcript = await fetchTranscript(`episode_${episodeNum}`);
 
       await guestNamePromise;
 
@@ -333,7 +330,8 @@ function NewEpisodeContent({ auth }: { auth: string }) {
       for (let attempt = 0; attempt < 5; attempt++) {
         await new Promise(resolve => setTimeout(resolve, 500)); // Wait 500ms between attempts
         const verifyResponse = await fetch(`/api/transcripts/episode_${finalTranscript.episode_number}`);
-        if (verifyResponse.ok) {
+        // 503 means it's saved but the latest version isn't served yet; the review page waits for that.
+        if (verifyResponse.ok || verifyResponse.status === 503) {
           verified = true;
           break;
         }
