@@ -49,6 +49,16 @@ async function sleep(ms: number): Promise<void> {
   return new Promise((resolve) => setTimeout(resolve, ms));
 }
 
+// Throws on any API failure, so an outage or bad key isn't mistaken for "no match".
+async function tmdbGet<T>(endpoint: string, params = new URLSearchParams()): Promise<T> {
+  params.set('api_key', TMDB_API_KEY!);
+  const response = await fetch(`${TMDB_BASE_URL}${endpoint}?${params}`);
+  if (!response.ok) {
+    throw new Error(`TMDB ${endpoint} failed: ${response.status}`);
+  }
+  return response.json();
+}
+
 async function searchMovie(title: string, year?: number | null): Promise<TMDBSearchResult | null> {
   // Clean up title - remove year suffix like "(1985)" and "Part 1/2"
   let cleanTitle = title
@@ -58,7 +68,6 @@ async function searchMovie(title: string, year?: number | null): Promise<TMDBSea
     .trim();
 
   const params = new URLSearchParams({
-    api_key: TMDB_API_KEY!,
     query: cleanTitle,
   });
 
@@ -66,58 +75,30 @@ async function searchMovie(title: string, year?: number | null): Promise<TMDBSea
     params.append('year', String(year));
   }
 
-  try {
-    const response = await fetch(`${TMDB_BASE_URL}/search/movie?${params}`);
-    if (!response.ok) {
-      console.error(`  TMDB search failed: ${response.status}`);
-      return null;
-    }
-
-    const data = await response.json();
-    if (data.results && data.results.length > 0) {
-      // Return the first result (most relevant)
-      return data.results[0];
-    }
-
-    // Try without year if no results
-    if (year) {
-      params.delete('year');
-      const retryResponse = await fetch(`${TMDB_BASE_URL}/search/movie?${params}`);
-      const retryData = await retryResponse.json();
-      if (retryData.results && retryData.results.length > 0) {
-        return retryData.results[0];
-      }
-    }
-
-    return null;
-  } catch (error) {
-    console.error(`  TMDB search error: ${error}`);
-    return null;
+  const data = await tmdbGet<{ results?: TMDBSearchResult[] }>('/search/movie', params);
+  if (data.results && data.results.length > 0) {
+    // Return the first result (most relevant)
+    return data.results[0];
   }
+
+  // Try without year if no results
+  if (year) {
+    params.delete('year');
+    const retryData = await tmdbGet<{ results?: TMDBSearchResult[] }>('/search/movie', params);
+    if (retryData.results && retryData.results.length > 0) {
+      return retryData.results[0];
+    }
+  }
+
+  return null;
 }
 
-async function getMovieDetails(movieId: number): Promise<TMDBMovieDetails | null> {
-  try {
-    const response = await fetch(
-      `${TMDB_BASE_URL}/movie/${movieId}?api_key=${TMDB_API_KEY}`
-    );
-    if (!response.ok) return null;
-    return await response.json();
-  } catch {
-    return null;
-  }
+async function getMovieDetails(movieId: number): Promise<TMDBMovieDetails> {
+  return tmdbGet(`/movie/${movieId}`);
 }
 
-async function getMovieCredits(movieId: number): Promise<TMDBCredits | null> {
-  try {
-    const response = await fetch(
-      `${TMDB_BASE_URL}/movie/${movieId}/credits?api_key=${TMDB_API_KEY}`
-    );
-    if (!response.ok) return null;
-    return await response.json();
-  } catch {
-    return null;
-  }
+async function getMovieCredits(movieId: number): Promise<TMDBCredits> {
+  return tmdbGet(`/movie/${movieId}/credits`);
 }
 
 function extractDirectors(credits: TMDBCredits): string[] {
@@ -264,15 +245,21 @@ async function main() {
       continue;
     }
 
-    const enrichedEp = await enrichEpisode(episode);
-    enrichedEpisodes.push(enrichedEp);
+    try {
+      const enrichedEp = await enrichEpisode(episode);
+      enrichedEpisodes.push(enrichedEp);
 
-    if (enrichedEp.tmdbId) {
-      enriched++;
-    } else if (enrichedEp === episode) {
-      skipped++;
-    } else {
+      if (enrichedEp.tmdbId) {
+        enriched++;
+      } else {
+        skipped++;
+      }
+    } catch (error) {
+      // Leave it unenriched so the next run retries it.
+      console.error(`  ${error}`);
+      enrichedEpisodes.push(episode);
       failed++;
+      await sleep(RATE_LIMIT_DELAY);
     }
 
     console.log('');
@@ -301,9 +288,16 @@ async function main() {
   console.log('\n=== TMDB Enrichment Complete ===');
   console.log(`  Enriched: ${enriched}`);
   console.log(`  Already done: ${alreadyDone}`);
-  console.log(`  Skipped (non-film): ${skipped}`);
-  console.log(`  Failed (no match): ${failed}`);
+  console.log(`  Skipped (non-film or no match): ${skipped}`);
+  console.log(`  Failed (TMDB error): ${failed}`);
   console.log(`\nMetadata saved to ${metadataPath}`);
+
+  if (failed > 0) {
+    throw new Error(`${failed} episode(s) could not be enriched because of TMDB errors`);
+  }
 }
 
-main().catch(console.error);
+main().catch((err) => {
+  console.error(err);
+  process.exit(1);
+});

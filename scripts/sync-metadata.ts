@@ -401,14 +401,15 @@ function loadExistingMetadata(): Map<string, EpisodeMetadata> {
     return new Map();
   }
 
+  // An existing file that can't be read must stop the sync: carrying on with an
+  // empty map would overwrite it and drop all TMDB data.
   try {
     // Read the file and extract the JSON array
     const content = fs.readFileSync(metadataPath, 'utf-8');
     const match = content.match(/export const episodeMetadata[^=]*=\s*(\[[\s\S]*\]);?\s*$/);
 
     if (!match) {
-      console.warn('Could not parse existing metadata-data.ts');
-      return new Map();
+      throw new Error('Could not find the episodeMetadata array');
     }
 
     const episodes: EpisodeMetadata[] = JSON.parse(match[1]);
@@ -423,8 +424,7 @@ function loadExistingMetadata(): Map<string, EpisodeMetadata> {
     console.log(`Loaded ${map.size} existing episodes with TMDB data.`);
     return map;
   } catch (error) {
-    console.warn('Error loading existing metadata:', error);
-    return new Map();
+    throw new Error(`Could not load existing metadata from ${metadataPath}`, { cause: error });
   }
 }
 
@@ -657,4 +657,7 @@ async function main() {
   }
 }
 
-main().catch(console.error);
+main().catch((err) => {
+  console.error(err);
+  process.exit(1);
+});

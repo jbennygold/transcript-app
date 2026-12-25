@@ -25,6 +25,7 @@ jobs:
       - run: npm ci
 
       - name: Enrich metadata with TMDB
+        id: enrich
         env:
           TMDB_API_KEY: ${{ secrets.TMDB_API_KEY }}
         run: |
@@ -34,10 +35,14 @@ jobs:
           fi
           npm run enrich-tmdb
 
+      # A failed enrich still leaves any episodes it did enrich in place, so save
+      # those. The job itself stays red.
       - name: Regenerate legacy data/episode-metadata.json
+        if: success() || steps.enrich.outcome == 'failure'
         run: node --import tsx ./scripts/sync-legacy-metadata-json.ts
 
       - name: Commit and push enriched metadata
+        if: success() || steps.enrich.outcome == 'failure'
         run: |
           if git diff --quiet -- src/lib/metadata-data.ts data/episode-metadata.json; then
             echo "No TMDB enrichment changes to commit."
