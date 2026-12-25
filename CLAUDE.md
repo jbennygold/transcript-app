@@ -19,7 +19,7 @@ npm run dev      # http://localhost:3000, needs .env.local (keys listed in READM
 Run these for every change. They need no API keys:
 
 ```bash
-npm test                      # all six test:* scripts, stops at the first failure
+npm test                      # every file in the test:* scripts, in one parallel run
 npx tsc --noEmit
 npm run regression:queries    # the only check CI runs
 npm run regression:routing
