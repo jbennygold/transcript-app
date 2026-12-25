@@ -12,6 +12,8 @@ export interface BlobTranscriptInfo {
   uploadedAt: Date;
   /** Current byte size, for stale-edge detection in loadTranscriptByUrl(). */
   size: number;
+  /** Hash of the current content, for exact stale-edge detection in fetchBlobJson(). */
+  etag: string;
 }
 
 /**
@@ -64,14 +66,14 @@ const sleep = (ms: number) => new Promise(resolve => setTimeout(resolve, ms));
  * `expectedSize` and check `fresh` on the result.
  *
  * Size alone misses an edit that keeps the byte count ("teh" -> "the"). Pass
- * `uploadedAt` too when that matters: the CDN sets Last-Modified to when it
- * picked up its copy, so a copy no newer than the upload may be the old body.
+ * the `etag` from `list()` too when that matters. Don't compare Last-Modified
+ * with the upload time: the CDN can serve the current body with an old date.
  */
 export async function fetchBlobJson<T>(
   url: string,
   expectedSize?: number,
   profile: BlobReadProfile = 'fast',
-  uploadedAt?: Date
+  etag?: string
 ): Promise<{ data: T; fresh: boolean } | null> {
   const { attempts, delayMs } = READ_PROFILES[profile];
   let lastBody: string | null = null;
@@ -83,16 +85,17 @@ export async function fetchBlobJson<T>(
     const buffer = await response.arrayBuffer();
     lastBody = new TextDecoder().decode(buffer);
 
-    const cachedAt = Date.parse(response.headers.get('last-modified') ?? '');
-    const predatesUpload = uploadedAt !== undefined && cachedAt <= uploadedAt.getTime();
+    // The CDN sends a weak etag (W/"...") for the same hash list() reports.
+    const servedEtag = response.headers.get('etag')?.replace(/^W\//, '');
+    const wrongEtag = etag !== undefined && servedEtag !== etag;
 
-    if ((expectedSize === undefined || buffer.byteLength === expectedSize) && !predatesUpload) {
+    if ((expectedSize === undefined || buffer.byteLength === expectedSize) && !wrongEtag) {
       return { data: JSON.parse(lastBody) as T, fresh: true };
     }
 
     if (attempt < attempts - 1) {
       console.warn(
-        `[blob] stale edge copy for ${url} (served ${buffer.byteLength}B, expected ${expectedSize}B${predatesUpload ? ', cached before the last upload' : ''}) — retrying`
+        `[blob] stale edge copy for ${url} (served ${buffer.byteLength}B, expected ${expectedSize}B${wrongEtag ? ', different etag' : ''}) — retrying`
       );
       await sleep(delayMs);
     }
@@ -193,7 +196,7 @@ export async function loadTranscriptForUpdate(
   const match = blobs.blobs.find(b => b.pathname === pathname);
   if (!match) return null;
 
-  const result = await fetchBlobJson<Transcript>(match.url, match.size, 'fast', new Date(match.uploadedAt));
+  const result = await fetchBlobJson<Transcript>(match.url, match.size, 'fast', match.etag);
   if (!result) throw new Error(`Could not read ${pathname}`);
   if (!result.fresh) throw new StaleTranscriptError(`Could not read a current copy of ${pathname}`);
   return result.data;
@@ -333,6 +336,7 @@ export async function listBlobTranscripts(): Promise<BlobTranscriptInfo[]> {
         episodeNumber,
         uploadedAt: new Date(blob.uploadedAt),
         size: blob.size,
+        etag: blob.etag,
       };
     })
     .sort((a, b) => {

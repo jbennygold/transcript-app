@@ -11,6 +11,7 @@ function blob(episodeNumber: number | string, size = 100): BlobTranscriptInfo {
     episodeNumber,
     uploadedAt: new Date('2026-01-01'),
     size,
+    etag: `"${episodeNumber}"`,
   };
 }
 

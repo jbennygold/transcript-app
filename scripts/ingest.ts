@@ -1050,8 +1050,8 @@ async function loadBlobTranscripts(): Promise<{ name: string; transcript: Transc
   }
 
   const results: { name: string; transcript: Transcript }[] = [];
-  for (const { url, pathname, size, uploadedAt } of await listBlobTranscripts()) {
-    const loaded = await fetchBlobJson<Transcript>(url, size, 'patient', uploadedAt);
+  for (const { url, pathname, size, etag } of await listBlobTranscripts()) {
+    const loaded = await fetchBlobJson<Transcript>(url, size, 'patient', etag);
     if (!loaded?.fresh) throw new Error(`Could not read a current copy of ${pathname}`);
     results.push({ name: path.basename(pathname), transcript: loaded.data });
   }
