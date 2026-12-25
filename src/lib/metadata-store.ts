@@ -33,6 +33,30 @@ export function loadEpisodeMetadata(): EpisodeMetadata[] {
 }
 
 /**
+ * Match a film title, stopping at the first step that finds anything:
+ * whole words in the title without its "(year)", any part of the full title,
+ * then whole words in the notable moments. Whole words keep "Heat" from
+ * matching "theater"; dropping the year keeps "2001" from matching every
+ * film released that year.
+ */
+function filterByFilm(episodes: EpisodeMetadata[], film: string): EpisodeMetadata[] {
+  const filmLower = film.toLowerCase().trim();
+  const escaped = filmLower.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+  const wholeWords = new RegExp(`(?<![a-z0-9])${escaped}(?![a-z0-9])`);
+
+  const steps: Array<(e: EpisodeMetadata) => boolean> = [
+    (e) => wholeWords.test(e.film.toLowerCase().replace(/\([^)]*\)/g, ' ')),
+    (e) => e.film.toLowerCase().includes(filmLower),
+    (e) => wholeWords.test((e.notableMoments || '').toLowerCase()),
+  ];
+  for (const matches of steps) {
+    const found = episodes.filter(matches);
+    if (found.length > 0) return found;
+  }
+  return [];
+}
+
+/**
  * Query episodes with filtering, sorting, and pagination.
  * Always returns deterministic results sorted by the specified field.
  */
@@ -81,11 +105,7 @@ export function queryEpisodes(
   }
 
   if (filters.film !== undefined) {
-    const filmLower = filters.film.toLowerCase();
-    filtered = filtered.filter((e) =>
-      e.film.toLowerCase().includes(filmLower) ||
-      (e.notableMoments && e.notableMoments.toLowerCase().includes(filmLower))
-    );
+    filtered = filterByFilm(filtered, filters.film);
     matchedFilters.push(`film:${filters.film}`);
   }
 

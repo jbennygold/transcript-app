@@ -1,6 +1,7 @@
 import { detectQueryIntent, QueryIntentType } from '../src/lib/query-intent';
 import { buildMetadataAggregateResponse, collectTildaContext, getTildaEpisodePicks } from '../src/lib/metadata-aggregates';
 import { extractNotableMomentsFilm } from '../src/lib/notable-moments-query';
+import { queryEpisodes } from '../src/lib/metadata-store';
 
 type RegressionCase = {
   name: string;
@@ -11,6 +12,7 @@ type RegressionCase = {
   expectTildaEpisode?: number;
   expectTildaEpisodePickIncludes?: string[];
   expectNotableMomentsFilm?: string;
+  expectNotableMomentsEpisodes?: string[];
 };
 
 const cases: RegressionCase[] = [
@@ -48,6 +50,23 @@ const cases: RegressionCase[] = [
     query: 'how many episodes are there in total of this podcast',
     expectIntent: 'metadata_total_episodes',
     expectAnswerIncludes: ['episodes'],
+  },
+  {
+    name: 'Total episodes — does NOT hijack topic counts',
+    query: 'how many episodes mention Kubrick',
+    expectIntent: 'none',
+  },
+  {
+    name: 'Total episodes — does NOT hijack year ranges',
+    query: 'how many episodes covered films from 1980-1990',
+    expectIntent: 'metadata_year_range_count',
+  },
+  {
+    name: 'Notable moments — film title matches whole words only',
+    query: 'Notable moments in Heat',
+    expectIntent: 'metadata_notable_moments',
+    expectNotableMomentsFilm: 'Heat',
+    expectNotableMomentsEpisodes: ['Heat (1995)'],
   },
   {
     name: 'Rosie job (transcript)',
@@ -228,6 +247,12 @@ function runCase(testCase: RegressionCase): string | null {
     const film = extractNotableMomentsFilm(testCase.query);
     if (!film || !film.toLowerCase().includes(testCase.expectNotableMomentsFilm.toLowerCase())) {
       return `Expected notable moments film "${testCase.expectNotableMomentsFilm}" but got "${film ?? 'null'}"`;
+    }
+    if (testCase.expectNotableMomentsEpisodes) {
+      const films = queryEpisodes({ film }).episodes.map((e) => e.film);
+      if (films.join('|') !== testCase.expectNotableMomentsEpisodes.join('|')) {
+        return `Expected notable moments episodes ${testCase.expectNotableMomentsEpisodes.join(', ')} but got ${films.join(', ')}`;
+      }
     }
   }
 

@@ -404,6 +404,21 @@ function detectAggregateRankIntent(query: string): QueryIntent | null {
   };
 }
 
+// Words that can surround "how many episodes" without narrowing the question.
+const TOTAL_EPISODES_FILLER = new Set(
+  ('how many much what whats is the a total number count of in on episodes episode are there has have had been '
+    + 'do does did you guys they yall we this that your podcast podcasts pod show escape hatch '
+    + 'done made make released recorded aired published put out so far now currently to date overall all '
+    + 'altogether ever exist and s').split(' ')
+);
+
+/** True only when nothing narrows the count, so "how many episodes mention X" isn't answered with the total. */
+function isTotalEpisodesQuery(normalized: string): boolean {
+  if (!/\bhow many (total )?episodes\b|\btotal (number of )?episodes\b/.test(normalized)) return false;
+  const words = normalized.match(/[a-z0-9]+/g) ?? [];
+  return words.every((word) => TOTAL_EPISODES_FILLER.has(word));
+}
+
 export function detectQueryIntent(query: string): QueryIntent {
   const normalized = normalize(query);
   const yearRange = extractYearRange(normalized);
@@ -462,7 +477,7 @@ export function detectQueryIntent(query: string): QueryIntent {
     return { type: 'metadata_current_season', confidence: 'high' };
   }
 
-  if (normalized.includes('how many episodes') || normalized.includes('total episodes')) {
+  if (isTotalEpisodesQuery(normalized)) {
     return { type: 'metadata_total_episodes', confidence: 'high' };
   }
 
