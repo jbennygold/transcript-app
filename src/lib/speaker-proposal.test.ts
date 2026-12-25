@@ -4,7 +4,7 @@ import { loadPair } from './fixtures/load';
 import type { DialogueEntry } from '@/types/transcript';
 import {
   classifyLabels, isolateCallerRun, nameCaller, namePrincipals,
-  proposeSpeakerMapping, countWords, LONG_TURN_WORDS,
+  proposeSpeakerMapping, countWords, LONG_TURN_WORDS, turnsToRename,
 } from './speaker-proposal';
 
 test('classifyLabels finds 3 principals, 5 callers and 1 fragment on ep 317', () => {
@@ -349,4 +349,12 @@ test('proposeSpeakerMapping warns when a label holds implausibly many turns', ()
 test('proposeSpeakerMapping never throws on empty or malformed input', () => {
   assert.doesNotThrow(() => proposeSpeakerMapping([], {}));
   assert.doesNotThrow(() => proposeSpeakerMapping([{ name: 'A', timestamp: 'nonsense', text: '' }], {}));
+});
+
+test('turnsToRename leaves samples, sounders, hand corrections and contaminants alone', () => {
+  const names = ['Haitch', 'Movie Sample', 'Haitch', 'Sounder/FX', 'Jason Goldman', 'C', 'Haitch', 'Haitch'];
+  const dialogues = names.map((name) => ({ name, timestamp: '0:00', text: 'x' }));
+  const originals = ['C', 'C', 'C', 'C', 'C', 'C', 'A', 'C'];
+  const indices = turnsToRename(dialogues, originals, 'C', ['Haitch'], [{ index: 7, fromLabel: 'C' }]);
+  assert.deepEqual(indices, [0, 2, 5]);
 });

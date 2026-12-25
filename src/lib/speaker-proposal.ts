@@ -464,3 +464,26 @@ export function proposeSpeakerMapping(
     return emptyProposal(err instanceof Error ? err.message : 'proposal failed');
   }
 }
+
+/**
+ * Turns a cast-panel rename should change: those that started under `label` and
+ * still carry the raw label or a name this row gave them. Anything else was
+ * relabelled since (movie sample, sounder, hand correction) and is left alone.
+ *
+ * Contaminants are excluded by index as well, because undoing the proposal puts
+ * them back on the raw label. They aren't this caller's voice, and renaming them
+ * would put host backchannel back on the caller.
+ */
+export function turnsToRename(
+  dialogues: DialogueEntry[],
+  originalLabels: string[],
+  label: string,
+  rowNames: Iterable<string>,
+  contaminants: SpeakerProposal['contaminants'],
+): number[] {
+  const renameable = new Set([label, ...rowNames]);
+  const excluded = new Set(contaminants.filter((c) => c.fromLabel === label).map((c) => c.index));
+  return originalLabels.flatMap((original, i) =>
+    original === label && !excluded.has(i) && renameable.has(dialogues[i]?.name) ? [i] : [],
+  );
+}

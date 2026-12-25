@@ -13,6 +13,7 @@ import {
 } from '@/lib/reviewHeuristics';
 import {
   proposeSpeakerMapping,
+  turnsToRename,
   CONTAMINANT_SPEAKER,
   type SpeakerProposal,
 } from '@/lib/speaker-proposal';
@@ -149,6 +150,8 @@ export default function SpeakerMapper({
   // against it so renaming stays a one-click bulk operation afterwards.
   const [proposal, setProposal] = useState<SpeakerProposal | null>(null);
   const originalLabelsRef = useRef<string[]>([]);
+  // Every name each panel row has given its turns, so a rename still finds them after an undo.
+  const rowNamesRef = useRef<Map<string, Set<string>>>(new Map());
   const proposalAppliedRef = useRef(false);
 
   // Audio sync
@@ -430,36 +433,35 @@ export default function SpeakerMapper({
     [saveToHistory, trackRecentSpeaker]
   );
 
-  // Re-assign every turn whose ORIGINAL diarization label matches, so a panel
-  // row still bulk-renames after the proposal has already changed the names.
-  //
-  // EXCEPT contamination: for a `caller` row, the proposal already moved the
-  // label's backchannel turns to CONTAMINANT_SPEAKER (Overtalk/Interjection)
-  // because they aren't this caller's real voice. Re-applying the typed name
-  // to every originally-matching index — including those — would silently
-  // undo the contamination pass and put host backchannel back on the caller
-  // name, which is exactly the corruption extractSegmentChunks() depends on
-  // this feature to prevent. So we subtract the contaminant indices whose
-  // `fromLabel` is this label before renaming. Principal/fragment rows have
-  // no contaminants, so this is a no-op for them. Do not "simplify" this
-  // away — it looks redundant only if you forget contamination exists.
+  // Bulk-rename a panel row's turns, even after the proposal has already changed
+  // their names. turnsToRename() leaves out turns relabelled some other way.
   const renameProposedLabel = useCallback(
     (originalLabel: string, newName: string) => {
       const trimmed = newName.trim();
       if (!trimmed) return;
-      const row = proposal?.labels.find((l) => l.label === originalLabel);
-      const excluded =
-        row?.kind === 'caller'
-          ? new Set(
-              (proposal?.contaminants ?? [])
-                .filter((c) => c.fromLabel === originalLabel)
-                .map((c) => c.index),
-            )
-          : null;
-      const indices = originalLabelsRef.current
-        .map((label, i) => (label === originalLabel ? i : -1))
-        .filter((i) => i >= 0 && (!excluded || !excluded.has(i)));
-      if (indices.length === 0) return;
+      const rowNames = rowNamesRef.current.get(originalLabel) ?? new Set<string>();
+      const indices = turnsToRename(
+        dialogues,
+        originalLabelsRef.current,
+        originalLabel,
+        rowNames,
+        proposal?.contaminants ?? [],
+      );
+      if (indices.length === 0) {
+        const warning = 'nothing renamed: these turns were relabelled another way';
+        setProposal((prev) =>
+          prev
+            ? {
+                ...prev,
+                labels: prev.labels.map((l) =>
+                  l.label === originalLabel ? { ...l, warnings: [warning] } : l,
+                ),
+              }
+            : prev,
+        );
+        return;
+      }
+      rowNamesRef.current.set(originalLabel, new Set([...rowNames, trimmed]));
       applySpeakerToIndices(indices, trimmed, `Rename ${originalLabel} → ${trimmed}`);
       setProposal((prev) =>
         prev
@@ -474,7 +476,7 @@ export default function SpeakerMapper({
           : prev,
       );
     },
-    [applySpeakerToIndices, proposal],
+    [applySpeakerToIndices, dialogues, proposal],
   );
 
   useEffect(() => {
@@ -503,6 +505,9 @@ export default function SpeakerMapper({
 
     const result = proposeSpeakerMapping(initialDialogues, { guestName });
     setProposal(result);
+    rowNamesRef.current = new Map(
+      result.labels.map((l) => [l.label, new Set(l.proposedName ? [l.proposedName] : [])]),
+    );
     if (result.degenerate) return;
 
     const renames = new Map<string, string>();
