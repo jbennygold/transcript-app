@@ -343,12 +343,10 @@ async function main() {
     try {
       const { loadTranscriptChecked } = await import('../src/lib/blob-storage');
       for (const ep of transcribed) {
-        const epNum = typeof ep.episode === 'number' ? ep.episode : parseInt(String(ep.episode), 10);
-        if (Number.isNaN(epNum)) continue;
         // 'patient': these were written to Blob moments ago by the transcription
         // webhook, so the CDN edge is the most likely to still hold a stale copy
         // — and this one gets committed to git.
-        const result = await loadTranscriptChecked(epNum, 'patient');
+        const result = await loadTranscriptChecked(ep.episode, 'patient');
         if (result?.fresh) {
           const outPath = path.join(transcriptsDir, `episode_${ep.episode}.json`);
           fs.writeFileSync(outPath, JSON.stringify(result.data, null, 2));

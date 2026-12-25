@@ -5,6 +5,7 @@ import OpenAI from 'openai';
 import * as dotenv from 'dotenv';
 import { list, put } from '@vercel/blob';
 import { fetchBlobJson, MUTABLE_BLOB_CACHE_MAX_AGE } from '../src/lib/blob-storage';
+import { parseEpisodeParam, type EpisodeId } from '../src/lib/episode-format';
 import Anthropic from '@anthropic-ai/sdk';
 import { CostTracker } from '../src/lib/llm-cost';
 
@@ -94,7 +95,7 @@ interface DialogueEntry {
 }
 
 interface Transcript {
-  episode_number?: number;
+  episode_number?: EpisodeId;
   episode_name: string;
   dialogues: DialogueEntry[];
 }
@@ -602,7 +603,7 @@ interface PlaylistCache {
 }
 
 interface PlaylistData {
-  episodes: Record<string, { episodeNumber: number | null; songs: SongMention[] }>;
+  episodes: Record<string, { episodeNumber: EpisodeId | null; songs: SongMention[] }>;
 }
 
 function loadPlaylistCache(): PlaylistCache {
@@ -913,8 +914,15 @@ async function extractTopicSummaries(
   return results;
 }
 
+// Two overlapping builds can exhaust the per-minute token limit, so keep retrying
+// for about two minutes: 2s, 4s, 8s, 16s, then 30s each.
+const MAX_EMBED_ATTEMPTS = 8;
+
+function embedBackoffMs(attempt: number): number {
+  return Math.min(Math.pow(2, attempt + 1), 30) * 1000;
+}
+
 async function generateEmbeddings512(texts: string[]): Promise<number[][]> {
-  const maxRetries = 5;
   const embeddings: number[][] = [];
 
   const safeBatch = texts.map((t) => {
@@ -923,7 +931,7 @@ async function generateEmbeddings512(texts: string[]): Promise<number[][]> {
   });
 
   async function embedBatch(batch: string[], batchLabel: string): Promise<number[][]> {
-    for (let attempt = 0; attempt < maxRetries; attempt++) {
+    for (let attempt = 0; attempt < MAX_EMBED_ATTEMPTS; attempt++) {
       try {
         const response = await openai.embeddings.create({
           model: 'text-embedding-3-small',
@@ -933,8 +941,8 @@ async function generateEmbeddings512(texts: string[]): Promise<number[][]> {
         return response.data.map((d) => d.embedding);
       } catch (err: unknown) {
         const status = err instanceof Error && 'status' in err ? (err as { status: number }).status : 0;
-        if (status === 429 && attempt < maxRetries - 1) {
-          const backoff = Math.pow(2, attempt + 1) * 1000;
+        if (status === 429 && attempt < MAX_EMBED_ATTEMPTS - 1) {
+          const backoff = embedBackoffMs(attempt);
           console.log(`  Rate limited on ${batchLabel}, retrying in ${backoff / 1000}s...`);
           await new Promise((r) => setTimeout(r, backoff));
         } else if (status === 400 && batch.length > 1) {
@@ -948,7 +956,7 @@ async function generateEmbeddings512(texts: string[]): Promise<number[][]> {
         }
       }
     }
-    throw new Error(`Failed after ${maxRetries} retries on ${batchLabel}`);
+    throw new Error(`Failed after ${MAX_EMBED_ATTEMPTS} retries on ${batchLabel}`);
   }
 
   const batchSize = 100;
@@ -974,7 +982,6 @@ async function generateEmbeddings512(texts: string[]): Promise<number[][]> {
 const MAX_EMBEDDING_CHARS = 30000;
 
 async function generateEmbeddings(texts: string[]): Promise<number[][]> {
-  const maxRetries = 5;
   const embeddings: number[][] = [];
 
   // Truncate any texts that might exceed the embedding model's token limit
@@ -992,7 +999,7 @@ async function generateEmbeddings(texts: string[]): Promise<number[][]> {
 
   // Embed a batch of texts with retry and adaptive batch splitting
   async function embedBatch(batch: string[], batchLabel: string): Promise<number[][]> {
-    for (let attempt = 0; attempt < maxRetries; attempt++) {
+    for (let attempt = 0; attempt < MAX_EMBED_ATTEMPTS; attempt++) {
       try {
         const response = await openai.embeddings.create({
           model: 'text-embedding-3-small',
@@ -1001,8 +1008,8 @@ async function generateEmbeddings(texts: string[]): Promise<number[][]> {
         return response.data.map((d) => d.embedding);
       } catch (err: unknown) {
         const status = err instanceof Error && 'status' in err ? (err as { status: number }).status : 0;
-        if (status === 429 && attempt < maxRetries - 1) {
-          const backoff = Math.pow(2, attempt + 1) * 1000;
+        if (status === 429 && attempt < MAX_EMBED_ATTEMPTS - 1) {
+          const backoff = embedBackoffMs(attempt);
           console.log(`  Rate limited on ${batchLabel}, retrying in ${backoff / 1000}s...`);
           await new Promise((r) => setTimeout(r, backoff));
         } else if (status === 400 && batch.length > 1) {
@@ -1017,7 +1024,7 @@ async function generateEmbeddings(texts: string[]): Promise<number[][]> {
         }
       }
     }
-    throw new Error(`Failed after ${maxRetries} retries on ${batchLabel}`);
+    throw new Error(`Failed after ${MAX_EMBED_ATTEMPTS} retries on ${batchLabel}`);
   }
 
   const batchSize = 100;
@@ -1532,18 +1539,18 @@ async function playlistOnly() {
   console.log(`\n✓ Playlist data saved to ${PLAYLIST_DATA_PATH}`);
 }
 
-function getEpisodeArg(): number | null {
+function getEpisodeArg(): EpisodeId | null {
   const idx = process.argv.indexOf('--episode');
   if (idx === -1) return null;
-  const raw = (process.argv[idx + 1] || '').replace(/^episode_/, '');
-  if (!raw || isNaN(Number(raw))) {
-    console.error('Usage: --episode <number>  (e.g. --episode 299)');
+  const episode = parseEpisodeParam(process.argv[idx + 1] || '');
+  if (episode === null) {
+    console.error('Usage: --episode <id>  (e.g. --episode 299 or --episode 147b1)');
     process.exit(1);
   }
-  return Number(raw);
+  return episode;
 }
 
-async function singleEpisodeIngest(episodeNum: number) {
+async function singleEpisodeIngest(episodeNum: EpisodeId) {
   const fileName = `episode_${episodeNum}.json`;
   const filePath = path.join(TRANSCRIPTS_DIR, fileName);
 
@@ -1661,16 +1668,23 @@ async function singleEpisodeIngest(episodeNum: number) {
 
 const episodeArg = getEpisodeArg();
 
+// Exit non-zero so the ingest-episode workflow stops before it uploads the
+// index and announces the episode.
+function fail(err: unknown): never {
+  console.error(err);
+  process.exit(1);
+}
+
 if (process.argv.includes('--dry-run-asides')) {
-  dryRunAsides().catch(console.error);
+  dryRunAsides().catch(fail);
 } else if (process.argv.includes('--dry-run-segments')) {
-  dryRunSegments().catch(console.error);
+  dryRunSegments().catch(fail);
 } else if (process.argv.includes('--topics-only')) {
-  topicsOnly().catch(console.error);
+  topicsOnly().catch(fail);
 } else if (process.argv.includes('--playlist-only')) {
-  playlistOnly().catch(console.error);
+  playlistOnly().catch(fail);
 } else if (episodeArg !== null) {
-  singleEpisodeIngest(episodeArg).catch(console.error);
+  singleEpisodeIngest(episodeArg).catch(fail);
 } else {
-  main().catch(console.error);
+  main().catch(fail);
 }

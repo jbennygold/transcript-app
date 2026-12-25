@@ -1,6 +1,8 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { AssemblyAI } from 'assemblyai';
 import { saveTranscriptionJob } from '@/lib/blob-storage';
+import { parseEpisodeParam } from '@/lib/episode-format';
+import { checkAuth } from '@/lib/podreview-auth';
 import { getKeytermsPrompt } from '@/lib/lexicon';
 import {
   SPEECH_MODELS,
@@ -18,10 +20,14 @@ const client = new AssemblyAI({
  *
  * Body (JSON):
  * - audioUrl: URL of the audio file in Vercel Blob
- * - episodeNumber: number
+ * - episodeNumber: number or bonus id ("147b1")
  * - episodeName: string
  */
 export async function POST(request: NextRequest) {
+  if (!checkAuth(request)) {
+    return NextResponse.json({ error: 'Unauthorized' }, { status: 401 });
+  }
+
   try {
     if (!process.env.ASSEMBLYAI_API_KEY) {
       return NextResponse.json(
@@ -31,7 +37,8 @@ export async function POST(request: NextRequest) {
     }
 
     const body = await request.json();
-    const { audioUrl, episodeNumber, episodeName } = body;
+    const { audioUrl, episodeName } = body;
+    const episodeNumber = parseEpisodeParam(String(body.episodeNumber ?? ''));
 
     if (!audioUrl) {
       return NextResponse.json(
@@ -40,9 +47,9 @@ export async function POST(request: NextRequest) {
       );
     }
 
-    if (!episodeNumber || isNaN(Number(episodeNumber))) {
+    if (episodeNumber === null) {
       return NextResponse.json(
-        { error: 'Episode number is required' },
+        { error: 'A valid episode number is required' },
         { status: 400 }
       );
     }
@@ -81,7 +88,7 @@ export async function POST(request: NextRequest) {
 
     // Save job metadata to Blob storage
     await saveTranscriptionJob(jobId, {
-      episodeNumber: Number(episodeNumber),
+      episodeNumber,
       episodeName,
       status: 'processing',
       audioUrl,

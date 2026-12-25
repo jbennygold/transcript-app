@@ -4,13 +4,14 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { parseEpisodeParam, type EpisodeId } from '../src/lib/episode-format';
 import type { UnresolvedEpisode } from '../src/lib/drive-match';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
 
 export interface EpisodeInfo {
-  episode: number;
+  episode: EpisodeId;
   film: string | null;
   reviewer: string | null;
 }
@@ -191,7 +192,7 @@ export function webhookForEvent(
 }
 
 export function resolveEpisodes(
-  numbers: number[],
+  ids: EpisodeId[],
   metadataPath: string
 ): EpisodeInfo[] {
   let records: unknown[] = [];
@@ -202,14 +203,14 @@ export function resolveEpisodes(
     records = [];
   }
 
-  const byNumber = new Map<number, { film?: unknown; reviewer?: unknown }>();
+  const byNumber = new Map<EpisodeId, { film?: unknown; reviewer?: unknown }>();
   for (const r of records) {
-    if (r && typeof r === 'object' && typeof (r as any).episode === 'number') {
+    if (r && typeof r === 'object' && ['number', 'string'].includes(typeof (r as any).episode)) {
       byNumber.set((r as any).episode, r as any);
     }
   }
 
-  return numbers.map((n) => {
+  return ids.map((n) => {
     const r = byNumber.get(n);
     return {
       episode: n,
@@ -233,15 +234,13 @@ export async function postToDiscord(
   }
 }
 
-function readTranscribedEpisodes(filePath: string): number[] {
+function readTranscribedEpisodes(filePath: string): EpisodeId[] {
   try {
     return fs
       .readFileSync(filePath, 'utf8')
       .split('\n')
-      .map((l) => l.trim())
-      .filter(Boolean)
-      .map(Number)
-      .filter((n) => Number.isInteger(n));
+      .map(parseEpisodeParam)
+      .filter((id) => id !== null);
   } catch {
     return [];
   }
@@ -264,9 +263,9 @@ export function resolveNotesOpenFilm(
   metadataPath: string
 ): string {
   if (filmArg !== undefined) return filmArg;
-  const epNum = Number(ep);
-  if (!Number.isInteger(epNum)) return '';
-  return resolveEpisodes([epNum], metadataPath)[0]?.film ?? '';
+  const episode = parseEpisodeParam(ep);
+  if (episode === null) return '';
+  return resolveEpisodes([episode], metadataPath)[0]?.film ?? '';
 }
 
 async function main(): Promise<void> {
@@ -375,7 +374,7 @@ async function main(): Promise<void> {
   if (event === 'needs-mapping') {
     const explicit = getArg(args, 'episodes');
     const numbers = explicit
-      ? explicit.split(',').map((s) => Number(s.trim())).filter((n) => Number.isInteger(n))
+      ? explicit.split(',').map(parseEpisodeParam).filter((id) => id !== null)
       : readTranscribedEpisodes(path.resolve(__dirname, '..', 'transcribed-episodes.txt'));
     if (numbers.length === 0) {
       console.warn('[notify-discord] No transcribed episodes to announce — skipping.');
@@ -384,11 +383,9 @@ async function main(): Promise<void> {
     payload = buildNeedsMappingMessage(resolveEpisodes(numbers, metadataPath));
   } else if (event === 'ingested') {
     const epArg = getArg(args, 'episode');
-    // The ingest workflow passes the app's episode identifier ("episode_313"),
-    // so strip the prefix — matching ingest.ts — before coercing to a number.
-    const episode = Number(String(epArg ?? '').replace(/^episode_/, '').trim());
-    if (!Number.isInteger(episode)) {
-      console.warn(`[notify-discord] --episode must resolve to a number (got "${epArg}") — skipping.`);
+    const episode = parseEpisodeParam(epArg ?? '');
+    if (episode === null) {
+      console.warn(`[notify-discord] --episode must be an episode id (got "${epArg}") — skipping.`);
       return;
     }
     payload = buildIngestedMessage(resolveEpisodes([episode], metadataPath)[0], baseUrl);

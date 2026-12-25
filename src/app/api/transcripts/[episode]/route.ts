@@ -8,21 +8,17 @@ import {
   deleteTranscript as deleteBlobTranscript,
   loadRawTranscript,
 } from '@/lib/blob-storage';
-
-function parseEpisodeNumber(episode: string): number {
-  // Handle formats like "episode_123" or just "123"
-  const match = episode.match(/(\d+)/);
-  return match ? parseInt(match[1], 10) : 0;
-}
+import { parseEpisodeParam } from '@/lib/episode-format';
+import { checkAuth } from '@/lib/podreview-auth';
 
 export async function GET(
   request: NextRequest,
   { params }: { params: Promise<{ episode: string }> }
 ) {
   const { episode } = await params;
-  const episodeNumber = parseEpisodeNumber(episode);
+  const episodeNumber = parseEpisodeParam(episode);
 
-  if (episodeNumber > 0) {
+  if (episodeNumber !== null) {
     try {
       const blobTranscript = await loadBlobTranscript(episodeNumber);
       if (blobTranscript) {
@@ -44,13 +40,20 @@ export async function PUT(
   request: NextRequest,
   { params }: { params: Promise<{ episode: string }> }
 ) {
+  if (!checkAuth(request)) {
+    return NextResponse.json({ error: 'Unauthorized' }, { status: 401 });
+  }
+
   const { episode } = await params;
+  if (parseEpisodeParam(episode) === null) {
+    return NextResponse.json({ error: 'Invalid episode number' }, { status: 400 });
+  }
   const transcript: Transcript = await request.json();
 
   const storage: string[] = [];
 
   // Try to save to filesystem (for local development)
-  const filePath = path.join(process.cwd(), 'transcripts', `${episode}.json`);
+  const filePath = path.join(process.cwd(), 'transcripts', `episode_${episode.replace(/^episode_/, '')}.json`);
   try {
     fs.writeFileSync(filePath, JSON.stringify(transcript, null, 2), 'utf-8');
     storage.push('filesystem');
@@ -81,10 +84,14 @@ export async function DELETE(
   request: NextRequest,
   { params }: { params: Promise<{ episode: string }> }
 ) {
-  const { episode } = await params;
-  const episodeNumber = parseEpisodeNumber(episode);
+  if (!checkAuth(request)) {
+    return NextResponse.json({ error: 'Unauthorized' }, { status: 401 });
+  }
 
-  if (episodeNumber === 0) {
+  const { episode } = await params;
+  const episodeNumber = parseEpisodeParam(episode);
+
+  if (episodeNumber === null) {
     return NextResponse.json({ error: 'Invalid episode number' }, { status: 400 });
   }
 

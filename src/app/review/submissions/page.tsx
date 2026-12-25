@@ -1,6 +1,7 @@
 'use client';
 
 import { useState, useEffect, useCallback } from 'react';
+import { ReviewAuthForm, useReviewAuth } from '@/components/ReviewAuth';
 import CleanupReview, { type CleanupDecision } from '@/components/CleanupReview';
 import type { CleanupChange } from '@/app/api/cleanup-transcript/route';
 import { resolveReportAnchor } from '@/lib/resolve-report-anchor';
@@ -55,12 +56,9 @@ export default function SubmissionsPage() {
   const [notesError, setNotesError] = useState<string | null>(null);
   const [notesMessage, setNotesMessage] = useState<string | null>(null);
 
-  // The notes tab hits Bearer-authed endpoints (GET /api/episode-notes,
-  // POST /api/episode-notes/resolve) — same PODREVIEW_PASSWORD as
-  // src/app/podreview/page.tsx, so the auth flow mirrors that page,
-  // including reusing its sessionStorage key so a session carries over.
-  const [notesAuth, setNotesAuth] = useState<string | null>(null);
-  const [notesAuthChecked, setNotesAuthChecked] = useState(false);
+  // Both tabs write through Bearer-authed endpoints (resolve-batch,
+  // episode-notes and episode-notes/resolve), all on PODREVIEW_PASSWORD.
+  const { auth, checked: authChecked, unlock } = useReviewAuth();
 
   const load = useCallback(() => {
     setLoading(true);
@@ -78,29 +76,11 @@ export default function SubmissionsPage() {
     load();
   }, [load]);
 
-  useEffect(() => {
-    const saved = sessionStorage.getItem('podreview_auth');
-    if (!saved) {
-      setNotesAuthChecked(true);
-      return;
-    }
-    fetch('/api/podreview/auth', {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ password: saved }),
-    })
-      .then((res) => {
-        if (res.ok) setNotesAuth(saved);
-      })
-      .catch(() => {})
-      .finally(() => setNotesAuthChecked(true));
-  }, []);
-
   const loadNotes = useCallback(async () => {
-    if (!notesAuth) return;
+    if (!auth) return;
     try {
       const res = await fetch(`/api/episode-notes?status=${notesStatus}`, {
-        headers: { Authorization: `Bearer ${notesAuth}` },
+        headers: { Authorization: `Bearer ${auth}` },
       });
       if (!res.ok) throw new Error('request failed');
       const d = await res.json();
@@ -109,19 +89,14 @@ export default function SubmissionsPage() {
     } catch {
       setNotesError('Failed to load notes. Refresh to try again.');
     }
-  }, [notesAuth, notesStatus]);
+  }, [auth, notesStatus]);
 
   useEffect(() => {
     loadNotes();
   }, [loadNotes]);
 
-  function handleNotesAuth(pw: string) {
-    sessionStorage.setItem('podreview_auth', pw);
-    setNotesAuth(pw);
-  }
-
   async function resolveNotes(decisions: Array<{ id: string; status: 'approved' | 'rejected' }>) {
-    if (!notesAuth) return;
+    if (!auth) return;
     setNotesMessage(null);
     const withEdits = decisions.map((d) =>
       d.status === 'approved' && edited[d.id] ? { ...d, note: edited[d.id] } : d
@@ -129,7 +104,7 @@ export default function SubmissionsPage() {
     try {
       const res = await fetch('/api/episode-notes/resolve', {
         method: 'POST',
-        headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${notesAuth}` },
+        headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${auth}` },
         body: JSON.stringify({ decisions: withEdits }),
       });
       if (!res.ok) {
@@ -213,7 +188,7 @@ export default function SubmissionsPage() {
         </button>
       </div>
 
-      {tab === 'notes' && notesAuth && (
+      {tab === 'notes' && auth && (
         <div style={{ marginBottom: 12, display: 'flex', alignItems: 'center', gap: 8 }}>
           <label htmlFor="notes-status-filter" style={{ fontSize: 13, color: '#6b7280' }}>
             Status:
@@ -233,7 +208,11 @@ export default function SubmissionsPage() {
 
       {tab === 'reports' && (
         <>
-          {loading ? (
+          {!authChecked ? (
+            <p style={{ marginTop: 24 }}>Checking…</p>
+          ) : !auth ? (
+            <ReviewAuthForm message="Resolving reports requires the review password." onAuth={unlock} />
+          ) : loading ? (
             <p style={{ marginTop: 24 }}>Loading…</p>
           ) : loadError ? (
             <p style={{ marginTop: 24, color: '#b91c1c', fontWeight: 600 }}>⚠ {loadError}</p>
@@ -243,6 +222,7 @@ export default function SubmissionsPage() {
             episodes.map((ep) => (
               <EpisodeSubmissions
                 key={ep}
+                auth={auth}
                 episodeNumber={ep}
                 reports={byEpisode[ep]}
                 onDone={load}
@@ -254,10 +234,10 @@ export default function SubmissionsPage() {
 
       {tab === 'notes' && (
         <div>
-          {!notesAuthChecked ? (
+          {!authChecked ? (
             <p>Checking…</p>
-          ) : !notesAuth ? (
-            <NotesAuthGate onAuth={handleNotesAuth} />
+          ) : !auth ? (
+            <ReviewAuthForm message="Notable Moments review requires the review password." onAuth={unlock} />
           ) : (
             <>
               {notesError && <p style={{ color: '#b91c1c' }}>{notesError}</p>}
@@ -341,62 +321,13 @@ export default function SubmissionsPage() {
   );
 }
 
-function NotesAuthGate({ onAuth }: { onAuth: (pw: string) => void }) {
-  const [pw, setPw] = useState('');
-  const [error, setError] = useState('');
-  const [loading, setLoading] = useState(false);
-
-  async function handleSubmit(e: React.FormEvent) {
-    e.preventDefault();
-    setLoading(true);
-    setError('');
-    try {
-      const res = await fetch('/api/podreview/auth', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ password: pw }),
-      });
-      if (res.ok) {
-        onAuth(pw);
-      } else {
-        setError('Invalid password');
-      }
-    } catch {
-      setError('Connection error');
-    } finally {
-      setLoading(false);
-    }
-  }
-
-  return (
-    <form
-      onSubmit={handleSubmit}
-      style={{ display: 'flex', flexDirection: 'column', gap: 8, maxWidth: 280, marginTop: 16 }}
-    >
-      <p style={{ margin: 0, fontSize: 14, color: '#6b7280' }}>
-        Notable Moments review requires the review password.
-      </p>
-      <input
-        type="password"
-        value={pw}
-        onChange={(e) => setPw(e.target.value)}
-        placeholder="Password"
-        autoFocus
-        style={{ padding: '6px 10px', border: '1px solid #d1d5db', borderRadius: 6 }}
-      />
-      {error && <span style={{ color: '#b91c1c', fontSize: 13 }}>{error}</span>}
-      <button type="submit" disabled={loading}>
-        {loading ? 'Checking…' : 'Unlock'}
-      </button>
-    </form>
-  );
-}
-
 function EpisodeSubmissions({
+  auth,
   episodeNumber,
   reports,
   onDone,
 }: {
+  auth: string;
   episodeNumber: number;
   reports: SubmittedReport[];
   onDone: () => void;
@@ -455,7 +386,7 @@ function EpisodeSubmissions({
     try {
       const resp = await fetch('/api/transcription-reports/resolve-batch', {
         method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
+        headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${auth}` },
         body: JSON.stringify({ episodeNumber, apply, dismiss }),
       });
       if (!resp.ok) throw new Error('request failed');

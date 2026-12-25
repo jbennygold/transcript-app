@@ -1,11 +1,12 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { put, list } from '@vercel/blob';
+import { checkAuth } from '@/lib/podreview-auth';
 import type { CleanupChange } from '@/app/api/cleanup-transcript/route';
 
 const FEEDBACK_PREFIX = 'cleanup-feedback/';
 
 export interface CleanupFeedbackEntry {
-  episodeNumber: number;
+  episodeNumber: number | string;
   episodeName: string;
   timestamp: string;
   decisions: {
@@ -18,6 +19,10 @@ export interface CleanupFeedbackEntry {
  * POST — log cleanup accept/reject decisions
  */
 export async function POST(request: NextRequest) {
+  if (!checkAuth(request)) {
+    return NextResponse.json({ error: 'Unauthorized' }, { status: 401 });
+  }
+
   try {
     const body = await request.json();
     const { episodeNumber, episodeName, decisions } = body;

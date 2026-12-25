@@ -9,11 +9,16 @@ import { useUndoRedo } from '@/hooks/useUndoRedo';
 import AudioPlayer from '@/components/AudioPlayer';
 import TranscriptEditor from '@/components/TranscriptEditor';
 import SpeakerMapper from '@/components/SpeakerMapper';
+import { RequireReviewAuth } from '@/components/ReviewAuth';
 import CleanupReview from '@/components/CleanupReview';
 import type { CleanupDecision } from '@/components/CleanupReview';
 import type { CleanupChange } from '@/app/api/cleanup-transcript/route';
 
 export default function EditorPage() {
+  return <RequireReviewAuth>{(auth) => <Editor auth={auth} />}</RequireReviewAuth>;
+}
+
+function Editor({ auth }: { auth: string }) {
   const { episode } = useParams<{ episode: string }>();
   const router = useRouter();
   const [transcriptMeta, setTranscriptMeta] = useState<Omit<Transcript, 'dialogues'> | null>(null);
@@ -159,7 +164,7 @@ export default function EditorPage() {
       const transcript: Transcript = { ...transcriptMeta, dialogues };
       const response = await fetch(`/api/transcripts/${episode}`, {
         method: 'PUT',
-        headers: { 'Content-Type': 'application/json' },
+        headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${auth}` },
         body: JSON.stringify(transcript),
       });
       if (!response.ok) throw new Error('Failed to save');
@@ -181,7 +186,7 @@ export default function EditorPage() {
     try {
       const response = await fetch('/api/rebuild', {
         method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
+        headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${auth}` },
         body: JSON.stringify({ episode }),
       });
       if (!response.ok) throw new Error('Failed to trigger rebuild');
@@ -204,6 +209,7 @@ export default function EditorPage() {
     try {
       const response = await fetch(`/api/transcripts/${episode}`, {
         method: 'DELETE',
+        headers: { Authorization: `Bearer ${auth}` },
       });
       if (!response.ok) throw new Error('Failed to reset episode');
       const data = await response.json();
@@ -227,7 +233,7 @@ export default function EditorPage() {
     try {
       const resp = await fetch('/api/cleanup-transcript', {
         method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
+        headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${auth}` },
         body: JSON.stringify({
           dialogues,
           episodeName: transcriptMeta.episode_name,
@@ -300,14 +306,14 @@ export default function EditorPage() {
     // Log decisions asynchronously
     fetch('/api/cleanup-feedback', {
       method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
+      headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${auth}` },
       body: JSON.stringify({
         episodeNumber: transcriptMeta?.episode_number,
         episodeName: transcriptMeta?.episode_name,
         decisions,
       }),
     }).catch(() => { /* non-blocking */ });
-  }, [dialogues, setDialogues, transcriptMeta]);
+  }, [auth, dialogues, setDialogues, transcriptMeta]);
 
   const handleCleanupCancel = useCallback(() => {
     setCleanupChanges(null);
@@ -461,6 +467,7 @@ export default function EditorPage() {
           />
         ) : mappingMode ? (
           <SpeakerMapper
+            auth={auth}
             dialogues={dialogues}
             audioUrl={audioUrl}
             onMappingComplete={handleMappingComplete}

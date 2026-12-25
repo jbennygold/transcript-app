@@ -18,6 +18,7 @@ import {
 } from '@/lib/speaker-proposal';
 
 interface SpeakerMapperProps {
+  auth: string;
   dialogues: DialogueEntry[];
   audioUrl: string | null;
   onMappingComplete: (mappedDialogues: DialogueEntry[]) => void;
@@ -84,6 +85,7 @@ const writeStored = (key: string, value: unknown) => {
 };
 
 export default function SpeakerMapper({
+  auth,
   dialogues: initialDialogues,
   audioUrl,
   onMappingComplete,
@@ -565,7 +567,7 @@ export default function SpeakerMapper({
     try {
       const resp = await fetch('/api/detect-samples', {
         method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
+        headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${auth}` },
         body: JSON.stringify({ dialogues, episodeName }),
       });
       if (!resp.ok) throw new Error(`HTTP ${resp.status}`);
@@ -581,7 +583,7 @@ export default function SpeakerMapper({
     } finally {
       setDetectingSamples(false);
     }
-  }, [episodeName, detectingSamples, dialogues, applySpeakerToIndices]);
+  }, [auth, episodeName, detectingSamples, dialogues, applySpeakerToIndices]);
 
   // A non-degenerate proposal can still leave `dialogues` on raw placeholder
   // labels: Task 7's proposal effect sets `proposal` unconditionally but only

@@ -26,7 +26,7 @@ export interface AgentSearchResult {
 export type AgentProgressCallback = (message: string) => void;
 
 interface GrepMatch {
-  episodeNumber: number;
+  episodeNumber: number | string;
   episodeName: string;
   speaker: string;
   timestamp: string;
@@ -37,15 +37,15 @@ interface GrepMatch {
 
 // ─── Transcript Loading ────────────────────────────────────────────────────
 
-let transcriptCache: Map<number, Transcript> | null = null;
-let cacheLoadPromise: Promise<Map<number, Transcript>> | null = null;
+let transcriptCache: Map<number | string, Transcript> | null = null;
+let cacheLoadPromise: Promise<Map<number | string, Transcript>> | null = null;
 
-async function loadAllTranscripts(): Promise<Map<number, Transcript>> {
+async function loadAllTranscripts(): Promise<Map<number | string, Transcript>> {
   if (transcriptCache) return transcriptCache;
   if (cacheLoadPromise) return cacheLoadPromise;
 
   cacheLoadPromise = (async () => {
-    const cache = new Map<number, Transcript>();
+    const cache = new Map<number | string, Transcript>();
     const loadStart = Date.now();
     try {
       const blobList = await listBlobTranscripts();

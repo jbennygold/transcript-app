@@ -222,7 +222,7 @@ export async function saveRawTranscript(transcript: Transcript): Promise<string 
 /**
  * Load the raw (unmapped) transcript from Blob storage
  */
-export async function loadRawTranscript(episodeNumber: number): Promise<Transcript | null> {
+export async function loadRawTranscript(episodeNumber: number | string): Promise<Transcript | null> {
   const pathname = `${RAW_TRANSCRIPT_PREFIX}episode_${episodeNumber}.json`;
 
   try {
@@ -285,7 +285,7 @@ export async function listBlobAudioEpisodes(): Promise<Set<string>> {
 /**
  * Get audio URL from Blob storage
  */
-export async function getAudioUrl(episodeNumber: number): Promise<string | null> {
+export async function getAudioUrl(episodeNumber: number | string): Promise<string | null> {
   const pathname = `${AUDIO_PREFIX}episode_${episodeNumber}.mp3`;
 
   try {
@@ -405,7 +405,7 @@ export async function renameTranscript(
 export async function saveTranscriptionJob(
   jobId: string,
   data: {
-    episodeNumber: number;
+    episodeNumber: number | string;
     episodeName: string;
     status: 'pending' | 'processing' | 'completed' | 'failed';
     audioUrl: string;
@@ -430,7 +430,7 @@ export async function saveTranscriptionJob(
  * Load transcription job metadata
  */
 export async function loadTranscriptionJob(jobId: string): Promise<{
-  episodeNumber: number;
+  episodeNumber: number | string;
   episodeName: string;
   status: 'pending' | 'processing' | 'completed' | 'failed';
   audioUrl: string;

@@ -6,6 +6,7 @@ import {
 } from '@/lib/transcription-report';
 import { applyReportToTranscript } from '@/lib/apply-report';
 import { loadTranscript, saveTranscript } from '@/lib/blob-storage';
+import { checkAuth } from '@/lib/podreview-auth';
 import { triggerRebuild } from '@/lib/trigger-rebuild';
 
 interface ApplyItem {
@@ -42,6 +43,10 @@ interface ReportResult {
  * report's terminal status. `dismiss` ids are marked dismissed with no transcript write.
  */
 export async function POST(request: NextRequest) {
+  if (!checkAuth(request)) {
+    return NextResponse.json({ error: 'Unauthorized' }, { status: 401 });
+  }
+
   let body: unknown;
   try {
     body = await request.json();

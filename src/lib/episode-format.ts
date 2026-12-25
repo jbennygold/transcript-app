@@ -11,6 +11,18 @@ export function parseEpisodeId(raw: string): EpisodeId {
 }
 
 /**
+ * Parse an episode id from a URL param or CLI argument, with or without the
+ * "episode_" prefix ("episode_316" → 316, "147b1" → "147b1").
+ * Returns null for anything that isn't a whole episode id, so a caller can never
+ * act on the wrong episode by reading only the leading digits of a bonus id.
+ */
+export function parseEpisodeParam(raw: string): EpisodeId | null {
+  const id = raw.trim().replace(/^episode_/, '');
+  if (!/^\d+(b\d+)?$/.test(id)) return null;
+  return parseEpisodeId(id) || null;
+}
+
+/**
  * Extract numeric sort key from an episode identifier.
  * Regular episodes: 42 → 42, Bonus episodes: "49b1" → 49.01, "49b2" → 49.02
  */

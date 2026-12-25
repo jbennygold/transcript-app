@@ -1,5 +1,6 @@
 import { handleUpload, type HandleUploadBody } from '@vercel/blob/client';
 import { NextRequest, NextResponse } from 'next/server';
+import { checkAuth } from '@/lib/podreview-auth';
 
 /**
  * POST /api/blob-upload
@@ -9,6 +10,12 @@ import { NextRequest, NextResponse } from 'next/server';
 export async function POST(request: NextRequest) {
   try {
     const body = (await request.json()) as HandleUploadBody;
+
+    // Only the browser's token request carries the password. The other event is
+    // Vercel's upload-completed callback, which handleUpload verifies by signature.
+    if (body.type === 'blob.generate-client-token' && !checkAuth(request)) {
+      return NextResponse.json({ error: 'Unauthorized' }, { status: 401 });
+    }
 
     const jsonResponse = await handleUpload({
       body,

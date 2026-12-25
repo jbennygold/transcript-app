@@ -75,7 +75,7 @@ export interface MetadataSource {
 
 export interface TranscriptSource {
   episodeTitle: string;
-  episodeNumber?: number;
+  episodeNumber?: number | string;
   speakers: string;
   startTimestamp: string;
   endTimestamp: string;

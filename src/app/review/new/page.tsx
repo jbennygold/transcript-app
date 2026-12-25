@@ -4,12 +4,13 @@ import { Suspense, useState, useRef, useCallback, useEffect } from 'react';
 import { useRouter, useSearchParams } from 'next/navigation';
 import Link from 'next/link';
 import { upload } from '@vercel/blob/client';
+import { RequireReviewAuth } from '@/components/ReviewAuth';
 import SpeakerMapper from '@/components/SpeakerMapper';
 import type { Transcript, DialogueEntry } from '@/types/transcript';
 
 type WorkflowStep = 'upload' | 'transcribing' | 'mapping' | 'preview' | 'saving';
 
-function NewEpisodeContent() {
+function NewEpisodeContent({ auth }: { auth: string }) {
   const router = useRouter();
   const searchParams = useSearchParams();
   const fileInputRef = useRef<HTMLInputElement>(null);
@@ -147,16 +148,16 @@ function NewEpisodeContent() {
       setError(null);
 
       // Try to extract episode number from filename
-      // Look for patterns like "episode_123", "ep123", "ep 123", or standalone numbers
+      // Look for patterns like "episode_123", "ep123", "ep 123", bonus ids like "147b1", or standalone numbers
       // but NOT 4-digit years (1900-2099) which are likely film years
-      const episodeMatch = file.name.match(/(?:episode[_\s-]*|ep[_\s-]?)(\d{1,3})(?!\d)/i);
-      const standaloneMatch = file.name.match(/^(\d{1,3})(?!\d)/); // Number at start of filename
+      const episodeMatch = file.name.match(/(?:episode[_\s-]*|ep[_\s-]?)(\d{1,3}(?:b\d+)?)(?!\d)/i);
+      const standaloneMatch = file.name.match(/^(\d{1,3}(?:b\d+)?)(?!\d)/i); // Number at start of filename
 
       if (!episodeNumber) {
         if (episodeMatch) {
-          setEpisodeNumber(episodeMatch[1]);
+          setEpisodeNumber(episodeMatch[1].toLowerCase());
         } else if (standaloneMatch) {
-          setEpisodeNumber(standaloneMatch[1]);
+          setEpisodeNumber(standaloneMatch[1].toLowerCase());
         }
         // Don't extract 4-digit numbers (likely years like 1985, 2001, etc.)
       }
@@ -196,6 +197,7 @@ function NewEpisodeContent() {
         blob = await upload(`audio/episode_${episodeNumber}_${timestamp}.mp3`, selectedFile, {
           access: 'public',
           handleUploadUrl: '/api/blob-upload',
+          headers: { Authorization: `Bearer ${auth}` },
           onUploadProgress: (progress) => {
             const pct = Math.round((progress.loaded / progress.total) * 100);
             setUploadProgress(pct);
@@ -213,7 +215,7 @@ function NewEpisodeContent() {
       // Step 2: Start transcription with the blob URL
       const response = await fetch('/api/transcribe', {
         method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
+        headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${auth}` },
         body: JSON.stringify({
           audioUrl: blob.url,
           episodeNumber,
@@ -318,7 +320,7 @@ function NewEpisodeContent() {
       // Use episode_ prefix for consistent path with GET and blob storage
       const response = await fetch(`/api/transcripts/episode_${finalTranscript.episode_number}`, {
         method: 'PUT',
-        headers: { 'Content-Type': 'application/json' },
+        headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${auth}` },
         body: JSON.stringify(finalTranscript),
       });
 
@@ -386,11 +388,11 @@ function NewEpisodeContent() {
               Episode Number
             </label>
             <input
-              type="number"
+              type="text"
               value={episodeNumber}
               onChange={(e) => setEpisodeNumber(e.target.value)}
               className="w-full px-3 py-2 border rounded-md focus:ring-2 focus:ring-blue-500 focus:border-blue-500"
-              placeholder="e.g., 305"
+              placeholder="e.g., 305 or 147b1"
             />
           </div>
 
@@ -535,6 +537,7 @@ function NewEpisodeContent() {
       {/* Step 3: Speaker Mapping */}
       {step === 'mapping' && rawTranscript && (
         <SpeakerMapper
+          auth={auth}
           dialogues={rawTranscript.dialogues}
           audioUrl={audioUrl}
           onMappingComplete={handleMappingComplete}
@@ -620,12 +623,16 @@ function LoadingFallback() {
 
 export default function NewEpisodePage() {
   return (
-    <main className="min-h-screen p-8">
-      <div className="max-w-3xl mx-auto">
-        <Suspense fallback={<LoadingFallback />}>
-          <NewEpisodeContent />
-        </Suspense>
-      </div>
-    </main>
+    <RequireReviewAuth>
+      {(auth) => (
+        <main className="min-h-screen p-8">
+          <div className="max-w-3xl mx-auto">
+            <Suspense fallback={<LoadingFallback />}>
+              <NewEpisodeContent auth={auth} />
+            </Suspense>
+          </div>
+        </main>
+      )}
+    </RequireReviewAuth>
   );
 }

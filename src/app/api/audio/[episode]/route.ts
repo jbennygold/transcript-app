@@ -2,18 +2,17 @@ import { NextRequest, NextResponse } from 'next/server';
 import fs from 'fs';
 import path from 'path';
 import { getAudioUrl } from '@/lib/blob-storage';
-
-function parseEpisodeNumber(episode: string): number {
-  const match = episode.match(/(\d+)/);
-  return match ? parseInt(match[1], 10) : 0;
-}
+import { parseEpisodeParam } from '@/lib/episode-format';
 
 export async function GET(
   request: NextRequest,
   { params }: { params: Promise<{ episode: string }> }
 ) {
   const { episode } = await params;
-  const episodeNumber = parseEpisodeNumber(episode);
+  const episodeNumber = parseEpisodeParam(episode);
+  if (episodeNumber === null) {
+    return NextResponse.json({ error: 'Audio not found' }, { status: 404 });
+  }
 
   // First try filesystem
   const filePath = path.join(process.cwd(), 'mp3s', `${episode}.mp3`);
@@ -22,17 +21,15 @@ export async function GET(
   }
 
   // Then try Blob storage
-  if (episodeNumber > 0) {
-    try {
-      const blobUrl = await getAudioUrl(episodeNumber);
-      if (blobUrl) {
-        // Redirect to Blob URL for audio streaming
-        // Vercel Blob handles range requests natively
-        return NextResponse.redirect(blobUrl);
-      }
-    } catch {
-      // Blob storage not available
+  try {
+    const blobUrl = await getAudioUrl(episodeNumber);
+    if (blobUrl) {
+      // Redirect to Blob URL for audio streaming
+      // Vercel Blob handles range requests natively
+      return NextResponse.redirect(blobUrl);
     }
+  } catch {
+    // Blob storage not available
   }
 
   return NextResponse.json({ error: 'Audio not found' }, { status: 404 });

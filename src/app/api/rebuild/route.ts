@@ -1,25 +1,31 @@
 import { NextRequest, NextResponse } from 'next/server';
+import { checkAuth } from '@/lib/podreview-auth';
+import { parseEpisodeParam } from '@/lib/episode-format';
 import { triggerRebuild } from '@/lib/trigger-rebuild';
 
 /**
  * POST /api/rebuild
  * Trigger the ingest-episode GitHub Actions workflow for a specific episode.
- * Body: { episode: number }
+ * Body: { episode: number | string }
  */
 export async function POST(request: NextRequest) {
+  if (!checkAuth(request)) {
+    return NextResponse.json({ error: 'Unauthorized' }, { status: 401 });
+  }
+
   let episode: string;
   try {
     const body = await request.json();
     episode = String(body.episode);
-    if (!episode || episode === 'undefined') {
+    if (parseEpisodeParam(episode) === null) {
       return NextResponse.json(
-        { error: 'Missing episode number in request body' },
+        { error: 'Missing or invalid episode number in request body' },
         { status: 400 },
       );
     }
   } catch {
     return NextResponse.json(
-      { error: 'Invalid request body — expected { episode: number }' },
+      { error: 'Invalid request body — expected { episode: number | string }' },
       { status: 400 },
     );
   }

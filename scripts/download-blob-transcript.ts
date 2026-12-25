@@ -9,15 +9,16 @@ import * as fs from 'fs';
 import * as path from 'path';
 import * as dotenv from 'dotenv';
 import { loadTranscriptChecked } from '../src/lib/blob-storage';
+import { parseEpisodeParam } from '../src/lib/episode-format';
 
 dotenv.config({ path: '.env.local' });
 
-const raw = (process.argv[2] || '').replace(/^episode_/, '');
-const episodeNum = parseInt(raw, 10);
-if (!episodeNum || isNaN(episodeNum)) {
+const parsedEpisode = parseEpisodeParam(process.argv[2] || '');
+if (parsedEpisode === null) {
   console.error('Usage: npx tsx scripts/download-blob-transcript.ts <episode_number>');
   process.exit(1);
 }
+const episodeNum = parsedEpisode;
 
 async function main() {
   // 'patient': this file feeds the search index, so a stale copy silently
