@@ -12,6 +12,7 @@ import {
   AGENT_WEAK_EVIDENCE_THRESHOLD,
 } from './routing-policy';
 import { formatEpisodeLabel } from './episode-format';
+import { limitToolResult } from './agent-tool-result';
 
 // ─── Types ─────────────────────────────────────────────────────────────────
 
@@ -203,7 +204,7 @@ const AGENT_TOOLS: Anthropic.Tool[] = [
       properties: {
         episode_number: {
           type: 'number',
-          description: 'The episode number to read (1-300).',
+          description: 'The episode number to read.',
         },
       },
       required: ['episode_number'],
@@ -357,6 +358,7 @@ export async function runAgentSearch(
   let iterationCount = 0;
   let toolCallCount = 0;
   let toolErrorCount = 0;
+  let transcriptCharsUsed = 0;
   let fallbackReason: AgentSearchResult['fallbackReason'] = null;
   const startTime = Date.now();
 
@@ -457,15 +459,14 @@ export async function runAgentSearch(
           }
         }
 
-        // Truncate very long results to avoid blowing up context
-        const truncated = result.length > 15000
-          ? result.slice(0, 15000) + `\n\n[... truncated, ${result.length - 15000} chars omitted. Use more specific patterns or speaker_filter to narrow results.]`
-          : result;
+        // Keep results from blowing up context
+        const limited = limitToolResult(toolUse.name, result, transcriptCharsUsed);
+        transcriptCharsUsed = limited.transcriptCharsUsed;
 
         toolResults.push({
           type: 'tool_result',
           tool_use_id: toolUse.id,
-          content: truncated,
+          content: limited.content,
         });
       } catch (err) {
         toolErrorCount++;
@@ -511,7 +512,8 @@ export async function runAgentSearch(
       fallbackReason = 'weak_evidence';
     }
 
-    const answer = textBlock?.text ?? 'Unable to generate a response.';
+    const answer = textBlock?.text;
+    if (!answer) throw new Error('Agent final synthesis returned no text');
     return {
       answer: fallbackReason === 'weak_evidence'
         ? answer + '\n\n---\n*Based on limited evidence found in the transcripts.*'
@@ -522,13 +524,9 @@ export async function runAgentSearch(
       fallbackReason,
     };
   } catch (err) {
+    // Callers fall back to standard search when this throws; returning an empty
+    // answer would show the user a blank page.
     console.error('Agent final synthesis error:', err);
-    return {
-      answer: '',
-      sources: Array.from(collectedSources.values()),
-      iterationCount,
-      toolCallCount,
-      fallbackReason: fallbackReason ?? 'error_threshold',
-    };
+    throw err;
   }
 }
