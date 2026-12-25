@@ -347,6 +347,51 @@ ANSWER FORMAT:
 - For transcript excerpt requests, quote the passage verbatim with timestamps and speaker names. Include the full exchange — the setup, the riff, and the reactions.
 - Be thorough but concise — show key evidence, don't dump raw search results.`;
 
+// System prompt as a cacheable content block. A cache_control breakpoint on the
+// last (only) system block caches the tools + system prefix together, since
+// tools render before system. This prefix is identical across every iteration
+// and every query, so it is a stable anchor for prompt caching.
+const AGENT_SYSTEM_BLOCKS: Anthropic.TextBlockParam[] = [
+  { type: 'text', text: AGENT_SYSTEM_PROMPT, cache_control: { type: 'ephemeral' } },
+];
+
+// Place a single moving cache breakpoint on the last content block of the most
+// recent message, clearing any earlier message-level breakpoint first. Because
+// the conversation only ever grows (we append assistant + tool_result turns),
+// each iteration's breakpoint reads the entire prior conversation from cache
+// (~0.1x) and writes only the new suffix. One moving breakpoint is sufficient:
+// each turn appends only a few blocks, well within the 20-block lookback window,
+// so the previous iteration's cached prefix is always found.
+function clearCacheBreakpoints(messages: Anthropic.MessageParam[]): void {
+  for (const msg of messages) {
+    if (Array.isArray(msg.content)) {
+      for (const block of msg.content) {
+        if (block && typeof block === 'object' && 'cache_control' in block) {
+          delete (block as { cache_control?: unknown }).cache_control;
+        }
+      }
+    }
+  }
+}
+
+function applyMovingCacheBreakpoint(messages: Anthropic.MessageParam[]): void {
+  clearCacheBreakpoints(messages);
+
+  const last = messages[messages.length - 1];
+  if (!last) return;
+
+  if (typeof last.content === 'string') {
+    last.content = [
+      { type: 'text', text: last.content, cache_control: { type: 'ephemeral' } },
+    ];
+  } else if (Array.isArray(last.content) && last.content.length > 0) {
+    const lastBlock = last.content[last.content.length - 1] as {
+      cache_control?: { type: 'ephemeral' };
+    };
+    lastBlock.cache_control = { type: 'ephemeral' };
+  }
+}
+
 // ─── Agent Loop ────────────────────────────────────────────────────────────
 
 export async function runAgentSearch(
@@ -366,6 +411,12 @@ export async function runAgentSearch(
     { role: 'user', content: query },
   ];
 
+  // Prompt-cache telemetry (gate verbose per-iteration logging on env var).
+  let cacheReadTokens = 0;
+  let cacheWriteTokens = 0;
+  let uncachedInputTokens = 0;
+  const cacheDebug = process.env.AGENT_CACHE_DEBUG === 'true';
+
   for (let i = 0; i < AGENT_MAX_ITERATIONS; i++) {
     // Check timeout
     if (Date.now() - startTime > AGENT_TIMEOUT_MS) {
@@ -383,10 +434,11 @@ export async function runAgentSearch(
 
     let response: Anthropic.Message;
     try {
+      applyMovingCacheBreakpoint(messages);
       response = await client.messages.create({
         model: AGENT_SEARCH_MODEL,
         max_tokens: 4096,
-        system: AGENT_SYSTEM_PROMPT,
+        system: AGENT_SYSTEM_BLOCKS,
         tools: AGENT_TOOLS,
         messages,
       });
@@ -394,6 +446,20 @@ export async function runAgentSearch(
       console.error('Agent model error:', err);
       fallbackReason = 'error_threshold';
       break;
+    }
+
+    const usage = response.usage;
+    cacheReadTokens += usage.cache_read_input_tokens ?? 0;
+    cacheWriteTokens += usage.cache_creation_input_tokens ?? 0;
+    uncachedInputTokens += usage.input_tokens ?? 0;
+    if (cacheDebug) {
+      console.log(
+        `[agent-cache] iter ${iterationCount}: ` +
+          `read=${usage.cache_read_input_tokens ?? 0} ` +
+          `write=${usage.cache_creation_input_tokens ?? 0} ` +
+          `uncached=${usage.input_tokens ?? 0} | ` +
+          `cumulative read=${cacheReadTokens} write=${cacheWriteTokens} uncached=${uncachedInputTokens}`,
+      );
     }
 
     // If the model is done (no more tool calls), extract the answer
@@ -496,6 +562,10 @@ export async function runAgentSearch(
   });
 
   try {
+    // The final call omits tools, so its prefix can't match the loop's cached
+    // (tools + system + history) prefix. Strip the leftover moving breakpoint so
+    // we don't pay a pointless cache write on a prefix nothing will read back.
+    clearCacheBreakpoints(messages);
     const finalResponse = await client.messages.create({
       model: AGENT_SEARCH_MODEL,
       max_tokens: 4096,
