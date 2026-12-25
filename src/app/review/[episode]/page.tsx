@@ -159,6 +159,7 @@ function Editor({ auth }: { auth: string }) {
   const handleSave = async () => {
     if (!transcriptMeta) return;
     setSaving(true);
+    setError(null);
     try {
       const transcript: Transcript = { ...transcriptMeta, dialogues };
       const response = await fetch(`/api/transcripts/${episode}`, {
@@ -181,6 +182,7 @@ function Editor({ auth }: { auth: string }) {
       return;
     }
     setPublishing(true);
+    setError(null);
     setPublishStatus('idle');
     try {
       const response = await fetch('/api/rebuild', {
@@ -205,6 +207,7 @@ function Editor({ auth }: { auth: string }) {
     if (!confirmed) return;
 
     setResetting(true);
+    setError(null);
     try {
       const response = await fetch(`/api/transcripts/${episode}`, {
         method: 'DELETE',
@@ -217,8 +220,7 @@ function Editor({ auth }: { auth: string }) {
       // Reload the restored raw transcript
       window.location.reload();
     } catch (err) {
-      // Not setError: that replaces the editor and would drop unsaved edits
-      window.alert(err instanceof Error ? err.message : 'Failed to reset');
+      setError(err instanceof Error ? err.message : 'Failed to reset');
       setResetting(false);
     }
   };
@@ -264,7 +266,7 @@ function Editor({ auth }: { auth: string }) {
               const changes: CleanupChange[] = event.changes ?? [];
               if (changes.length === 0) {
                 setCleanupChanges(null);
-                setError('No issues found — transcript looks clean!');
+                window.alert('No issues found — transcript looks clean!');
               } else {
                 setCleanupChanges(changes);
               }
@@ -343,7 +345,9 @@ function Editor({ auth }: { auth: string }) {
     );
   }
 
-  if (error || !transcriptMeta) {
+  // Only a failed load replaces the page. Later errors show above the editor,
+  // so unsaved edits stay on screen.
+  if (!transcriptMeta) {
     return (
       <main className="min-h-screen p-8">
         <div className="max-w-4xl mx-auto">
@@ -370,6 +374,17 @@ function Editor({ auth }: { auth: string }) {
   return (
     <main className="min-h-screen pb-24">
       <div className="max-w-4xl mx-auto p-8">
+        {error && (
+          <div
+            role="alert"
+            className="sticky top-4 z-20 mb-6 flex items-center justify-between gap-4 bg-red-50 border border-red-200 text-red-700 px-4 py-3 rounded"
+          >
+            <span>{error}</span>
+            <button onClick={() => setError(null)} className="text-sm hover:underline">
+              Dismiss
+            </button>
+          </div>
+        )}
         <div className="flex items-center justify-between mb-6">
           <div>
             <Link href="/review" className="text-blue-600 hover:underline text-sm">

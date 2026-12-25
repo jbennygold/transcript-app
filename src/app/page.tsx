@@ -138,6 +138,7 @@ export default function Home() {
                 throw new Error(data.message);
               }
             } catch (parseErr) {
+              if (!(parseErr instanceof SyntaxError)) throw parseErr;
               console.error('Failed to parse SSE data:', line, parseErr);
             }
           }
@@ -168,6 +169,7 @@ export default function Home() {
   const handleDeepen = async () => {
     if (!searchedQuery.trim()) return;
 
+    setError(null);
     setDeepening(true);
     setDeepStreamingText('');
 
@@ -214,7 +216,7 @@ export default function Home() {
                 throw new Error(data.message);
               }
             } catch (parseErr) {
-              if (parseErr instanceof Error && parseErr.message.startsWith('Deep analysis failed')) throw parseErr;
+              if (!(parseErr instanceof SyntaxError)) throw parseErr;
               console.error('Failed to parse SSE data:', line, parseErr);
             }
           }
@@ -231,6 +233,7 @@ export default function Home() {
     e.preventDefault();
     if (!followUpQuery.trim() || !result) return;
 
+    setError(null);
     setFollowUpLoading(true);
     setFollowUpStreamingText('');
     setFollowUpAnswer(null);
@@ -283,7 +286,7 @@ export default function Home() {
                 throw new Error(data.message);
               }
             } catch (parseErr) {
-              if (parseErr instanceof Error && parseErr.message.startsWith('Follow-up failed')) throw parseErr;
+              if (!(parseErr instanceof SyntaxError)) throw parseErr;
               console.error('Failed to parse SSE data:', line, parseErr);
             }
           }
