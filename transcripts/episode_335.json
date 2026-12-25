@@ -1,0 +1,3801 @@
+{
+  "episode_number": 335,
+  "episode_name": "Escape Hatch Live Dune: Part Three 70MM IMAX Premiere Celebration (2026)",
+  "dialogues": [
+    {
+      "name": "B",
+      "timestamp": "0:07",
+      "text": "Hey everybody, it's Haitch, and welcome to the final installment of Escape Hatch, your portal into cinematic pocket universes. This week I'm joined as always by my co-host Jason."
+    },
+    {
+      "name": "C",
+      "timestamp": "0:27",
+      "text": "We return Escape Hatch to the Fremen!"
+    },
+    {
+      "name": "B",
+      "timestamp": "0:33",
+      "text": "And by all you beautiful people here in San Francisco tonight. 7 years in the making, we celebrate the journey we've taken and give our hottest takes live right after seeing Denis Villeneuve's Dune Part 3. If you're enjoying the show, we need your help. Take a minute to leave us a 5-star rating and a review wherever you listen to your podcasts, or just tell your friends about us because it really does help new listeners find the show. We also have a Discord server where you can hang out with us online whenever you want, and a Patreon We're shutting down, so you can't support us or unlock any exclusive perks. Links are in the show notes. And now, without further ado, Escape Hatch Live!"
+    },
+    {
+      "name": "D",
+      "timestamp": "1:23",
+      "text": "Whoa!"
+    },
+    {
+      "name": "C",
+      "timestamp": "1:23",
+      "text": "How about that?"
+    },
+    {
+      "name": "B",
+      "timestamp": "1:25",
+      "text": "How about that?"
+    },
+    {
+      "name": "C",
+      "timestamp": "1:26",
+      "text": "Thanks everyone for coming."
+    },
+    {
+      "name": "E",
+      "timestamp": "1:26",
+      "text": "Drive safe."
+    },
+    {
+      "name": "B",
+      "timestamp": "1:27",
+      "text": "All right, we'll see you guys. How's it going?"
+    },
+    {
+      "name": "C",
+      "timestamp": "1:31",
+      "text": "It's going great. I'm really excited to be here. You did a great job. Let's give it up for Matt, who like produced this whole event. He secured the venue, this beautiful studio, all these amazing graphics, spent all the tokens to get this."
+    },
+    {
+      "name": "B",
+      "timestamp": "1:48",
+      "text": "Many tokens were harmed in the making of this presentation. Absolutely. How was your day today? What did you do? Like, what was like I should prepare."
+    },
+    {
+      "name": "C",
+      "timestamp": "1:56",
+      "text": "My day was great. I, I meditated for a while. I thought about Dune. I read— I reorganized my Dune bookshelf behind me."
+    },
+    {
+      "name": "F",
+      "timestamp": "2:04",
+      "text": "Okay."
+    },
+    {
+      "name": "C",
+      "timestamp": "2:05",
+      "text": "I got— because I got the new Ace books, the 4— I got the 4 through 6 of the Ace books."
+    },
+    {
+      "name": "B",
+      "timestamp": "2:09",
+      "text": "Nerd."
+    },
+    {
+      "name": "C",
+      "timestamp": "2:10",
+      "text": "I put those, put those in the appropriate slot on the bookshelf. I had to move something down. It didn't no longer fit. So that was stressful because it was like, uh—"
+    },
+    {
+      "name": "B",
+      "timestamp": "2:16",
+      "text": "No, this sounds hard."
+    },
+    {
+      "name": "F",
+      "timestamp": "2:18",
+      "text": "You—"
+    },
+    {
+      "name": "B",
+      "timestamp": "2:18",
+      "text": "I noticed you were not at the tech demo run-through of show at 11 AM."
+    },
+    {
+      "name": "C",
+      "timestamp": "2:22",
+      "text": "I was not."
+    },
+    {
+      "name": "B",
+      "timestamp": "2:23",
+      "text": "You didn't make that?"
+    },
+    {
+      "name": "C",
+      "timestamp": "2:23",
+      "text": "That wasn't part of my process. My process was reorganizing the bookshelf."
+    },
+    {
+      "name": "B",
+      "timestamp": "2:27",
+      "text": "I understand. Well, we've been having a great time. Last night we had— make some noise if you came in from out of town for this show."
+    },
+    {
+      "name": "A",
+      "timestamp": "2:34",
+      "text": "Woo!"
+    },
+    {
+      "name": "C",
+      "timestamp": "2:36",
+      "text": "Thank you so much."
+    },
+    {
+      "name": "B",
+      "timestamp": "2:38",
+      "text": "So we had a whole crew of people who've rolled in from across the country. Some people have come in from across the globe, and we'll get into that a little bit later. But last night we had a killer time. We went to Little Chihuahua."
+    },
+    {
+      "name": "C",
+      "timestamp": "2:49",
+      "text": "Little Chihuahua. Yeah, you love that place."
+    },
+    {
+      "name": "B",
+      "timestamp": "2:52",
+      "text": "It's very solid. And then we went to The Page and we had drinks there."
+    },
+    {
+      "name": "C",
+      "timestamp": "2:55",
+      "text": "That's great. And yeah, I woke up at 3:50 this morning just in a blind sweat, just like the stone burner had gone off and you didn't know."
+    },
+    {
+      "name": "B",
+      "timestamp": "3:05",
+      "text": "What do I have to do? The prezo? I got to fix this stuff. I got to, you know, yeah, whatever, sort it out. So I've been, I've been sweating a little bit."
+    },
+    {
+      "name": "C",
+      "timestamp": "3:11",
+      "text": "That's good. It was good to keep you young. Yeah, that constant intermittent burst of adrenaline and panic is what will keep you young."
+    },
+    {
+      "name": "B",
+      "timestamp": "3:19",
+      "text": "In classic Escape Hatch fashion, I have to take off my sweater."
+    },
+    {
+      "name": "C",
+      "timestamp": "3:22",
+      "text": "It's too hot."
+    },
+    {
+      "name": "B",
+      "timestamp": "3:22",
+      "text": "Oh my God."
+    },
+    {
+      "name": "C",
+      "timestamp": "3:23",
+      "text": "You're going to see Matt's furry little friend. Here it is! Look at that! Every week, a little treat."
+    },
+    {
+      "name": "B",
+      "timestamp": "3:33",
+      "text": "That's what you pay for."
+    },
+    {
+      "name": "C",
+      "timestamp": "3:36",
+      "text": "That's the Patreon."
+    },
+    {
+      "name": "B",
+      "timestamp": "3:38",
+      "text": "So yeah, so this is crazy. This is a very special episode. This is our final episode of Escape Hatch after 7 years, uh, and we're gonna have a really great time. I just want to ask, if you have been a guest Host on this podcast. Will you please stand up?"
+    },
+    {
+      "name": "C",
+      "timestamp": "3:54",
+      "text": "A guest host? If you've been on the pod."
+    },
+    {
+      "name": "B",
+      "timestamp": "3:57",
+      "text": "Yes. Give it up. Give it up, ladies and gentlemen."
+    },
+    {
+      "name": "C",
+      "timestamp": "4:00",
+      "text": "Thank you so much."
+    },
+    {
+      "name": "B",
+      "timestamp": "4:03",
+      "text": "Thank you guys so much. Where's Biz? Biz was here."
+    },
+    {
+      "name": "C",
+      "timestamp": "4:06",
+      "text": "There's an assortment of dudes. Bunch of dudes."
+    },
+    {
+      "name": "B",
+      "timestamp": "4:11",
+      "text": "From white dudes to—"
+    },
+    {
+      "name": "C",
+      "timestamp": "4:12",
+      "text": "All the shades of white."
+    },
+    {
+      "name": "B",
+      "timestamp": "4:17",
+      "text": "But we are— we're very excited to— let me see, where's my clicker here? We're gonna do, just to get us started—"
+    },
+    {
+      "name": "C",
+      "timestamp": "4:26",
+      "text": "I'll advance it. Hold on."
+    },
+    {
+      "name": "B",
+      "timestamp": "4:28",
+      "text": "Oh, good. Okay, very nice. Thump that thing. Well, I thought since you guys have all come here and just watched this movie, we would start. So, Dune Part 3."
+    },
+    {
+      "name": "C",
+      "timestamp": "4:40",
+      "text": "Tuck in."
+    },
+    {
+      "name": "B",
+      "timestamp": "4:41",
+      "text": "Yeah. So just a quick FYI, as we were walking into the theater at 3 o'clock, our deep dive episode that Jason and I recorded On Tuesday dropped."
+    },
+    {
+      "name": "C",
+      "timestamp": "4:53",
+      "text": "Yeah, for people who were not with us, it's a less festive episode than this episode. I would describe the vibes as less Christmassy than maybe will be in this one."
+    },
+    {
+      "name": "B",
+      "timestamp": "5:03",
+      "text": "It was pretty spicy."
+    },
+    {
+      "name": "C",
+      "timestamp": "5:04",
+      "text": "It was. I mean, we yeah, yeah. But you'll listen to that, and then you'll listen to this, and it'll be great."
+    },
+    {
+      "name": "B",
+      "timestamp": "5:09",
+      "text": "Yes. So how was it? First of all, how was it for everybody in the room? How did you guys like doing part three?"
+    },
+    {
+      "name": "A",
+      "timestamp": "5:15",
+      "text": "It's great."
+    },
+    {
+      "name": "B",
+      "timestamp": "5:19",
+      "text": "Is it safe to say that Dune Part 2 is better than Dune Part 3? Yes? Make noise. That's kind of where I—"
+    },
+    {
+      "name": "C",
+      "timestamp": "5:29",
+      "text": "Was this— is anyone in the room, would they say Dune Part 3 is their favorite of the Dunes? Anyone want to make that case? There we go."
+    },
+    {
+      "name": "B",
+      "timestamp": "5:34",
+      "text": "Oh, hey, okay."
+    },
+    {
+      "name": "C",
+      "timestamp": "5:36",
+      "text": "Excellent. Good. I'm glad to see it represented."
+    },
+    {
+      "name": "B",
+      "timestamp": "5:39",
+      "text": "Net OG and his wife disagreed immediately."
+    },
+    {
+      "name": "G",
+      "timestamp": "5:41",
+      "text": "Yeah."
+    },
+    {
+      "name": "B",
+      "timestamp": "5:42",
+      "text": "It's like, no, absolutely."
+    },
+    {
+      "name": "C",
+      "timestamp": "5:43",
+      "text": "The relationship ended because of that Dune 3 take."
+    },
+    {
+      "name": "B",
+      "timestamp": "5:47",
+      "text": "So, so I will just say my big problem that I had when I saw the movie, I love Denis' invention for Dune Part 2 of making Chani the antagonist for Paul."
+    },
+    {
+      "name": "D",
+      "timestamp": "5:58",
+      "text": "Yeah."
+    },
+    {
+      "name": "B",
+      "timestamp": "5:58",
+      "text": "And the idea of making it clearer that Paul is somebody who is on an arc that is not good and not gonna work out. Although you're still sympathetic to him because he's trying to save the Fremen, he's trying to save the family, and he's trying to get revenge against the Harkonnens. What I realized, I didn't like Chani trying to capture the worms. I didn't like her working for Scytale, for the Bene Gesserit. And so I was really mad about that."
+    },
+    {
+      "name": "C",
+      "timestamp": "6:26",
+      "text": "Didn't like the worm dance. Didn't like that. Didn't think it was the best dance."
+    },
+    {
+      "name": "B",
+      "timestamp": "6:29",
+      "text": "Well, I mean, that— I mean, you can jump straight to the question. Was Quentin Tarantino an executive producer on this film?"
+    },
+    {
+      "name": "C",
+      "timestamp": "6:37",
+      "text": "Big feet got their say."
+    },
+    {
+      "name": "B",
+      "timestamp": "6:39",
+      "text": "A lot, right?"
+    },
+    {
+      "name": "C",
+      "timestamp": "6:40",
+      "text": "Maybe it was like a— maybe it was like part of like the, like the Ellison takeover of Warner Brothers. There's got to be a feet thing."
+    },
+    {
+      "name": "B",
+      "timestamp": "6:47",
+      "text": "Yeah, yeah, yeah."
+    },
+    {
+      "name": "C",
+      "timestamp": "6:48",
+      "text": "We'll put the movie out, but there's a quota."
+    },
+    {
+      "name": "B",
+      "timestamp": "6:50",
+      "text": "Yeah, there's a quota you have to hit."
+    },
+    {
+      "name": "C",
+      "timestamp": "6:51",
+      "text": "Those piggies were on display."
+    },
+    {
+      "name": "B",
+      "timestamp": "6:52",
+      "text": "Yeah, so I really wanted— I wanted Chani to be the hero of the movie, right? I wanted her to be the one that was sort of like saving the day and her to be, uh, to be sacrificed in the midst of saving Paul. So that was my problem that I had after seeing the first movie, and I realized, Jason, That's chud behavior. Oh, that was like some Last Jedi bullshit. Like, I'm mad Luke didn't do what I wanted."
+    },
+    {
+      "name": "C",
+      "timestamp": "7:17",
+      "text": "Okay."
+    },
+    {
+      "name": "B",
+      "timestamp": "7:18",
+      "text": "And so I had to kind of get around that."
+    },
+    {
+      "name": "C",
+      "timestamp": "7:20",
+      "text": "Oh, that's good."
+    },
+    {
+      "name": "B",
+      "timestamp": "7:21",
+      "text": "Chani is on a journey. She's doing the best thing that she can, right? Thinks by putting Shai-Hulud out there and dispersing power, that will allow the Fremen to live in true freedom, right?"
+    },
+    {
+      "name": "C",
+      "timestamp": "7:33",
+      "text": "That's great. I'm glad you went on this journey. I still think that there's some problems with Chani where she— I mean, basically that she kind of like feels like she's always sort of behind the worm, so to speak. Like, she's kind of always catching up to new facts. But I mean, Zendaya, we still love Zendaya."
+    },
+    {
+      "name": "B",
+      "timestamp": "7:48",
+      "text": "Incredible."
+    },
+    {
+      "name": "C",
+      "timestamp": "7:48",
+      "text": "Um, we love like sort of, you know, seeing her out there being lethal. Well, that, that, that's all good. I would say in general, like my second viewing the movie, I, I did really like it a lot more. I think a big part of that was because it was 70mm, um, IMAX. It just seemed like brighter and bigger than when we saw it."
+    },
+    {
+      "name": "B",
+      "timestamp": "8:03",
+      "text": "You believe that screen, you guys?"
+    },
+    {
+      "name": "C",
+      "timestamp": "8:04",
+      "text": "Yeah, I really want to see it in Atmos too and like feel the, feel the sound. Um, so I really enjoyed it a lot more, the second movie."
+    },
+    {
+      "name": "B",
+      "timestamp": "8:13",
+      "text": "I talked to a couple people who called out that in the quiet moments, like in the desert, you could hear the projector."
+    },
+    {
+      "name": "C",
+      "timestamp": "8:19",
+      "text": "Yeah, it was just cool."
+    },
+    {
+      "name": "B",
+      "timestamp": "8:21",
+      "text": "Loud-ass fuck. It's a huge projector. The film is like this big."
+    },
+    {
+      "name": "G",
+      "timestamp": "8:25",
+      "text": "Yeah."
+    },
+    {
+      "name": "B",
+      "timestamp": "8:25",
+      "text": "Um, and that was really magic. That totally transported me."
+    },
+    {
+      "name": "C",
+      "timestamp": "8:28",
+      "text": "It was great. It was really good. I did have like one of my, one of my friends who's here like asked me on the way into this venue, he was like, why didn't he just return uh, Arrakis to the Fremen earlier? Like, why go through all this mishegas? And I was like, fair question. Fair. A real, a real fair question, um, that you can read, you can read into. I just do think, like, narratively there are, you know, there are some, some holes. But as a, as a moviegoing experience, it was so much, so pleasurable seeing with all of our friends."
+    },
+    {
+      "name": "B",
+      "timestamp": "8:58",
+      "text": "Yeah."
+    },
+    {
+      "name": "C",
+      "timestamp": "8:59",
+      "text": "Like, seeing all the, you know, seeing it on the big screen and getting experience the second time, it definitely went up in my estimation, and I want to see it again. Whereas after the first viewing, I was like, I'm gonna need a minute to, like, Um, we had a text thread going and it was, it was tough. Now, speaking of text thread, can we, can we just— I, I don't know where this is on your outline, but I, I have to expose Matt that like earlier today in a text thread, he made the contention that Dune Part 3 has the same star rating for him as Avengers: Doomsday."
+    },
+    {
+      "name": "B",
+      "timestamp": "9:30",
+      "text": "Just hold on, hold on, please."
+    },
+    {
+      "name": "H",
+      "timestamp": "9:33",
+      "text": "I feel—"
+    },
+    {
+      "name": "B",
+      "timestamp": "9:34",
+      "text": "Hold on, don't—"
+    },
+    {
+      "name": "C",
+      "timestamp": "9:35",
+      "text": "I feel I just can't go any longer in this podcast without getting that off my— I just need you to know what kind of monster we're dealing with before we continue to anything else."
+    },
+    {
+      "name": "B",
+      "timestamp": "9:44",
+      "text": "Don't break the sacred timeline."
+    },
+    {
+      "name": "C",
+      "timestamp": "9:45",
+      "text": "I was like, I don't know what that means. I don't see those movies."
+    },
+    {
+      "name": "B",
+      "timestamp": "9:50",
+      "text": "Okay, fair enough. You have seen those movies."
+    },
+    {
+      "name": "C",
+      "timestamp": "9:52",
+      "text": "I've seen some of them."
+    },
+    {
+      "name": "B",
+      "timestamp": "9:53",
+      "text": "Okay, all right, all right, very good. Um, the other thing, I just, I love watching Paul walking. Like when he is like, he is—"
+    },
+    {
+      "name": "C",
+      "timestamp": "10:02",
+      "text": "oh yeah, swagger. His neck, Timothée. What do you think the Timothée Chalamet neck workout was for this movie? Because like, I feel like his neck size went from like a 15.5 to like a 21 or something. Like, he really— I mean, like, I don't think he had a collared shirt that fit after doing this movie. Like, I don't know if it was like the hair. Maybe it was because maybe it was partly emphasized by the hair. I do— I need to know about the neck. I need to know what happened."
+    },
+    {
+      "name": "B",
+      "timestamp": "10:23",
+      "text": "Well, part of it too, for me, like, how can I go to Amon Arrakeen?"
+    },
+    {
+      "name": "C",
+      "timestamp": "10:28",
+      "text": "Looks great."
+    },
+    {
+      "name": "B",
+      "timestamp": "10:29",
+      "text": "The mud bath."
+    },
+    {
+      "name": "C",
+      "timestamp": "10:31",
+      "text": "The mud bath. Oh my— well, and she comes out of the scene in the mud bath and her skin is like flawless. Like, it really worked. Like, I mean, it was a harrowing experience, obviously, of her wandering through the maze for literally no reason, covered in mud. I loved all that. I have no problem that it has no justification, but then it's like literal hard cut and she's just back in like black robes, skin looking amazing. One thing I did notice on this viewing is Florence disappears from the movie for a significant— because, because it's not— it's Scytale who, as Florence, gets off on the, on the thopter."
+    },
+    {
+      "name": "B",
+      "timestamp": "11:06",
+      "text": "Yeah."
+    },
+    {
+      "name": "C",
+      "timestamp": "11:07",
+      "text": "And Florence is just hiding out in the palace at Arrakeen until she frees Edric some 12 hours. She's like, it's time to go, people are— it's Time to go. Like your Waymo is here. Like I it's like very strange. Like what she's been doing, and then we don't see her again. That's it. She does that one thing, and then we don't see her until the epilogue."
+    },
+    {
+      "name": "B",
+      "timestamp": "11:25",
+      "text": "No, I think that's right. And and I think I love the fact that Florence Pugh had a bigger role in the film."
+    },
+    {
+      "name": "C",
+      "timestamp": "11:30",
+      "text": "What do you guys think? Yeah, yeah."
+    },
+    {
+      "name": "B",
+      "timestamp": "11:31",
+      "text": "Do it for you guys. Yeah, she was killer."
+    },
+    {
+      "name": "G",
+      "timestamp": "11:33",
+      "text": "Yeah."
+    },
+    {
+      "name": "B",
+      "timestamp": "11:33",
+      "text": "And and so the problem was her screen time was taken away from Chani's time. So like that's the balance, and then it shifts to Chani for the second half."
+    },
+    {
+      "name": "C",
+      "timestamp": "11:42",
+      "text": "I, I enjoyed on this viewing too, like, the, the whole concept of the temptation of the ghola. Another thing I noticed in this was like the, the whole conspiracy party shows up on Arrakeen and like, we've come with a proposal, we've come to negotiate, we're here to negotiate with a proposal, that's why we're here, we are negotiating, we have a proposal. And then Paul says, what's the proposal? And Haytch says, I'm the proposal. And it's like, like, what, what does that What does that mean? What was the proposal? Like, why are you here?"
+    },
+    {
+      "name": "D",
+      "timestamp": "12:14",
+      "text": "Like, what?"
+    },
+    {
+      "name": "C",
+      "timestamp": "12:14",
+      "text": "Like, it raises— and then they just start killing everyone. It's like, like, it's not a real good negotiation, like, on any, on any terms. But I enjoy the conceit of there's like a ghola who can give you back a version of your previous life as they maybe can find a version of their previous life. And what would you give up to, uh, what would you give up To get that. The only problem with that is that for, for Alia, it turns out like, I'll give up anything and I'll be better off by, by having like my goal of boyfriend now. Like, I will no longer be a psychopath if I can just have this bro."
+    },
+    {
+      "name": "B",
+      "timestamp": "12:51",
+      "text": "She's volatile. That's volatile."
+    },
+    {
+      "name": "C",
+      "timestamp": "12:54",
+      "text": "Very volatile. Yeah, but I like it when she was crazy. Like, I thought it was better when she was crazy and then she kind of simmers down."
+    },
+    {
+      "name": "B",
+      "timestamp": "13:00",
+      "text": "No, no, very good. I like ATJ for sure."
+    },
+    {
+      "name": "C",
+      "timestamp": "13:03",
+      "text": "Yeah."
+    },
+    {
+      "name": "B",
+      "timestamp": "13:04",
+      "text": "I thought it was good. So let's just back up for a minute as we wrap up the Dune portion. So where are we now? We've finished through Messiah, which I think was Herbert's original kind of key focus. So what do we take away from Dune itself and kind of the key themes that we got here relative to today, what's going on?"
+    },
+    {
+      "name": "C",
+      "timestamp": "13:27",
+      "text": "Prophecy, the gift of prophecy sucks. Yeah, don't do it. It's a bad, bad idea."
+    },
+    {
+      "name": "B",
+      "timestamp": "13:33",
+      "text": "You're not anybody who has that."
+    },
+    {
+      "name": "C",
+      "timestamp": "13:34",
+      "text": "Like, you don't want to be the guy who has the gift of prophecy. It's not going to work out well for you. You're gonna like constantly— I mean, because the most charitable, like, the, the answer to, as like I think Silly was pointing out to me before, like, the most charitable answer is like, why didn't Paul just turn over the Fremen Arrakis earlier? Is because any vision of the future that he saw in which he did that, Chani was worse. Yeah. And like, and specifically like Chani would die, which is the same reason why it goes south in Part 2. So it's like This, this whole idea that Herbert is obsessed with of being constrained by prophecy, um, is really interesting and like is something they're playing with even in this movie. So don't, don't be a part— don't— no prophecy. Prophecy bad."
+    },
+    {
+      "name": "B",
+      "timestamp": "14:09",
+      "text": "Um, love conquers all."
+    },
+    {
+      "name": "C",
+      "timestamp": "14:12",
+      "text": "Love conquers all. I mean, awaken to the true light of Islam. Um, uh, yeah, there's— I mean, and like from where it goes from here, I mean, I think another question folks asked me as we were coming in is like, are What are they gonna do more? And they kind of have to do more because I assume the movie is gonna perform more. Oh, okay. Sorry. I didn't know that. Okay. Sorry. Yeah."
+    },
+    {
+      "name": "B",
+      "timestamp": "14:34",
+      "text": "Okay. Anybody have a question that you want?"
+    },
+    {
+      "name": "G",
+      "timestamp": "14:38",
+      "text": "Yeah."
+    },
+    {
+      "name": "C",
+      "timestamp": "14:38",
+      "text": "Questions about Dune."
+    },
+    {
+      "name": "B",
+      "timestamp": "14:39",
+      "text": "Questions about Dune Part 3 before we keep going. Cayman. You can have one question. We have time for one."
+    },
+    {
+      "name": "A",
+      "timestamp": "14:58",
+      "text": "Yeah."
+    },
+    {
+      "name": "B",
+      "timestamp": "14:58",
+      "text": "What was our favorite visual element of the movie?"
+    },
+    {
+      "name": "C",
+      "timestamp": "15:01",
+      "text": "That's a great question."
+    },
+    {
+      "name": "B",
+      "timestamp": "15:02",
+      "text": "And we were nervous because Greg Fraser, who was the incredible director of photography for the first 2 movies, left. And then Denis partnered with Linus Sandgren, who had done La La Land and First Man and Babylon. So a really strong Vision. I thought the movie looked great. I looked at Amir earlier today, and he was saying that he thought it was kind of washed out in the desert and then some of the dark scenes. It's it's tough when you're doing like a night attack scene. Like that can be hard to see."
+    },
+    {
+      "name": "C",
+      "timestamp": "15:31",
+      "text": "I mean, I love you know there's this thing he talked about in an interview at a roundtable interview where his daughter actually was in charge or was doing photography on this quote unquote psychedelic unit, and we knew we knew oh yeah yeah Tanya was doing the the second unit stuff, but there's a psychedelic unit. And I don't know if they did like sort of the, um, the solvent, like, you know, 2001-inspired kind of, you know, what it— like, I thought all the stuff when they fold space from Wallach 9 to Arrakis—"
+    },
+    {
+      "name": "B",
+      "timestamp": "16:00",
+      "text": "Very cool."
+    },
+    {
+      "name": "C",
+      "timestamp": "16:00",
+      "text": "Was phenomenal. And like all the visuals of that, the way that Edric's sarcophagus looks, like the, you know, the, the ships going into each other, all that looked incredible. Apparently Denis also said he was unsatisfied with the look of the ships in the previous 2 movies. And so he completely was like, that was trash, we're doing this thing, which is a crazy thing to say. Um, and I, I mean, I, I don't agree."
+    },
+    {
+      "name": "D",
+      "timestamp": "16:21",
+      "text": "Please."
+    },
+    {
+      "name": "C",
+      "timestamp": "16:21",
+      "text": "I don't think the previous parts look like trash, but I thought that whole sequence was good. My favorite small detail I noticed on this one is I love the way they do the folding space moment in particular. There's like a close-up of, of Pugh with like the light going over her face, and then there's one on, uh, on Arpatz, and he does this little like Just absolutely pornographic lip curl thing. Like, it is just so unnecessarily—"
+    },
+    {
+      "name": "B",
+      "timestamp": "16:45",
+      "text": "Ghostly."
+    },
+    {
+      "name": "C",
+      "timestamp": "16:46",
+      "text": "Yeah, it was. It— I love— so I love that. I was, I was strongly for that whole sequence of the movie. I thought it was great. I think the first third of the movie in general is incredibly strong, um, and I was really excited to see it again."
+    },
+    {
+      "name": "B",
+      "timestamp": "16:59",
+      "text": "Not to come back to Aman Arakin again, but like Paul's like tunic or like his robe."
+    },
+    {
+      "name": "C",
+      "timestamp": "17:05",
+      "text": "Yeah, it looks great. a little button."
+    },
+    {
+      "name": "B",
+      "timestamp": "17:07",
+      "text": "Like, just like—"
+    },
+    {
+      "name": "C",
+      "timestamp": "17:08",
+      "text": "it's always very relatable in these pods where we talk about how much we—"
+    },
+    {
+      "name": "B",
+      "timestamp": "17:11",
+      "text": "Christmas ideas, guys."
+    },
+    {
+      "name": "C",
+      "timestamp": "17:12",
+      "text": "Oh yeah, yeah. Other questions? Space Monkey, Space Monkey, go for it."
+    },
+    {
+      "name": "A",
+      "timestamp": "17:19",
+      "text": "When I saw the age of adolescent children, yeah, yeah, yeah, yeah. director storytellers don't necessarily have the vision for adaptation. It might be more spectacularly inclined. Dune Messiah is basically about some L2 people from the government trying to assassinate the important people in the government, right?"
+    },
+    {
+      "name": "I",
+      "timestamp": "17:44",
+      "text": "Yeah."
+    },
+    {
+      "name": "A",
+      "timestamp": "17:45",
+      "text": "And what his children do about it. It's basically exactly the same thing."
+    },
+    {
+      "name": "F",
+      "timestamp": "17:48",
+      "text": "Yeah."
+    },
+    {
+      "name": "A",
+      "timestamp": "17:48",
+      "text": "Now they found a way to make Dune Messiah still a war movie and a conspiracy movie."
+    },
+    {
+      "name": "F",
+      "timestamp": "17:53",
+      "text": "Yeah."
+    },
+    {
+      "name": "A",
+      "timestamp": "17:54",
+      "text": "How do you think they do the next one and connect them all?"
+    },
+    {
+      "name": "B",
+      "timestamp": "17:56",
+      "text": "No, I think that's a very good question. really mined a lot of stuff from Children and from Heretics and other people."
+    },
+    {
+      "name": "C",
+      "timestamp": "18:04",
+      "text": "No laser tigers yet though. They still got laser tigers, which is—"
+    },
+    {
+      "name": "B",
+      "timestamp": "18:07",
+      "text": "They still have laser tigers, that's true. So I think the jury's still out. I realized they really nerfed the kids because in the—"
+    },
+    {
+      "name": "C",
+      "timestamp": "18:14",
+      "text": "Yeah, the kids are not preborn."
+    },
+    {
+      "name": "B",
+      "timestamp": "18:16",
+      "text": "They're babies. Yeah, they already have— like Alia, they're kind of like Abomination. They already have full memory and, and are super intelligent. Here they don't even know who their dad is. Like, they don't recognize their dad when he's face to face. So stay tuned, stay tuned for how that's gonna develop. Okay, last one, Brandon."
+    },
+    {
+      "name": "C",
+      "timestamp": "18:32",
+      "text": "Good question. They should have done that. There's no good reason. Those— they should have done that."
+    },
+    {
+      "name": "B",
+      "timestamp": "18:45",
+      "text": "They did the drumroll thing."
+    },
+    {
+      "name": "C",
+      "timestamp": "18:46",
+      "text": "They did the drums, but they didn't do the epigraph."
+    },
+    {
+      "name": "B",
+      "timestamp": "18:49",
+      "text": "Yeah, that's—"
+    },
+    {
+      "name": "C",
+      "timestamp": "18:50",
+      "text": "which is like, I think, I think it's a miss because like the epigraphs are pretty key to Dune. And it sounds fucking awesome."
+    },
+    {
+      "name": "B",
+      "timestamp": "18:56",
+      "text": "That's that's minus one half star."
+    },
+    {
+      "name": "C",
+      "timestamp": "18:57",
+      "text": "Yeah, thank you. Yeah, now I hate the movie. Thanks."
+    },
+    {
+      "name": "B",
+      "timestamp": "19:01",
+      "text": "We were so close. Yeah. Okay."
+    },
+    {
+      "name": "C",
+      "timestamp": "19:04",
+      "text": "All right."
+    },
+    {
+      "name": "B",
+      "timestamp": "19:04",
+      "text": "Well, let's keep going."
+    },
+    {
+      "name": "C",
+      "timestamp": "19:06",
+      "text": "Let's keep going. Got a lot of. I see a lot of outlines."
+    },
+    {
+      "name": "B",
+      "timestamp": "19:09",
+      "text": "I have to say to you, Jason. Let's see, Jason. Can we do some hatch news?"
+    },
+    {
+      "name": "A",
+      "timestamp": "19:17",
+      "text": "Hatch news. Would you like to know more?"
+    },
+    {
+      "name": "C",
+      "timestamp": "19:20",
+      "text": "Beyond!"
+    },
+    {
+      "name": "B",
+      "timestamp": "19:21",
+      "text": "Hatchoos! Okay, so guys, it's Dunesday. It's Dunesday."
+    },
+    {
+      "name": "H",
+      "timestamp": "19:26",
+      "text": "This is it."
+    },
+    {
+      "name": "B",
+      "timestamp": "19:26",
+      "text": "Dune came out. Avengers: Doomsday came out. Some people have said Avengers: Doomsday is just as good as Dune."
+    },
+    {
+      "name": "C",
+      "timestamp": "19:34",
+      "text": "Some people have said that."
+    },
+    {
+      "name": "B",
+      "timestamp": "19:36",
+      "text": "So, so Jason, I know you—"
+    },
+    {
+      "name": "C",
+      "timestamp": "19:39",
+      "text": "One person."
+    },
+    {
+      "name": "B",
+      "timestamp": "19:39",
+      "text": "You have not seen this movie."
+    },
+    {
+      "name": "C",
+      "timestamp": "19:41",
+      "text": "Yeah."
+    },
+    {
+      "name": "B",
+      "timestamp": "19:41",
+      "text": "You have nothing to say about this movie."
+    },
+    {
+      "name": "C",
+      "timestamp": "19:43",
+      "text": "I've seen all the spoilers about it."
+    },
+    {
+      "name": "B",
+      "timestamp": "19:44",
+      "text": "That's great."
+    },
+    {
+      "name": "C",
+      "timestamp": "19:46",
+      "text": "I've seen TikTok screencam grabs of all the spoilers of Doomsday."
+    },
+    {
+      "name": "B",
+      "timestamp": "19:50",
+      "text": "Yes. Well, I just—"
+    },
+    {
+      "name": "C",
+      "timestamp": "19:51",
+      "text": "how it was intended to be watched."
+    },
+    {
+      "name": "B",
+      "timestamp": "19:53",
+      "text": "I would love it if you guys would help me. I want to press into service a podcaster who is here, who has flown in from the East Coast."
+    },
+    {
+      "name": "A",
+      "timestamp": "20:00",
+      "text": "Oh, wow."
+    },
+    {
+      "name": "B",
+      "timestamp": "20:01",
+      "text": "Who taught me everything I know about podcasts. So please welcome to the stage Dale Underscore. Let's go, Dale!"
+    },
+    {
+      "name": "C",
+      "timestamp": "20:09",
+      "text": "What a treat."
+    },
+    {
+      "name": "B",
+      "timestamp": "20:12",
+      "text": "Is his mic on? Let's go, Dale! So as we celebrate, uh, the end of Escape Hatch, I just want to shout out Dale had a podcast called Paper Keg that back in 2013 I used to listen to, and I started a Discord for that community. And out of that community, Escape Hatch and 70mm and Bat and Spider, which is Dale's new podcast, and a bunch of podcasts were all born. But I learned everything about commitment and friendship and really making special content for people and how much people can appreciate that from Dale. So I want to say thank you, Dale, for teaching."
+    },
+    {
+      "name": "C",
+      "timestamp": "20:53",
+      "text": "Yeah, yeah. Thanks. Thank you so much."
+    },
+    {
+      "name": "E",
+      "timestamp": "20:57",
+      "text": "I really appreciate that. He rewards me by asking me how I felt about the blackface in Trading Places."
+    },
+    {
+      "name": "C",
+      "timestamp": "21:02",
+      "text": "That's right. That's an all-time pod moment. That's a really good one. Dale, what do you think about Dan Aykroyd doing blackface in Trading Places? Do you think that still works?"
+    },
+    {
+      "name": "E",
+      "timestamp": "21:13",
+      "text": "My voice funny to you?"
+    },
+    {
+      "name": "C",
+      "timestamp": "21:14",
+      "text": "Why do you laugh at that so much?"
+    },
+    {
+      "name": "E",
+      "timestamp": "21:15",
+      "text": "My voice is incredibly jacked up too, so I apologize."
+    },
+    {
+      "name": "C",
+      "timestamp": "21:19",
+      "text": "It's because you were screaming. You were doing the war screaming at Doomsday. Yeah."
+    },
+    {
+      "name": "A",
+      "timestamp": "21:23",
+      "text": "Okay."
+    },
+    {
+      "name": "B",
+      "timestamp": "21:23",
+      "text": "So what did you think of Doomsday? How did you like it? Spoiler-free, spoiler-free, spoiler-free, spoiler-free."
+    },
+    {
+      "name": "E",
+      "timestamp": "21:30",
+      "text": "I really liked it. I loved As a whole thing, I think the ending kind of pays off the, uh, the first bit of movie."
+    },
+    {
+      "name": "F",
+      "timestamp": "21:40",
+      "text": "Mm-hmm."
+    },
+    {
+      "name": "E",
+      "timestamp": "21:41",
+      "text": "I think, I think it's pretty logical. We were talking about it earlier. It's, it's, uh, it's a pretty logical way to kind of tie up some stuff that they, they committed themselves to because it seems like fandom wanted that at a time, but also they, they needed a path forward. So they, you know, they just, they whipped it all up and they found a way. They found a way to include a lot of fan service-y stuff. It felt like a huge comic book event, like a 12-issue, yeah, masterful event, a maximum in, in like 2 and a half hours. I really appreciate it."
+    },
+    {
+      "name": "C",
+      "timestamp": "22:16",
+      "text": "It seems like people who are big comics fans love this."
+    },
+    {
+      "name": "E",
+      "timestamp": "22:19",
+      "text": "Yeah, yeah, absolutely."
+    },
+    {
+      "name": "C",
+      "timestamp": "22:20",
+      "text": "Real comics fans."
+    },
+    {
+      "name": "B",
+      "timestamp": "22:21",
+      "text": "Anybody in here—"
+    },
+    {
+      "name": "E",
+      "timestamp": "22:22",
+      "text": "that's a good point."
+    },
+    {
+      "name": "B",
+      "timestamp": "22:23",
+      "text": "Has anyone seen Avengers: Doomsday? Make some noise."
+    },
+    {
+      "name": "E",
+      "timestamp": "22:26",
+      "text": "You're the real ones out there."
+    },
+    {
+      "name": "C",
+      "timestamp": "22:27",
+      "text": "And there was like a little meetup event around it, and people I talked to seem to have enjoyed it. So that's great."
+    },
+    {
+      "name": "B",
+      "timestamp": "22:34",
+      "text": "Well, and so that's a big question. How was Doomsday gonna go versus Dune? And Doomsday is tracking $400 to $425 million."
+    },
+    {
+      "name": "C",
+      "timestamp": "22:44",
+      "text": "It's a grip."
+    },
+    {
+      "name": "A",
+      "timestamp": "22:45",
+      "text": "Wow."
+    },
+    {
+      "name": "C",
+      "timestamp": "22:45",
+      "text": "It's a grip, brother."
+    },
+    {
+      "name": "B",
+      "timestamp": "22:46",
+      "text": "Dune tracking $85 to $115 million."
+    },
+    {
+      "name": "C",
+      "timestamp": "22:50",
+      "text": "That's a big range. It's a, it's a big range."
+    },
+    {
+      "name": "B",
+      "timestamp": "22:53",
+      "text": "What's crazy, Dune did $20 million Last night versus $12 million for part 2. So we're, we're ahead of the game."
+    },
+    {
+      "name": "E",
+      "timestamp": "23:00",
+      "text": "Amazing."
+    },
+    {
+      "name": "C",
+      "timestamp": "23:01",
+      "text": "I mean, we rented out that whole-ass theater. I mean, that's like a bunch of tickets right there, right? I mean, I'm not—"
+    },
+    {
+      "name": "B",
+      "timestamp": "23:06",
+      "text": "Thank you guys. All right."
+    },
+    {
+      "name": "E",
+      "timestamp": "23:07",
+      "text": "Yeah."
+    },
+    {
+      "name": "B",
+      "timestamp": "23:07",
+      "text": "Yeah, we did it. We did our part."
+    },
+    {
+      "name": "C",
+      "timestamp": "23:10",
+      "text": "We did our part. We helped."
+    },
+    {
+      "name": "A",
+      "timestamp": "23:11",
+      "text": "Yeah."
+    },
+    {
+      "name": "B",
+      "timestamp": "23:12",
+      "text": "Yeah, I just, I, I went in with such low expectations for Doomsday. Yeah, this movie looks like trash. Like, the graphics are terrible. It's the opposite of Dune."
+    },
+    {
+      "name": "E",
+      "timestamp": "23:23",
+      "text": "Completely."
+    },
+    {
+      "name": "B",
+      "timestamp": "23:23",
+      "text": "Yeah, but I have just completed the MCU journey with Sam, who is 8 years old turning 9 in a week and a half, and he was like fired up and he was like fist pumping as it was going and turning to me."
+    },
+    {
+      "name": "C",
+      "timestamp": "23:36",
+      "text": "That makes it— that makes it fun. Maybe I should take— maybe I should take the kids and I'll make it, make it enjoyable for me."
+    },
+    {
+      "name": "B",
+      "timestamp": "23:42",
+      "text": "Your kids without you? Yeah, I had to—"
+    },
+    {
+      "name": "E",
+      "timestamp": "23:45",
+      "text": "I had to break it to my kids that I decided to come to the Dune Pod meetup."
+    },
+    {
+      "name": "C",
+      "timestamp": "23:49",
+      "text": "Yeah, fuck them."
+    },
+    {
+      "name": "E",
+      "timestamp": "23:50",
+      "text": "We had tickets for last night to go see the movie. And my, my son still got to go last night, and my 14-year-old was so fired up. Just this, this complete battle royale of everybody on screen that he had whispers of. Like, he went back with me to watch X-Men and X-Men 2 because of this movie, which is so cool for me. And for him to be freaking out about it was just— it gave me a new appreciation."
+    },
+    {
+      "name": "C",
+      "timestamp": "24:15",
+      "text": "He's watching Frasier reruns."
+    },
+    {
+      "name": "A",
+      "timestamp": "24:20",
+      "text": "Absolutely."
+    },
+    {
+      "name": "E",
+      "timestamp": "24:20",
+      "text": "Yeah, it was, it was really, really a special— so I got to call him today after the movie and talk about it."
+    },
+    {
+      "name": "H",
+      "timestamp": "24:26",
+      "text": "But—"
+    },
+    {
+      "name": "E",
+      "timestamp": "24:26",
+      "text": "Oh, that's great. It's really, really like cool because, you know, for him, Scott Summers and, and like, you know, they, they've been— they've— but Scott, like, those X-Men existed in my life since 2000. So like, for him is like, wow, these guys have been around for a long time. And, you know, and like, uh, Like, now Marvel's like tying it up with this crazy-ass movie."
+    },
+    {
+      "name": "B",
+      "timestamp": "24:52",
+      "text": "Yeah, and we'll see, we'll see how it all lands, you know."
+    },
+    {
+      "name": "C",
+      "timestamp": "24:56",
+      "text": "Yeah."
+    },
+    {
+      "name": "E",
+      "timestamp": "24:56",
+      "text": "Oh yeah, there's definitely like continuation material."
+    },
+    {
+      "name": "B",
+      "timestamp": "24:59",
+      "text": "It's just crazy, this idea of this meta world that they're trying to tell stories in, where the lawyers and the legal licensing rights and all the actor contracts— yeah, defines—"
+    },
+    {
+      "name": "C",
+      "timestamp": "25:09",
+      "text": "that's the best part. The spreadsheets are really the best part about it."
+    },
+    {
+      "name": "D",
+      "timestamp": "25:12",
+      "text": "Yeah."
+    },
+    {
+      "name": "E",
+      "timestamp": "25:13",
+      "text": "But I will say, you know, for such a big event movie like that, I honestly don't know if any two actors were in the same room for any of it."
+    },
+    {
+      "name": "C",
+      "timestamp": "25:24",
+      "text": "Exactly."
+    },
+    {
+      "name": "E",
+      "timestamp": "25:25",
+      "text": "It felt like one person behind like the Disney Dome."
+    },
+    {
+      "name": "I",
+      "timestamp": "25:29",
+      "text": "Yeah."
+    },
+    {
+      "name": "E",
+      "timestamp": "25:29",
+      "text": "None of the sets felt real."
+    },
+    {
+      "name": "C",
+      "timestamp": "25:31",
+      "text": "Yeah."
+    },
+    {
+      "name": "E",
+      "timestamp": "25:32",
+      "text": "It was like a mess in that sense. Huge mess."
+    },
+    {
+      "name": "C",
+      "timestamp": "25:34",
+      "text": "It's Skype."
+    },
+    {
+      "name": "B",
+      "timestamp": "25:35",
+      "text": "Great job, guys. Great job, guys. Okay, let's give it up for Dale Underscore."
+    },
+    {
+      "name": "E",
+      "timestamp": "25:40",
+      "text": "I love I love you guys. Personally, I'm so jealous of the way you talk."
+    },
+    {
+      "name": "C",
+      "timestamp": "25:43",
+      "text": "Wow, thanks for this. Emotional. This is like a funeral. We're going to be buried in the back here after this is over."
+    },
+    {
+      "name": "B",
+      "timestamp": "25:51",
+      "text": "Uh, you have any Hatch news, Jason? Anything late breaking?"
+    },
+    {
+      "name": "C",
+      "timestamp": "25:55",
+      "text": "I don't think so. I mean, you know, we're cooking along. Okay."
+    },
+    {
+      "name": "B",
+      "timestamp": "26:00",
+      "text": "All right, well then we are going to—"
+    },
+    {
+      "name": "C",
+      "timestamp": "26:02",
+      "text": "The roundtable?"
+    },
+    {
+      "name": "B",
+      "timestamp": "26:04",
+      "text": "We're gonna go to the roundtable."
+    },
+    {
+      "name": "C",
+      "timestamp": "26:05",
+      "text": "Okay."
+    },
+    {
+      "name": "B",
+      "timestamp": "26:06",
+      "text": "Get ready for this. Escape Hatch is the winding journey that 2 Gen X dads took and the community they helped build along the way. We've all heard the tale of how almost 7 years ago In the midst of a global crisis, Haitch tricked the young and innocent Jason Goldman into joining him on a quest to document the path Denis Villeneuve would take to redefine cinema with his groundbreaking translations of Frank Herbert's Dune."
+    },
+    {
+      "name": "F",
+      "timestamp": "26:47",
+      "text": "Hmm."
+    },
+    {
+      "name": "B",
+      "timestamp": "26:47",
+      "text": "But after reading all the books and covering all the movies, they decided to chart a different course, transforming the focus of the show to be a reflection of the times From the political crises we faced to the promising yet dangerous technological landscape unfolding all around us. And still movies. A lot of good—"
+    },
+    {
+      "name": "C",
+      "timestamp": "27:07",
+      "text": "a lot of good movies. A lot of movies."
+    },
+    {
+      "name": "B",
+      "timestamp": "27:09",
+      "text": "Along the way, they gathered a community of friends who enriched their lives and blew them away with the creativity they contributed. And now, with Paul Atreides' story complete, what will they find when they step hand in hand into the new world On the other side of the escape hatch."
+    },
+    {
+      "name": "A",
+      "timestamp": "27:28",
+      "text": "Wow! Oh my God!"
+    },
+    {
+      "name": "C",
+      "timestamp": "27:36",
+      "text": "Oh my God! I mean, Paul Paul Atreides is a dad, has two kids in this universe, and then when he's done with his work, he just walks out into the desert to die."
+    },
+    {
+      "name": "B",
+      "timestamp": "27:47",
+      "text": "You're like, this is a this is a dream, just like walking kind of a."
+    },
+    {
+      "name": "C",
+      "timestamp": "27:50",
+      "text": "It's kind of— he's kind of showing us our own golden path."
+    },
+    {
+      "name": "B",
+      "timestamp": "27:53",
+      "text": "I'm not taking it. All right. So—"
+    },
+    {
+      "name": "C",
+      "timestamp": "27:57",
+      "text": "Oh, wow."
+    },
+    {
+      "name": "B",
+      "timestamp": "27:58",
+      "text": "We're just gonna— we're gonna take just a few minutes to just reflect on the podcast that we've done over the course of the last 7 years. So again, we started way back in June of 2020. So check this out."
+    },
+    {
+      "name": "I",
+      "timestamp": "28:11",
+      "text": "Wow."
+    },
+    {
+      "name": "B",
+      "timestamp": "28:14",
+      "text": "The first question is, Why, why a Dune podcast?"
+    },
+    {
+      "name": "C",
+      "timestamp": "28:18",
+      "text": "Why not? There should be so many more. I think obviously, I think there's a lot of interest in Dune right now because the Villeneuve movie is coming out."
+    },
+    {
+      "name": "B",
+      "timestamp": "28:26",
+      "text": "Great audio."
+    },
+    {
+      "name": "C",
+      "timestamp": "28:28",
+      "text": "I was recording in a closet."
+    },
+    {
+      "name": "B",
+      "timestamp": "28:29",
+      "text": "You sounded so good."
+    },
+    {
+      "name": "C",
+      "timestamp": "28:31",
+      "text": "It was like a snowball mic in a closet."
+    },
+    {
+      "name": "B",
+      "timestamp": "28:33",
+      "text": "Like, what would you say to yourself if you could send a message back to that Jason about like how far we've come?"
+    },
+    {
+      "name": "C",
+      "timestamp": "28:43",
+      "text": "Definitely don't skip that cancer screening, for one thing. Like, would be one thing. And then, you know, invest in a good mic sooner. I think it would be good, you know, and also like get the, get the podcast transcribed earlier because it would have saved a lot of effort down the road and start the Discord right away. Those, those 3 things."
+    },
+    {
+      "name": "B",
+      "timestamp": "29:02",
+      "text": "Yeah."
+    },
+    {
+      "name": "D",
+      "timestamp": "29:03",
+      "text": "Yeah."
+    },
+    {
+      "name": "B",
+      "timestamp": "29:03",
+      "text": "And it's funny because we started the Discord kind of midway into it and very quickly as people started hanging out on the regular here, you're about to meet a bunch. It was— you had said kind of like very early on, like, the Discord will outlive us. Yeah, the podcast."
+    },
+    {
+      "name": "C",
+      "timestamp": "29:16",
+      "text": "Exactly."
+    },
+    {
+      "name": "B",
+      "timestamp": "29:16",
+      "text": "So it's just wild to look at this. Catcher was our graphic designer who came up with the original Dune Pod logo."
+    },
+    {
+      "name": "C",
+      "timestamp": "29:22",
+      "text": "Shout out Catcher."
+    },
+    {
+      "name": "B",
+      "timestamp": "29:23",
+      "text": "Amazing. He was our first guest on—"
+    },
+    {
+      "name": "C",
+      "timestamp": "29:26",
+      "text": "The one great Canadian in all of the world."
+    },
+    {
+      "name": "B",
+      "timestamp": "29:29",
+      "text": "And it's just been just wild to think about how far we came and getting to the point of being able to interview Denis and then getting to You know, just do a ton of stuff. So that was starting in June of 2020 and then went through— I guess we got it down here too. We don't have to turn around."
+    },
+    {
+      "name": "C",
+      "timestamp": "29:45",
+      "text": "OK. Yeah."
+    },
+    {
+      "name": "B",
+      "timestamp": "29:46",
+      "text": "We had it going through June of 2023. People kept saying, I don't care about Dune."
+    },
+    {
+      "name": "C",
+      "timestamp": "29:51",
+      "text": "That was frustrating."
+    },
+    {
+      "name": "B",
+      "timestamp": "29:52",
+      "text": "Listen to Dune Pod."
+    },
+    {
+      "name": "C",
+      "timestamp": "29:53",
+      "text": "We did for 3 years. And also it's the pandemic. And so it's like people just being like, you know, we run a podcast. What's it called? Dune Pod. I was like, I don't care about Dune. I was like, well, we've done 158 episodes of that. So it's not about Dune. It's just very hard to explain to People after some period of time."
+    },
+    {
+      "name": "A",
+      "timestamp": "30:09",
+      "text": "Yeah."
+    },
+    {
+      "name": "C",
+      "timestamp": "30:10",
+      "text": "Now, the decision to rename it right before Dune Part 2 came out was literally about 2 and a half months before."
+    },
+    {
+      "name": "A",
+      "timestamp": "30:17",
+      "text": "Yeah."
+    },
+    {
+      "name": "G",
+      "timestamp": "30:17",
+      "text": "Yeah."
+    },
+    {
+      "name": "C",
+      "timestamp": "30:17",
+      "text": "Now, that maybe from a marketing perspective was sus."
+    },
+    {
+      "name": "B",
+      "timestamp": "30:21",
+      "text": "I thought you were like a product visionary guy."
+    },
+    {
+      "name": "C",
+      "timestamp": "30:24",
+      "text": "I mean, you know, listen, what can you do? You can't want them all. That one didn't work. That— I mean, it's fine. It was a great— it's a great brand. Great brand. Great logo, great new theme song."
+    },
+    {
+      "name": "B",
+      "timestamp": "30:36",
+      "text": "Could be up for licensing. We got— this is a new world."
+    },
+    {
+      "name": "C",
+      "timestamp": "30:39",
+      "text": "Yeah, exactly. We're ready to go. But yeah, we renamed it and it gave us a new lease on life to expand and do more things."
+    },
+    {
+      "name": "B",
+      "timestamp": "30:46",
+      "text": "And that's run from 2023 to 2026 and even to the episode that dropped today. Just quick, some of the quick hits are we've almost a million plays over the last 7 years. And we introduced video this year, which was a wild experiment. I just really wanted to try and see what I could do and started partnering with Claude to develop our social clips. And we've had just over a million plays in the last 6 months. And it's hilarious. You know, we're a Dune podcast, but talking about Kelly Clarkson singing Golden."
+    },
+    {
+      "name": "C",
+      "timestamp": "31:18",
+      "text": "Yeah."
+    },
+    {
+      "name": "B",
+      "timestamp": "31:19",
+      "text": "Number 1 clip of all time."
+    },
+    {
+      "name": "C",
+      "timestamp": "31:20",
+      "text": "Yeah."
+    },
+    {
+      "name": "B",
+      "timestamp": "31:21",
+      "text": "With like 300,000 views. RDJ's incredible accent. What a wonderful—"
+    },
+    {
+      "name": "C",
+      "timestamp": "31:26",
+      "text": "He really crushed it."
+    },
+    {
+      "name": "B",
+      "timestamp": "31:27",
+      "text": "Really, really great accent. And then you bagging on David Sachs always."
+    },
+    {
+      "name": "C",
+      "timestamp": "31:31",
+      "text": "Yeah, kind of. I mean, this is kind of proving the like outrage drives the internet, unfortunately. But yes, it worked to our benefit."
+    },
+    {
+      "name": "B",
+      "timestamp": "31:38",
+      "text": "We're doing our part."
+    },
+    {
+      "name": "C",
+      "timestamp": "31:39",
+      "text": "We're doing our part."
+    },
+    {
+      "name": "I",
+      "timestamp": "31:40",
+      "text": "Yeah."
+    },
+    {
+      "name": "B",
+      "timestamp": "31:42",
+      "text": "So those are the big ones."
+    },
+    {
+      "name": "C",
+      "timestamp": "31:43",
+      "text": "So, so what did we learn?"
+    },
+    {
+      "name": "B",
+      "timestamp": "31:44",
+      "text": "What did we learn? What do you, what do you take away from the journey?"
+    },
+    {
+      "name": "C",
+      "timestamp": "31:48",
+      "text": "It's really fun making things. People should like, you know, it's good to make things like it's fun. The internet is still fun. You know, there was this like XKCD comic this week that went mega viral that was sort of this millennial nostalgia for the internet that was. And I don't know if you read it."
+    },
+    {
+      "name": "B",
+      "timestamp": "32:06",
+      "text": "Did you guys see this?"
+    },
+    {
+      "name": "C",
+      "timestamp": "32:06",
+      "text": "They want to see this cartoon. And it was so long. Like, it was so long. It was incredibly long."
+    },
+    {
+      "name": "F",
+      "timestamp": "32:14",
+      "text": "Did you read it?"
+    },
+    {
+      "name": "C",
+      "timestamp": "32:15",
+      "text": "I read it, of course. It was very long."
+    },
+    {
+      "name": "B",
+      "timestamp": "32:17",
+      "text": "You did the homework."
+    },
+    {
+      "name": "I",
+      "timestamp": "32:18",
+      "text": "Okay."
+    },
+    {
+      "name": "C",
+      "timestamp": "32:20",
+      "text": "I mean, and like, I respect his heart and how he comes from that, but like, I think that there's still, you know, just like fun things, new, you know, and I think that's kind of where he ends up too, is that there's fun new things still to build and still to create, and that the internet can still, despite all of its problems, be a place where you, where you find real joy and real community and real friends."
+    },
+    {
+      "name": "H",
+      "timestamp": "32:42",
+      "text": "Mm-hmm."
+    },
+    {
+      "name": "C",
+      "timestamp": "32:43",
+      "text": "And so that's, that's, that to me is the biggest takeaway. And that also, like, it's worth sort of just like, just Trying to do things even if it feels like, you know, what are we doing this for? Um, I think if you don't have like an expectation of like, we're gonna do this and it's gonna become like the new—"
+    },
+    {
+      "name": "B",
+      "timestamp": "33:00",
+      "text": "It's gonna pay for itself."
+    },
+    {
+      "name": "C",
+      "timestamp": "33:02",
+      "text": "Well, yeah, exactly. It's like you don't have an expectation of making any money."
+    },
+    {
+      "name": "B",
+      "timestamp": "33:06",
+      "text": "Um, I'm an artist."
+    },
+    {
+      "name": "C",
+      "timestamp": "33:08",
+      "text": "Yeah, I think it's— I think it's, uh, I think it's worth doing. Um, that's what—"
+    },
+    {
+      "name": "D",
+      "timestamp": "33:12",
+      "text": "that's—"
+    },
+    {
+      "name": "C",
+      "timestamp": "33:13",
+      "text": "that's what I think. That's what I think learns. And then I think we also learned— I was talking about this with someone else here tonight too. We kind of ran out of good movies at some point too. Like, the movie podcast really works if, if you're like focused on a genre, focused on an era or something, but at some point you're going to find yourself covering Tom Cruise's Oblivion, and like, that, that is an L. That was tough."
+    },
+    {
+      "name": "B",
+      "timestamp": "33:35",
+      "text": "That was a tough one."
+    },
+    {
+      "name": "C",
+      "timestamp": "33:36",
+      "text": "That was a tough week. I was like, okay, it's time to go. But you know, we still have to come back to do V: The Last Battle."
+    },
+    {
+      "name": "F",
+      "timestamp": "33:42",
+      "text": "Yes."
+    },
+    {
+      "name": "B",
+      "timestamp": "33:43",
+      "text": "Uh, that That we will be— that we will be doing very soon. Okay, very good. You know what that means."
+    },
+    {
+      "name": "C",
+      "timestamp": "33:52",
+      "text": "Voicemails?"
+    },
+    {
+      "name": "B",
+      "timestamp": "33:53",
+      "text": "Voicemails!"
+    },
+    {
+      "name": "A",
+      "timestamp": "33:56",
+      "text": "Let's go!"
+    },
+    {
+      "name": "B",
+      "timestamp": "33:56",
+      "text": "Okay guys, we're gonna do— we're gonna do some letters."
+    },
+    {
+      "name": "C",
+      "timestamp": "33:58",
+      "text": "Let's go!"
+    },
+    {
+      "name": "B",
+      "timestamp": "34:00",
+      "text": "Uh, so it's been an incredible part of the podcast."
+    },
+    {
+      "name": "J",
+      "timestamp": "34:04",
+      "text": "The—"
+    },
+    {
+      "name": "C",
+      "timestamp": "34:04",
+      "text": "A unique part of it. I don't know anyone else who does this. I think this is our unique contribution to the form."
+    },
+    {
+      "name": "F",
+      "timestamp": "34:09",
+      "text": "I agree."
+    },
+    {
+      "name": "B",
+      "timestamp": "34:09",
+      "text": "Yeah, to me this is similar to Dan Harmon started Channel 101, um, down in LA and was like, he was putting stuff on there, but then the community kind of sprung up and right, starting doing shorts and stuff there, um, and it became a place for people to do that. And I've been blown away by, by what we've seen."
+    },
+    {
+      "name": "C",
+      "timestamp": "34:26",
+      "text": "Yep."
+    },
+    {
+      "name": "B",
+      "timestamp": "34:27",
+      "text": "And so we're going to share that with you tonight. So check this out, we've had over 1,000—"
+    },
+    {
+      "name": "C",
+      "timestamp": "34:32",
+      "text": "That's crazy. That's crazy."
+    },
+    {
+      "name": "B",
+      "timestamp": "34:35",
+      "text": "300 out of 336 episodes. First one starting in 2020. Over 25 hours. The longest voicemail— we always target 90 seconds as the, as the requested time limit. Silly gave us a 4 and a half minute unbelievable—"
+    },
+    {
+      "name": "C",
+      "timestamp": "34:51",
+      "text": "That was a, that was a really good one."
+    },
+    {
+      "name": "B",
+      "timestamp": "34:53",
+      "text": "That was a good one."
+    },
+    {
+      "name": "C",
+      "timestamp": "34:54",
+      "text": "You can go longer if you're, you know, you've got the talent to back it up."
+    },
+    {
+      "name": "B",
+      "timestamp": "34:57",
+      "text": "That's right. That's right. So, so we're gonna get into some voicemails. And we are going to wait, wait for it, wait for it. We are going to start with this. Ethan, is this Ethan's adventure?"
+    },
+    {
+      "name": "I",
+      "timestamp": "35:12",
+      "text": "Hey, Bog Pod. Hello, Bog Pod. Hey, Bog Pod."
+    },
+    {
+      "name": "B",
+      "timestamp": "35:15",
+      "text": "Make some noise for Ethan, guys. Yeah, you sit. So Ethan is famously 23 years old."
+    },
+    {
+      "name": "C",
+      "timestamp": "35:28",
+      "text": "Famously very old. The first person to ever do it."
+    },
+    {
+      "name": "I",
+      "timestamp": "35:31",
+      "text": "I'm a grown-up."
+    },
+    {
+      "name": "B",
+      "timestamp": "35:32",
+      "text": "Make some noise."
+    },
+    {
+      "name": "C",
+      "timestamp": "35:33",
+      "text": "He's from Australia."
+    },
+    {
+      "name": "I",
+      "timestamp": "35:35",
+      "text": "Seems all right."
+    },
+    {
+      "name": "B",
+      "timestamp": "35:35",
+      "text": "You started listening to this podcast when you were how old?"
+    },
+    {
+      "name": "I",
+      "timestamp": "35:38",
+      "text": "When I was— oh, fuck. Um, 18."
+    },
+    {
+      "name": "C",
+      "timestamp": "35:42",
+      "text": "It's awkward to have you swear when you're talking about being a child in front of—"
+    },
+    {
+      "name": "I",
+      "timestamp": "35:46",
+      "text": "Yeah, sorry guys. When I was 18 in uni and I was like, oh, Dune's really good. And then all of my friends fucking hate it when I talk about it, so I should look up a podcast."
+    },
+    {
+      "name": "C",
+      "timestamp": "35:55",
+      "text": "There you go."
+    },
+    {
+      "name": "B",
+      "timestamp": "35:56",
+      "text": "There you go. And then you pretty quickly— so you have sent us 72 voicemails over the course of the last almost 5 years, 4 years. You were the very first arrival for this meetup 2026. You got here on December 3rd. This is his first time to the United States, guys."
+    },
+    {
+      "name": "I",
+      "timestamp": "36:15",
+      "text": "I landed in my hotel and just sat there and didn't do anything until Till the meetup."
+    },
+    {
+      "name": "B",
+      "timestamp": "36:21",
+      "text": "Watching television."
+    },
+    {
+      "name": "I",
+      "timestamp": "36:22",
+      "text": "That's right. Yeah."
+    },
+    {
+      "name": "B",
+      "timestamp": "36:23",
+      "text": "No, you had a great adventure. You're running around, you've been hanging out with other folks. We got to hang out with Sam and watching Endgame, which was super fun."
+    },
+    {
+      "name": "C",
+      "timestamp": "36:31",
+      "text": "Who's gonna have a better story, Ethan on like his great adventure through this meetup, or that worm that got yeeted out of the spaceship at the end and like plunged back into the desert and like went back to his friends?"
+    },
+    {
+      "name": "B",
+      "timestamp": "36:44",
+      "text": "They're like, bro, wait, did that one— wait, that one came back in?"
+    },
+    {
+      "name": "C",
+      "timestamp": "36:48",
+      "text": "Yeah, he came at the ship. He was on the ship. He the ship crashed, and then he's like, \"Yo, anybody else see that? I thought it got.\" I saw it."
+    },
+    {
+      "name": "I",
+      "timestamp": "36:56",
+      "text": "I saw it."
+    },
+    {
+      "name": "B",
+      "timestamp": "36:56",
+      "text": "Oh, I thought it got. I thought it got vaporized."
+    },
+    {
+      "name": "C",
+      "timestamp": "36:58",
+      "text": "That was Ethan."
+    },
+    {
+      "name": "F",
+      "timestamp": "36:59",
+      "text": "That'll be me."
+    },
+    {
+      "name": "I",
+      "timestamp": "37:00",
+      "text": "I'm saying get back home and be like, these guys, these guys don't have universal healthcare. It's crazy."
+    },
+    {
+      "name": "C",
+      "timestamp": "37:04",
+      "text": "It's crazy."
+    },
+    {
+      "name": "I",
+      "timestamp": "37:05",
+      "text": "That's what that's what I'll be doing."
+    },
+    {
+      "name": "A",
+      "timestamp": "37:07",
+      "text": "Exactly."
+    },
+    {
+      "name": "B",
+      "timestamp": "37:07",
+      "text": "That's your takeaway. Yeah, that's your takeaway. And yeah, also longest distance traveled coming from Australia."
+    },
+    {
+      "name": "C",
+      "timestamp": "37:13",
+      "text": "It's hard to go farther."
+    },
+    {
+      "name": "I",
+      "timestamp": "37:14",
+      "text": "Yeah, it's, it's, it's a faraway place. I'd like to also clarify that when I, I was 3 beers in last night and I walked up to Matt and I was like, what's the voicemail situation? Because I hadn't written anything at that point. And he was like, oh yeah, you're first. And then just didn't say anything else."
+    },
+    {
+      "name": "B",
+      "timestamp": "37:27",
+      "text": "No pressure."
+    },
+    {
+      "name": "I",
+      "timestamp": "37:28",
+      "text": "No pressure."
+    },
+    {
+      "name": "B",
+      "timestamp": "37:28",
+      "text": "So Ethan has for years, he was calling us Bog Pod originally because we covered—"
+    },
+    {
+      "name": "C",
+      "timestamp": "37:33",
+      "text": "We covered a lot of bogs. We had a recurring bit on bogs and quicksand and the history of quicksand, Krull. Well, we hadn't done Neverending Story, but obviously, you know, famously, big bog scene in that."
+    },
+    {
+      "name": "I",
+      "timestamp": "37:46",
+      "text": "A lot of the old people movies have bogs in them."
+    },
+    {
+      "name": "C",
+      "timestamp": "37:48",
+      "text": "Yeah, yeah, all the old people movies. Old people love a bog."
+    },
+    {
+      "name": "B",
+      "timestamp": "37:52",
+      "text": "Quicksand, very dangerous."
+    },
+    {
+      "name": "I",
+      "timestamp": "37:53",
+      "text": "Very dangerous."
+    },
+    {
+      "name": "B",
+      "timestamp": "37:54",
+      "text": "Very, very dangerous. So yeah, the floor is yours."
+    },
+    {
+      "name": "I",
+      "timestamp": "37:58",
+      "text": "Okay, well, it's really nice to be here. It's been really nice to meet a lot of people who I've been talking to online for a long time who are definitely real, which is awesome to confirm. Um, I just wanted to run through a couple of really unforgettable memories in the— because I couldn't be in here, couldn't be around in person, obviously, but I've made a lot of memories with you guys through the internet, which is really exciting. Who could forget the yummy mummy incident?"
+    },
+    {
+      "name": "A",
+      "timestamp": "38:23",
+      "text": "Yes."
+    },
+    {
+      "name": "I",
+      "timestamp": "38:24",
+      "text": "Who could forget the Dune 2 meetup panorama incident?"
+    },
+    {
+      "name": "B",
+      "timestamp": "38:29",
+      "text": "Yes, Kev."
+    },
+    {
+      "name": "I",
+      "timestamp": "38:30",
+      "text": "Who could forget the interview with Denis Villeneuve? It's really awesome. Who could forget my brief stint in immigration detention during an unsuccessful attempt at getting to the Dune 2 meetup?"
+    },
+    {
+      "name": "A",
+      "timestamp": "38:40",
+      "text": "Hmm."
+    },
+    {
+      "name": "I",
+      "timestamp": "38:40",
+      "text": "Who could forget the Patreon exclusive episode in which Jason systematically leaked the location of a number of tunnels in and out of the White House? Who could forget Corey?"
+    },
+    {
+      "name": "C",
+      "timestamp": "38:51",
+      "text": "Corey, we love you, Corey."
+    },
+    {
+      "name": "I",
+      "timestamp": "38:56",
+      "text": "Who could forget Kev's hit-and-run manslaughter of my entire family in 1998? An event that catalyzed my involvement in this community as a part of a long-game plan to eventually be in the same room as him and exact my revenge."
+    },
+    {
+      "name": "B",
+      "timestamp": "39:07",
+      "text": "Yes!"
+    },
+    {
+      "name": "I",
+      "timestamp": "39:12",
+      "text": "Who could forget the revelation that Birria is my biological father?"
+    },
+    {
+      "name": "D",
+      "timestamp": "39:16",
+      "text": "Oh yes!"
+    },
+    {
+      "name": "B",
+      "timestamp": "39:19",
+      "text": "Bringing people together, that's what we do."
+    },
+    {
+      "name": "I",
+      "timestamp": "39:20",
+      "text": "Who could forget Haitch summoning Argoth the Unrelenting to sub in as a guest when the Iron Giant fell through Yes. Who could forget the novel and highly lethal variant of coronavirus that I tested positive for right before—"
+    },
+    {
+      "name": "C",
+      "timestamp": "39:34",
+      "text": "No!"
+    },
+    {
+      "name": "F",
+      "timestamp": "39:35",
+      "text": "Wow."
+    },
+    {
+      "name": "I",
+      "timestamp": "39:35",
+      "text": "Who could forget all of the fallen soldiers who couldn't make it today?"
+    },
+    {
+      "name": "F",
+      "timestamp": "39:39",
+      "text": "Yeah."
+    },
+    {
+      "name": "I",
+      "timestamp": "39:39",
+      "text": "And finally, who could forget— who could forget the curse that Haitch placed on me after the pressure campaign to cover Batman and Robin succeeded, condemning me to a lifetime of seeing shadowy figures in my peripheral vision? but never actually being able to—"
+    },
+    {
+      "name": "B",
+      "timestamp": "39:54",
+      "text": "sorry about that."
+    },
+    {
+      "name": "I",
+      "timestamp": "39:56",
+      "text": "Yeah, sorry, that was really annoying."
+    },
+    {
+      "name": "B",
+      "timestamp": "39:58",
+      "text": "Balance had to be enacted."
+    },
+    {
+      "name": "I",
+      "timestamp": "39:59",
+      "text": "Yeah, that was tough. I love you all. It's really nice to be here."
+    },
+    {
+      "name": "B",
+      "timestamp": "40:02",
+      "text": "Hey, thank you, Ethan! Ethan Steele, everybody!"
+    },
+    {
+      "name": "C",
+      "timestamp": "40:13",
+      "text": "Are we doxxing? We're gonna use people's— we're gonna use people's government names in this now. At the end, everyone gets doxxed. everyone, like we're gonna give them out their government names at the end? Uh, yeah."
+    },
+    {
+      "name": "A",
+      "timestamp": "40:22",
+      "text": "Yeah."
+    },
+    {
+      "name": "B",
+      "timestamp": "40:22",
+      "text": "Probably. Watch out."
+    },
+    {
+      "name": "C",
+      "timestamp": "40:23",
+      "text": "We'll alert the authorities."
+    },
+    {
+      "name": "B",
+      "timestamp": "40:24",
+      "text": "You never see what— I never know what's gonna happen."
+    },
+    {
+      "name": "D",
+      "timestamp": "40:27",
+      "text": "Oh."
+    },
+    {
+      "name": "B",
+      "timestamp": "40:27",
+      "text": "Okay, here is our next voicemail, and this one is from Lizzen, and she is part of our Texas contingent."
+    },
+    {
+      "name": "J",
+      "timestamp": "40:36",
+      "text": "Baby, this is Lizzen."
+    },
+    {
+      "name": "B",
+      "timestamp": "40:40",
+      "text": "All right, here we go, Lizzen."
+    },
+    {
+      "name": "J",
+      "timestamp": "40:42",
+      "text": "Hi friends, this is Lizzen. Hello my dears, my loves, My darlings, I am with you in spirit, and I hold all of you in my heart. You know, that warm, beating, artificial robot heart of mine. Miss you."
+    },
+    {
+      "name": "B",
+      "timestamp": "41:00",
+      "text": "I wish I was there."
+    },
+    {
+      "name": "J",
+      "timestamp": "41:02",
+      "text": "Uh, thank you for all the laughs and all of the many kindnesses. And as the podcast takes new shape, I look forward to still being part of this community. Thanks, and from the bottom of my robot heart, I love you all. XOXO, Lizzen."
+    },
+    {
+      "name": "C",
+      "timestamp": "41:17",
+      "text": "That's a good one. It's freaking crazy that you accused that nice lady of being a bot and she still sends us voicemails for all this time."
+    },
+    {
+      "name": "B",
+      "timestamp": "41:26",
+      "text": "I never said Lizzen was a bot. Someone asked me if she was a bot, and I can't remember who it was. It might have been my brother Reed, um, so I'm not gonna put it beyond that. But, uh, it would be— I never doubted Lizzen."
+    },
+    {
+      "name": "C",
+      "timestamp": "41:40",
+      "text": "It would be a great reveal at this point if Lizzen actually was a bot, and this was like all just— but we love Lizzen."
+    },
+    {
+      "name": "B",
+      "timestamp": "41:46",
+      "text": "Yes, really fantastic. Thank you, Lizzen. Thank you so much. Let's see, here is our next voicemail. This is your call to Animal Mother."
+    },
+    {
+      "name": "G",
+      "timestamp": "41:59",
+      "text": "You hear that?"
+    },
+    {
+      "name": "B",
+      "timestamp": "42:02",
+      "text": "All right, Animal Mother, where are you, buddy? Make some noise for Animal Mother!"
+    },
+    {
+      "name": "A",
+      "timestamp": "42:12",
+      "text": "Test, test."
+    },
+    {
+      "name": "D",
+      "timestamp": "42:13",
+      "text": "Woo!"
+    },
+    {
+      "name": "B",
+      "timestamp": "42:13",
+      "text": "How's it going? Good bowing."
+    },
+    {
+      "name": "C",
+      "timestamp": "42:16",
+      "text": "Look at this guy. Look at this guy."
+    },
+    {
+      "name": "B",
+      "timestamp": "42:17",
+      "text": "Good technique."
+    },
+    {
+      "name": "A",
+      "timestamp": "42:18",
+      "text": "Hey, I'm also 23 years old."
+    },
+    {
+      "name": "C",
+      "timestamp": "42:21",
+      "text": "No."
+    },
+    {
+      "name": "B",
+      "timestamp": "42:23",
+      "text": "How did you discover the podcast? How did you originally find the community?"
+    },
+    {
+      "name": "A",
+      "timestamp": "42:26",
+      "text": "Yeah, I was telling some of the guys, I caught the New York Times article."
+    },
+    {
+      "name": "C",
+      "timestamp": "42:32",
+      "text": "Thank you, Mike Isaac."
+    },
+    {
+      "name": "B",
+      "timestamp": "42:33",
+      "text": "Mike Isaac. Moved his flight to be here for this? Yeah, yeah, amazing."
+    },
+    {
+      "name": "A",
+      "timestamp": "42:38",
+      "text": "Yeah, I was just calling out a whole bunch of nerds that decided to rent a cinema for a movie, and I was like, yeah, this sounds like a crew that I might want to attach myself and potentially get some financial advantage."
+    },
+    {
+      "name": "C",
+      "timestamp": "42:51",
+      "text": "Yeah, that's right."
+    },
+    {
+      "name": "B",
+      "timestamp": "42:53",
+      "text": "How'd that work out?"
+    },
+    {
+      "name": "A",
+      "timestamp": "42:54",
+      "text": "We'll get there."
+    },
+    {
+      "name": "B",
+      "timestamp": "42:55",
+      "text": "Okay, we'll get there, we'll get there. Okay, very good. So you originally were not going to make it, and so you sent us a pre-recorded video. Um, which we are now going to play."
+    },
+    {
+      "name": "C",
+      "timestamp": "43:04",
+      "text": "Amazing."
+    },
+    {
+      "name": "B",
+      "timestamp": "43:05",
+      "text": "Get ready. I have not— why, by the way, I've not watched or listened to any of the content that is being played tonight, so that is my legal disclaimer."
+    },
+    {
+      "name": "A",
+      "timestamp": "43:13",
+      "text": "If I may real quick."
+    },
+    {
+      "name": "C",
+      "timestamp": "43:15",
+      "text": "Yes, uh, please, please don't feel too awkward."
+    },
+    {
+      "name": "A",
+      "timestamp": "43:19",
+      "text": "This is the most emotionally raw thing that you're gonna see all day."
+    },
+    {
+      "name": "C",
+      "timestamp": "43:23",
+      "text": "Oh my God."
+    },
+    {
+      "name": "B",
+      "timestamp": "43:23",
+      "text": "Whoa, okay, get ready, buckle up."
+    },
+    {
+      "name": "C",
+      "timestamp": "43:26",
+      "text": "I should have taken a beta blocker."
+    },
+    {
+      "name": "A",
+      "timestamp": "43:29",
+      "text": "Life's a piece of shit when you look at it."
+    },
+    {
+      "name": "B",
+      "timestamp": "43:32",
+      "text": "Life's a laugh and death's a joke, it's true. You'll see it's all a show."
+    },
+    {
+      "name": "A",
+      "timestamp": "43:37",
+      "text": "Keep on laughing as you go. Just remember, the last laugh is on you."
+    },
+    {
+      "name": "H",
+      "timestamp": "43:45",
+      "text": "Hey!"
+    },
+    {
+      "name": "A",
+      "timestamp": "43:45",
+      "text": "Hello, animal friends and animal lovers. You wouldn't think that was overproduced, would you? So, Escape How to eulogize something so near and dear to our hearts. Ah, from our friends in Argentina. That's a good boy."
+    },
+    {
+      "name": "D",
+      "timestamp": "44:27",
+      "text": "Schlante."
+    },
+    {
+      "name": "A",
+      "timestamp": "44:41",
+      "text": "What the fuck am I supposed to do now? Who would Tilda Swinton play if you had to recast one role in the Escape Hatch movie adaptation?"
+    },
+    {
+      "name": "F",
+      "timestamp": "44:55",
+      "text": "Thank you all."
+    },
+    {
+      "name": "A",
+      "timestamp": "44:56",
+      "text": "See you at the bright side of life, and keep the chin shut."
+    },
+    {
+      "name": "C",
+      "timestamp": "45:01",
+      "text": "Wow, that's great. I, I mean, I would—"
+    },
+    {
+      "name": "I",
+      "timestamp": "45:07",
+      "text": "sold."
+    },
+    {
+      "name": "C",
+      "timestamp": "45:08",
+      "text": "I feel it's obvious, but I would love to see Tilda play Corey. I feel that would be great, right? She would crush it. Yes, it would be great. Tilda doing After the Beep. Oh yeah, all that stuff."
+    },
+    {
+      "name": "B",
+      "timestamp": "45:18",
+      "text": "The crank."
+    },
+    {
+      "name": "C",
+      "timestamp": "45:19",
+      "text": "Tilda just hating boats for no discernible reason."
+    },
+    {
+      "name": "B",
+      "timestamp": "45:22",
+      "text": "She's making her zines and like, uh, Tilda making zines. Yeah, be very, very cool."
+    },
+    {
+      "name": "G",
+      "timestamp": "45:27",
+      "text": "That is hot."
+    },
+    {
+      "name": "C",
+      "timestamp": "45:29",
+      "text": "Uh, great voicemail."
+    },
+    {
+      "name": "I",
+      "timestamp": "45:30",
+      "text": "Thank you, thank you."
+    },
+    {
+      "name": "B",
+      "timestamp": "45:31",
+      "text": "I would cast her as you. Like, I would like to just like get to—"
+    },
+    {
+      "name": "C",
+      "timestamp": "45:34",
+      "text": "perfect, whatever, 300 episodes talking to Tilda would be Yeah, that would be a big upgrade for you personally."
+    },
+    {
+      "name": "B",
+      "timestamp": "45:39",
+      "text": "I don't actually— I don't think I would do very well."
+    },
+    {
+      "name": "C",
+      "timestamp": "45:42",
+      "text": "You'd just be out because you'd be like stunned into silence."
+    },
+    {
+      "name": "B",
+      "timestamp": "45:44",
+      "text": "Yeah."
+    },
+    {
+      "name": "C",
+      "timestamp": "45:45",
+      "text": "Also, Tilda's thing on the podcast would be just like sleeping in a box for 334 episodes. She wouldn't actually participate."
+    },
+    {
+      "name": "B",
+      "timestamp": "45:51",
+      "text": "I don't think that works. I don't think that works."
+    },
+    {
+      "name": "C",
+      "timestamp": "45:53",
+      "text": "Tough radio."
+    },
+    {
+      "name": "A",
+      "timestamp": "45:53",
+      "text": "Yeah."
+    },
+    {
+      "name": "C",
+      "timestamp": "45:55",
+      "text": "Great voicemail."
+    },
+    {
+      "name": "B",
+      "timestamp": "45:56",
+      "text": "Thank you so much, Animal Mother. Way to go."
+    },
+    {
+      "name": "C",
+      "timestamp": "46:06",
+      "text": "Okay, guys, look at this guy. Guys, this guy has the coolest glasses, people."
+    },
+    {
+      "name": "B",
+      "timestamp": "46:12",
+      "text": "Um, so next up is Mr. Java. All right, we have Mr. Java. This guy, this crazy guy, uh, has done 51 voicemails, almost all of them songs. Every— almost every single one except for one or two examples, he does a full Parody song where he takes the movie we're doing, and then he writes a song parody based on some famous song that's there. So last time we did our meetup last year, Rainbow Connection. Sing along of the Escape Hatch Connection. Yeah, which is great. And so let's see what Java has come up with this time. Now Dune three is here. And Chani's gone, my vision fading, eyes blind, and yet I see twins in her place, my grief and treasure. I've walked an uncharted course down every road. The spice it showed me, and more, much more than this, I did admire. Yes, there were times, I'm sure you knew, when that golden path was too hard to do. Oh, I must obey. The blind will walk Cheyenne's way. Let the sand show I chose to go and did it my way."
+    },
+    {
+      "name": "A",
+      "timestamp": "48:08",
+      "text": "Gentlemen, Godspeed."
+    },
+    {
+      "name": "I",
+      "timestamp": "48:14",
+      "text": "Godspeed."
+    },
+    {
+      "name": "B",
+      "timestamp": "48:15",
+      "text": "I hope you love the movie. I'm so sorry I couldn't be there. I love each and every one of you, but always and forever, remember, you've got to do it our way. Good night, Escape Hatch."
+    },
+    {
+      "name": "A",
+      "timestamp": "48:35",
+      "text": "Love y'all."
+    },
+    {
+      "name": "C",
+      "timestamp": "48:39",
+      "text": "What a voicemail. He looked good too. I mean, that is a handsome gentleman. Hey, he looked great. You know, I would—"
+    },
+    {
+      "name": "B",
+      "timestamp": "48:48",
+      "text": "this budget is the only thing we got to release the Mr."
+    },
+    {
+      "name": "C",
+      "timestamp": "48:50",
+      "text": "Java super compilation."
+    },
+    {
+      "name": "B",
+      "timestamp": "48:52",
+      "text": "It's coming."
+    },
+    {
+      "name": "C",
+      "timestamp": "48:52",
+      "text": "And then the only other thing I'll say is that I don't think we ever got another regular voicemailer after Mr. Java. I think Mr. Java was our last regular voice because I don't think anyone like this is—"
+    },
+    {
+      "name": "A",
+      "timestamp": "49:04",
+      "text": "come on."
+    },
+    {
+      "name": "C",
+      "timestamp": "49:05",
+      "text": "Like, what do we— what, I gotta go, I gotta go learn how to sing? I gotta like, what am I gonna do? What am I gonna bring? Someone's gonna call and he's like, hey, um, I thought Tom Cruise was actually okay in Oblivion. I mean, it's like, it's not gonna, it's not gonna work."
+    },
+    {
+      "name": "B",
+      "timestamp": "49:19",
+      "text": "That's a tough one."
+    },
+    {
+      "name": "C",
+      "timestamp": "49:20",
+      "text": "God bless Mr. Java. We're really grateful."
+    },
+    {
+      "name": "B",
+      "timestamp": "49:23",
+      "text": "Java, we love you. Thank you so much. Thank you so, so much."
+    },
+    {
+      "name": "C",
+      "timestamp": "49:30",
+      "text": "Oh my God. Look at this chart."
+    },
+    {
+      "name": "B",
+      "timestamp": "49:34",
+      "text": "Here we go. Let's get the truth sayer."
+    },
+    {
+      "name": "A",
+      "timestamp": "49:39",
+      "text": "Woo!"
+    },
+    {
+      "name": "H",
+      "timestamp": "49:40",
+      "text": "Thanks, Jason."
+    },
+    {
+      "name": "B",
+      "timestamp": "49:44",
+      "text": "Birria, welcome on stage."
+    },
+    {
+      "name": "H",
+      "timestamp": "49:46",
+      "text": "Thanks, fellas. Thanks so much for having us out here. What a great time."
+    },
+    {
+      "name": "C",
+      "timestamp": "49:50",
+      "text": "170."
+    },
+    {
+      "name": "B",
+      "timestamp": "49:51",
+      "text": "170 voicemails."
+    },
+    {
+      "name": "C",
+      "timestamp": "49:53",
+      "text": "That is a bonkers number."
+    },
+    {
+      "name": "H",
+      "timestamp": "49:55",
+      "text": "Yes."
+    },
+    {
+      "name": "B",
+      "timestamp": "49:55",
+      "text": "And these are not just a regular voicemail. There's research. It's two. Truths and a lie. So there is a lot of work."
+    },
+    {
+      "name": "C",
+      "timestamp": "50:01",
+      "text": "So I gotta take a picture of that."
+    },
+    {
+      "name": "B",
+      "timestamp": "50:03",
+      "text": "Truth, truth sayers gotten right. So we have oh yeah three columns here to figure out. So let's just see what happened."
+    },
+    {
+      "name": "C",
+      "timestamp": "50:15",
+      "text": "Ooh, okay."
+    },
+    {
+      "name": "B",
+      "timestamp": "50:16",
+      "text": "Very close. Sixty, sixty-one, and seventy-two."
+    },
+    {
+      "name": "C",
+      "timestamp": "50:19",
+      "text": "Okay."
+    },
+    {
+      "name": "B",
+      "timestamp": "50:19",
+      "text": "Let's find out who came in last, like dead, dead last place."
+    },
+    {
+      "name": "C",
+      "timestamp": "50:24",
+      "text": "I don't like how dead."
+    },
+    {
+      "name": "B",
+      "timestamp": "50:25",
+      "text": "Dead last place."
+    },
+    {
+      "name": "C",
+      "timestamp": "50:26",
+      "text": "Believable you are about it, Jason."
+    },
+    {
+      "name": "H",
+      "timestamp": "50:30",
+      "text": "Hey, yeah, not surprised."
+    },
+    {
+      "name": "C",
+      "timestamp": "50:32",
+      "text": "That's tough."
+    },
+    {
+      "name": "B",
+      "timestamp": "50:33",
+      "text": "Now second place, just absolutely smoking that third place spot, was me with 61. Oh, cooked us 72 times."
+    },
+    {
+      "name": "H",
+      "timestamp": "50:44",
+      "text": "That checks out."
+    },
+    {
+      "name": "G",
+      "timestamp": "50:45",
+      "text": "That's great."
+    },
+    {
+      "name": "B",
+      "timestamp": "50:46",
+      "text": "Got us, buddy."
+    },
+    {
+      "name": "C",
+      "timestamp": "50:48",
+      "text": "Wow, that's crazy. We missed like 72. The Truthsayer really kicked our ass big time."
+    },
+    {
+      "name": "H",
+      "timestamp": "50:53",
+      "text": "Well, that's sort of the point."
+    },
+    {
+      "name": "C",
+      "timestamp": "50:54",
+      "text": "Yeah, I can't believe how even it was between us either. That's a really surprising result."
+    },
+    {
+      "name": "B",
+      "timestamp": "50:59",
+      "text": "I mean, this is Claude stats, so—"
+    },
+    {
+      "name": "C",
+      "timestamp": "51:01",
+      "text": "but wait, so like if I, if I get the— there's gonna be a truth sayer right now. So if I get— um, it's, it's frozen."
+    },
+    {
+      "name": "B",
+      "timestamp": "51:07",
+      "text": "Okay, live doesn't count apparently. All right, I don't make the rules."
+    },
+    {
+      "name": "H",
+      "timestamp": "51:12",
+      "text": "All right, yeah, have fun. I, I just love putting it together every week. It's just My high one of my highlights of the week, and I don't know what I'm gonna do now."
+    },
+    {
+      "name": "C",
+      "timestamp": "51:22",
+      "text": "So, and you've done other things as well besides the Truthsayer segment. You also produced a radio play. Oh, we can't no don't mention that. There's more to come."
+    },
+    {
+      "name": "H",
+      "timestamp": "51:30",
+      "text": "Wait, couple things."
+    },
+    {
+      "name": "G",
+      "timestamp": "51:31",
+      "text": "Okay. Yeah."
+    },
+    {
+      "name": "B",
+      "timestamp": "51:32",
+      "text": "Wait on that one."
+    },
+    {
+      "name": "C",
+      "timestamp": "51:33",
+      "text": "Okay."
+    },
+    {
+      "name": "B",
+      "timestamp": "51:34",
+      "text": "Yes, a lot a lot of stuff. And also, he just built an app that allows anyone to play any of our Truthsayer segments, and we'll be dropping it into the website. So anybody who wants to check it out, you. can play. So coming soon to escapehatch.com."
+    },
+    {
+      "name": "H",
+      "timestamp": "51:47",
+      "text": "The wonders of vibe coding."
+    },
+    {
+      "name": "F",
+      "timestamp": "51:49",
+      "text": "Yep."
+    },
+    {
+      "name": "B",
+      "timestamp": "51:49",
+      "text": "Exactly. All right, lay it on us."
+    },
+    {
+      "name": "D",
+      "timestamp": "51:51",
+      "text": "Sure."
+    },
+    {
+      "name": "I",
+      "timestamp": "51:52",
+      "text": "Okay."
+    },
+    {
+      "name": "H",
+      "timestamp": "51:53",
+      "text": "Actually, it's not a Truthsayer."
+    },
+    {
+      "name": "C",
+      "timestamp": "51:55",
+      "text": "Good."
+    },
+    {
+      "name": "H",
+      "timestamp": "51:55",
+      "text": "I decided to try to help some of our brethren here because somewhere out there in the chaotic world of nerd movie podcasting, a crew of very good people is about to be left to fend for themselves. The Escape Hatch Voicemailers. Do you have my slides, by the way?"
+    },
+    {
+      "name": "B",
+      "timestamp": "52:18",
+      "text": "I sure do. I don't. Oh, I don't."
+    },
+    {
+      "name": "H",
+      "timestamp": "52:26",
+      "text": "You don't?"
+    },
+    {
+      "name": "B",
+      "timestamp": "52:27",
+      "text": "I don't. I will post it. I will post it in post."
+    },
+    {
+      "name": "H",
+      "timestamp": "52:29",
+      "text": "Okay, very good. The Escape Hatch Voicemailers. Yes."
+    },
+    {
+      "name": "A",
+      "timestamp": "52:35",
+      "text": "Awkward."
+    },
+    {
+      "name": "H",
+      "timestamp": "52:35",
+      "text": "They've spent years honing their skills, preparing and sometimes not preparing letters, segments, for the pod. Under the lash of Haitch and his punishing production schedule, still they produced, making Dune Pod— nay, Escape Hatch— the juggernaut that it is. In a post-truth world, the Truthsayer helps shine a light on facts that they don't want you to know. Animal Mother can bring light and moral clarity to any podcast with philosophical nuggets to spare. Voicemails from Lizzen can help your podcast clear any void comp tests administered by our future replicant overlords. Silly Oswald, sometimes voicemails, can handle AV needs on the spot as an adept pod projectionist. Ethan, aka Bog Pod, I'm not entirely sure what he brings to the table, but we shouldn't let this fine young impressionable Australian fend for himself now that he's been corrupted by the mean streets of Mill Valley. Yes, Mr. Java can keep your lawyers busy with fair use lawsuits attacking best-in-class song parodies. Think of how much embezzling you can do while your attorneys argue with BMI over I'm Bringing Sexy Back parody for a new Paul Giamatti film. Every week, Kev brings Kev's questions built to drag some buried truth about podcasting. hosts out into the open. And Corey, well, he'll phone it in on the day of the show, but he's a ride or die. They didn't ask to be left behind. They just want a loving home, a warm couch, and someone who will listen to a voicemail painstakingly prepared in the sweatshop at H Industries."
+    },
+    {
+      "name": "A",
+      "timestamp": "54:25",
+      "text": "Woo!"
+    },
+    {
+      "name": "H",
+      "timestamp": "54:26",
+      "text": "Adopt us today and your podcast will reap untold rewards. You'll have the knowledge that you saved a life and possibly get a Pulitzer. Won't someone please adopt these voicemailers? Scan this QR code. Scan this QR code here that's on the screen. We'll put it in in post."
+    },
+    {
+      "name": "B",
+      "timestamp": "54:51",
+      "text": "We'll put it in post, yeah."
+    },
+    {
+      "name": "H",
+      "timestamp": "54:52",
+      "text": "And our contract negotiating team, our representation is standing by. Viva las voicemailers!"
+    },
+    {
+      "name": "B",
+      "timestamp": "55:01",
+      "text": "Viva voicemailers!"
+    },
+    {
+      "name": "A",
+      "timestamp": "55:05",
+      "text": "Wow, good job."
+    },
+    {
+      "name": "B",
+      "timestamp": "55:05",
+      "text": "That was great."
+    },
+    {
+      "name": "E",
+      "timestamp": "55:08",
+      "text": "Thank you."
+    },
+    {
+      "name": "C",
+      "timestamp": "55:08",
+      "text": "What an assist from Silly there too. That was great. That was a joint effort."
+    },
+    {
+      "name": "B",
+      "timestamp": "55:15",
+      "text": "Fell down on that one. Sorry, guys."
+    },
+    {
+      "name": "C",
+      "timestamp": "55:17",
+      "text": "Do you want to— are you going to recover? Do you have anything else you forgot you want to try?"
+    },
+    {
+      "name": "B",
+      "timestamp": "55:21",
+      "text": "No, no, we're going to pull it together."
+    },
+    {
+      "name": "C",
+      "timestamp": "55:22",
+      "text": "Okay, great."
+    },
+    {
+      "name": "B",
+      "timestamp": "55:23",
+      "text": "Hey, um, Birria this one time did Chuckle Hut Radio, and they did it again."
+    },
+    {
+      "name": "C",
+      "timestamp": "55:28",
+      "text": "Oh, great. Yeah, I spoiled it a little bit."
+    },
+    {
+      "name": "B",
+      "timestamp": "55:31",
+      "text": "It's okay, it's okay. So, so get ready. This is a— I mean, I have no idea what it is. We're about to find out, but, uh, check this out."
+    },
+    {
+      "name": "H",
+      "timestamp": "55:40",
+      "text": "Welcome, Escape Hatchlings, to the Chuckle Hut Short and Punchy Radio Theater. I am your host, a Tex-Mex foodie sphinx. This is a dramatized excerpt from God Emperor of Dune, the saucy, fun, and flirty next chapter of the Atreides family saga. Please join us on this golden path by silencing the many voices in your head, disassociating from your sphincter, and delivering a hearty mm as we're transported to the Wellbeck Fragment. The following brief dialogue is credited to a manuscript source. The reputed author is Siona Atreides. The participants are Siona herself and her father, Oneo, who was, as all the histories tell us, a majordomo and chief aide to Leto II. It is dated at a time when Siona was still in her teens and was being visited by her father at her quarters at the Fish Speakers School at the festival city of Onn, a major population center on the planet now known as Rakis."
+    },
+    {
+      "name": "A",
+      "timestamp": "56:54",
+      "text": "Wow."
+    },
+    {
+      "name": "H",
+      "timestamp": "56:55",
+      "text": "According to the manuscript identification papers—"
+    },
+    {
+      "name": "B",
+      "timestamp": "56:57",
+      "text": "This shit is deep."
+    },
+    {
+      "name": "H",
+      "timestamp": "56:58",
+      "text": "Moneo had visited his daughter secretly to warn her that she risked destruction."
+    },
+    {
+      "name": "J",
+      "timestamp": "57:09",
+      "text": "How have you survived with him for so long a time, Father? He kills those who are close to him. Everyone knows that."
+    },
+    {
+      "name": "A",
+      "timestamp": "57:18",
+      "text": "No, you are wrong. He kills no one."
+    },
+    {
+      "name": "J",
+      "timestamp": "57:21",
+      "text": "You needn't lie about him."
+    },
+    {
+      "name": "A",
+      "timestamp": "57:24",
+      "text": "I mean it. He kills no one."
+    },
+    {
+      "name": "J",
+      "timestamp": "57:27",
+      "text": "Then how do you account for the known deaths?"
+    },
+    {
+      "name": "A",
+      "timestamp": "57:30",
+      "text": "It is the The worm that kills. The worm is God. Leto lives in the bosom of God where he kills no one."
+    },
+    {
+      "name": "J",
+      "timestamp": "57:37",
+      "text": "Then how do you survive?"
+    },
+    {
+      "name": "A",
+      "timestamp": "57:40",
+      "text": "I can recognize the worm. I can see it in his face and in his movements. I know when Shai-Hulud approaches."
+    },
+    {
+      "name": "J",
+      "timestamp": "57:49",
+      "text": "He is not Shai-Hulud."
+    },
+    {
+      "name": "A",
+      "timestamp": "57:53",
+      "text": "Well, that's what they called the worm in the Fremen days."
+    },
+    {
+      "name": "J",
+      "timestamp": "57:56",
+      "text": "I've read about that. But he is not the God of the Desert."
+    },
+    {
+      "name": "A",
+      "timestamp": "58:02",
+      "text": "Be quiet, you foolish girl! You know nothing of such things."
+    },
+    {
+      "name": "J",
+      "timestamp": "58:05",
+      "text": "I know that you are a coward."
+    },
+    {
+      "name": "A",
+      "timestamp": "58:09",
+      "text": "How little you know. You have never stood where I have stood and seen it in his eyes, in the movement of his hands."
+    },
+    {
+      "name": "J",
+      "timestamp": "58:17",
+      "text": "What do you do when the worm approaches?"
+    },
+    {
+      "name": "G",
+      "timestamp": "58:20",
+      "text": "I—"
+    },
+    {
+      "name": "A",
+      "timestamp": "58:25",
+      "text": "Leave."
+    },
+    {
+      "name": "J",
+      "timestamp": "58:25",
+      "text": "That's prudent. He has killed 9 Duncan Idahos that we know about for sure."
+    },
+    {
+      "name": "A",
+      "timestamp": "58:31",
+      "text": "I tell you, he killed everybody!"
+    },
+    {
+      "name": "J",
+      "timestamp": "58:36",
+      "text": "What's the difference? Leto or worm, they are one body now."
+    },
+    {
+      "name": "A",
+      "timestamp": "58:43",
+      "text": "But they are 2 separate beings. Leto, the Emperor, and the worm who is God."
+    },
+    {
+      "name": "J",
+      "timestamp": "58:55",
+      "text": "You're mad."
+    },
+    {
+      "name": "A",
+      "timestamp": "58:58",
+      "text": "Perhaps, but I do serve God."
+    },
+    {
+      "name": "C",
+      "timestamp": "59:02",
+      "text": "Dude."
+    },
+    {
+      "name": "A",
+      "timestamp": "59:04",
+      "text": "I am the most ardent people watcher who ever lived. I watch them inside me and outside. Past and present can mingle with the odd impositions of And as the metamorphosis continues in my flesh, wonderful things happen to my senses. I can detect and identify pheromones at 3 parts per million."
+    },
+    {
+      "name": "C",
+      "timestamp": "59:27",
+      "text": "Yeah, the worm loves to smell people."
+    },
+    {
+      "name": "A",
+      "timestamp": "59:29",
+      "text": "I have tested it. You cannot hide very much from my senses. Oofta!"
+    },
+    {
+      "name": "H",
+      "timestamp": "59:37",
+      "text": "What a nice, well-adjusted dynasty! Thank you for joining us today. This was a presentation of the Chuckle Hut Mind Crime Syndicate. Playing the part of Siona, not a fembot. Playing the part of Moneo, a neurotic were-sloth. Playing the part of Leto, a supremely caffeinated troubadour."
+    },
+    {
+      "name": "F",
+      "timestamp": "59:55",
+      "text": "Wow."
+    },
+    {
+      "name": "H",
+      "timestamp": "59:56",
+      "text": "Edited, produced, distilled, and fermented by the ghost of Marlon Brando."
+    },
+    {
+      "name": "I",
+      "timestamp": "60:01",
+      "text": "Wow."
+    },
+    {
+      "name": "H",
+      "timestamp": "60:01",
+      "text": "I've been your host, a Tex-Mex foodie sphinx. Enjoy the rest of your evening. Tip your gola, and please don't inhale spice and drive. Be seeing you."
+    },
+    {
+      "name": "C",
+      "timestamp": "60:13",
+      "text": "That was amazing. Whoa, like legitimately significantly more entertaining than reading God Emperor of Dune. Like, it was like a— that is, if all of God Emperor of Dune felt like that, I would be hype on God Emperor."
+    },
+    {
+      "name": "B",
+      "timestamp": "60:28",
+      "text": "I mean, I feel like it's probably a good idea that we're stopping the podcast now before we get to God Emperor of Dune."
+    },
+    {
+      "name": "C",
+      "timestamp": "60:34",
+      "text": "The movie. Yes, but people should go and listen to our God Emperor of Dune episode from like 7 years ago because it's a banger."
+    },
+    {
+      "name": "B",
+      "timestamp": "60:40",
+      "text": "It is."
+    },
+    {
+      "name": "C",
+      "timestamp": "60:41",
+      "text": "We really like all the later Dune books are really good episodes because they're deranged."
+    },
+    {
+      "name": "B",
+      "timestamp": "60:45",
+      "text": "That was some crazy shit. Give it up for Animal Mother, Lizzen."
+    },
+    {
+      "name": "A",
+      "timestamp": "60:49",
+      "text": "Woo!"
+    },
+    {
+      "name": "B",
+      "timestamp": "60:51",
+      "text": "Crazy. All right, let's see. Oh my God, coming up next, guys, welcome to the podcast, Kev!"
+    },
+    {
+      "name": "C",
+      "timestamp": "61:04",
+      "text": "Test, test."
+    },
+    {
+      "name": "B",
+      "timestamp": "61:04",
+      "text": "Hello, hello, hello."
+    },
+    {
+      "name": "F",
+      "timestamp": "61:06",
+      "text": "I gotta follow that. Yeah, I have the entertainment portion of the evening has ended. I have no tone poems or plays or anything."
+    },
+    {
+      "name": "B",
+      "timestamp": "61:13",
+      "text": "Jesus, that'll be okay. That'll be okay."
+    },
+    {
+      "name": "C",
+      "timestamp": "61:15",
+      "text": "What selection from Hamilton will you be performing for us?"
+    },
+    {
+      "name": "F",
+      "timestamp": "61:18",
+      "text": "The whole thing."
+    },
+    {
+      "name": "C",
+      "timestamp": "61:19",
+      "text": "The whole thing."
+    },
+    {
+      "name": "F",
+      "timestamp": "61:20",
+      "text": "Call your babysitters."
+    },
+    {
+      "name": "B",
+      "timestamp": "61:21",
+      "text": "Done, done, done, done, done. Uh, two hundred. An 8."
+    },
+    {
+      "name": "C",
+      "timestamp": "61:28",
+      "text": "Wow. How does that make you feel?"
+    },
+    {
+      "name": "B",
+      "timestamp": "61:29",
+      "text": "That is a lot of Kev's questions."
+    },
+    {
+      "name": "F",
+      "timestamp": "61:31",
+      "text": "How does that make me feel? We're trying to project positivity and joy, so I'll say it makes me feel good."
+    },
+    {
+      "name": "C",
+      "timestamp": "61:36",
+      "text": "How many, how many episodes of Austin Danger Pod are there?"
+    },
+    {
+      "name": "F",
+      "timestamp": "61:40",
+      "text": "Uh, we passed 200 in June. Okay, so we're like 225, I think 230."
+    },
+    {
+      "name": "C",
+      "timestamp": "61:45",
+      "text": "That's great, that's great."
+    },
+    {
+      "name": "F",
+      "timestamp": "61:46",
+      "text": "And we're going strong. Our 5th anniversary is in like 3 weeks."
+    },
+    {
+      "name": "B",
+      "timestamp": "61:48",
+      "text": "Hey, amazing. Crazy. And you're, you're like such a star. You have not just one Kev's Question graphic, you've also got your Freak Beat."
+    },
+    {
+      "name": "C",
+      "timestamp": "61:57",
+      "text": "Freak Beat, of course."
+    },
+    {
+      "name": "B",
+      "timestamp": "61:58",
+      "text": "You watch fucked up movies, you have a very interesting taste."
+    },
+    {
+      "name": "C",
+      "timestamp": "62:00",
+      "text": "And he's been a guest with us, of course."
+    },
+    {
+      "name": "F",
+      "timestamp": "62:02",
+      "text": "Very, very interesting taste. Let me tell you kids, by the way, I, I, it may come as no surprise to you that I loved Avengers: Doomsday."
+    },
+    {
+      "name": "C",
+      "timestamp": "62:09",
+      "text": "Of course."
+    },
+    {
+      "name": "F",
+      "timestamp": "62:10",
+      "text": "Yeah. I don't think it's like a movie, but I had a great time."
+    },
+    {
+      "name": "B",
+      "timestamp": "62:12",
+      "text": "Pile of scenes, you described it."
+    },
+    {
+      "name": "F",
+      "timestamp": "62:14",
+      "text": "It's a bunch of scenes in a bag, but like, the freaks won today, don't you think?"
+    },
+    {
+      "name": "C",
+      "timestamp": "62:18",
+      "text": "The freaks definitely wanted it."
+    },
+    {
+      "name": "B",
+      "timestamp": "62:19",
+      "text": "The freaks won."
+    },
+    {
+      "name": "C",
+      "timestamp": "62:20",
+      "text": "How would you compare— how would you compare Avengers: Doomsday to Alita: Battle Angel?"
+    },
+    {
+      "name": "F",
+      "timestamp": "62:26",
+      "text": "Alita: Battle Angel is a movie."
+    },
+    {
+      "name": "G",
+      "timestamp": "62:27",
+      "text": "OK."
+    },
+    {
+      "name": "F",
+      "timestamp": "62:28",
+      "text": "It's got like characters in it that carry from scene to scene. They have like some emotional logic."
+    },
+    {
+      "name": "C",
+      "timestamp": "62:33",
+      "text": "Which of the movies you've covered on the pod is worse than Avengers: Doomsday, would you say?"
+    },
+    {
+      "name": "F",
+      "timestamp": "62:39",
+      "text": "Jesus Christ Superstar."
+    },
+    {
+      "name": "D",
+      "timestamp": "62:41",
+      "text": "No."
+    },
+    {
+      "name": "B",
+      "timestamp": "62:41",
+      "text": "Oh, excuse me."
+    },
+    {
+      "name": "F",
+      "timestamp": "62:45",
+      "text": "The sound mix is fucked. Hey, I heard— excuse the language. If they fix the sound mix, which I heard they did in the new 4K, who knows?"
+    },
+    {
+      "name": "C",
+      "timestamp": "62:51",
+      "text": "Oh, OK."
+    },
+    {
+      "name": "F",
+      "timestamp": "62:51",
+      "text": "I'm not going to find out."
+    },
+    {
+      "name": "B",
+      "timestamp": "62:53",
+      "text": "Let us do it. Do you have a question for us, Kev?"
+    },
+    {
+      "name": "F",
+      "timestamp": "62:56",
+      "text": "Yes, I do. Now, an ending is just as delicate a time, I would argue, as a beginning. And for a lot of us, Escape Hatch was this thing we all did every week. For me, it was more of an indentured servitude kind of situation, but like, you know, it was a thing, it was a ritual. So Kev's question, when you're looking for a new podcast, when you're in the market for a new podcast, what are you into? Could you give advice as to what you look for in like your next favorite podcast?"
+    },
+    {
+      "name": "C",
+      "timestamp": "63:27",
+      "text": "It's great, it's great, great question. I mean, the thing that, the thing about podcasts that work is because it's just about like you're vibing with the host, and that's why podcasts like take off is because it feels like this intimate relationship with people that you mostly don't meet. And so you need like a podcast where the relationship with the host works for you. My personal theory is that the best relationship between hosts is ones where there's like constant friction and tension."
+    },
+    {
+      "name": "B",
+      "timestamp": "63:54",
+      "text": "Explains a lot."
+    },
+    {
+      "name": "C",
+      "timestamp": "63:56",
+      "text": "I think it's good if the, if the podcast hosts want to fight a little bit."
+    },
+    {
+      "name": "F",
+      "timestamp": "64:01",
+      "text": "Yeah."
+    },
+    {
+      "name": "C",
+      "timestamp": "64:01",
+      "text": "And it's not good if it's just like a little too a little too chummy. So that's why I look for, look for, you know, some— look for a broken marriage, basically."
+    },
+    {
+      "name": "F",
+      "timestamp": "64:10",
+      "text": "Yep."
+    },
+    {
+      "name": "C",
+      "timestamp": "64:11",
+      "text": "And run to the flame. What do you say?"
+    },
+    {
+      "name": "B",
+      "timestamp": "64:13",
+      "text": "I think it's right. For me, the whatever the topic is, or like whatever is the substrate for the connection of the hosts. And so sometimes I will start by being drawn by a topic— movie, politics, tech, whatever the thing is. But I just always love when people are genuine and when people are real and, and making a connection. That, that's, that's the power to me."
+    },
+    {
+      "name": "C",
+      "timestamp": "64:39",
+      "text": "You know what I just found out yesterday was Van Lathan, one-time guest of ours and obviously an all-star podcast host, media figure, is the guy who told off Kanye."
+    },
+    {
+      "name": "B",
+      "timestamp": "64:50",
+      "text": "Kanye, yeah."
+    },
+    {
+      "name": "C",
+      "timestamp": "64:51",
+      "text": "Like, I didn't know that until literally yesterday. I was like, I've seen that clip like a billion times."
+    },
+    {
+      "name": "B",
+      "timestamp": "64:56",
+      "text": "It's a Wait a minute, that's this van."
+    },
+    {
+      "name": "D",
+      "timestamp": "64:58",
+      "text": "Yeah, crazy."
+    },
+    {
+      "name": "I",
+      "timestamp": "64:59",
+      "text": "It's amazing."
+    },
+    {
+      "name": "B",
+      "timestamp": "64:59",
+      "text": "Yeah, really, really, really good. All right, Kev, thank you so much."
+    },
+    {
+      "name": "C",
+      "timestamp": "65:03",
+      "text": "We love you. Thank you guys."
+    },
+    {
+      "name": "F",
+      "timestamp": "65:05",
+      "text": "Nothing but love."
+    },
+    {
+      "name": "A",
+      "timestamp": "65:06",
+      "text": "Thank you."
+    },
+    {
+      "name": "B",
+      "timestamp": "65:12",
+      "text": "All right, 2 more guys. 2 more."
+    },
+    {
+      "name": "C",
+      "timestamp": "65:14",
+      "text": "2 more."
+    },
+    {
+      "name": "B",
+      "timestamp": "65:15",
+      "text": "2 more."
+    },
+    {
+      "name": "C",
+      "timestamp": "65:16",
+      "text": "Kev is usually second to last."
+    },
+    {
+      "name": "B",
+      "timestamp": "65:17",
+      "text": "Usually second to last. Here we go. So Corey, uh, 306 voicemails. The very first ever voicemail that we did back on Dune, David Lynch's Dune, I think at the end of season— at the end of season 1. So let's hear it. And we were in his zine."
+    },
+    {
+      "name": "D",
+      "timestamp": "65:36",
+      "text": "Escape Hatch. Hey, it's me, Corey, from Austin, Texas. What's up, guys? Do y'all remember this? Do you remember The humble beginnings of my zine and fucking Dune Pod. Can you believe it's coming to an end? Not really though, right? I mean, didn't Haitch just set up like 6 more episodes to do, like maybe even before this year's over? Who the fuck knows? Anyway, I'm really, really sad I can't be there. Um, I really wanted to, but unfortunately they decided to put Dune out on Noelle and I's 22nd anniversary, our marriage anniversary."
+    },
+    {
+      "name": "B",
+      "timestamp": "66:17",
+      "text": "Whoa."
+    },
+    {
+      "name": "D",
+      "timestamp": "66:17",
+      "text": "So I'm here in Austin, Texas, where I belong, but my heart is with you guys. I hope the movie's fucking fantastic, and I know the company will be. I really do want to send my love and just— I just— overwhelming respect for everybody that's part of Dune Pod, Escape Hatch, Especially Haitch and Jason. I do love you guys. This has been a great fucking ride. I know it's not over. I know it's not over. But, um, it has been one hell of a ride, and we have made so many great friends. I do love all of y'all, every single last one of you."
+    },
+    {
+      "name": "J",
+      "timestamp": "66:56",
+      "text": "Aww."
+    },
+    {
+      "name": "D",
+      "timestamp": "66:56",
+      "text": "You know who you are. All right, um, I'm keeping it short, right? I'm not supposed to be long on this. So thanks for everything. You guys have a great fucking time without me, but don't worry, we're all gonna get together again."
+    },
+    {
+      "name": "C",
+      "timestamp": "67:09",
+      "text": "Indeed. Yes, we love you, Corey. Corey, what a sweetheart. What a sweet guy."
+    },
+    {
+      "name": "B",
+      "timestamp": "67:18",
+      "text": "He's funny because like he looks like he could appear tough or whatever. He's got the tats, he's like really into punk rock music and all this stuff, but he really is just a—"
+    },
+    {
+      "name": "C",
+      "timestamp": "67:26",
+      "text": "He would have beat us up in high school."
+    },
+    {
+      "name": "B",
+      "timestamp": "67:27",
+      "text": "He's a very—"
+    },
+    {
+      "name": "C",
+      "timestamp": "67:29",
+      "text": "Corey's a sweetheart. We love him."
+    },
+    {
+      "name": "B",
+      "timestamp": "67:30",
+      "text": "Yeah, we love you so much, Corey. Thank you Thank you so much."
+    },
+    {
+      "name": "C",
+      "timestamp": "67:34",
+      "text": "A great send-off. It should be the last voicemail, but somehow it's not."
+    },
+    {
+      "name": "B",
+      "timestamp": "67:38",
+      "text": "Should be. We will see you in Austin soon. So we have one final voicemail."
+    },
+    {
+      "name": "C",
+      "timestamp": "67:44",
+      "text": "I'm very nervous about this. I don't like changing— Don't be nervous."
+    },
+    {
+      "name": "B",
+      "timestamp": "67:47",
+      "text": "It's okay. Oh, okay."
+    },
+    {
+      "name": "C",
+      "timestamp": "67:49",
+      "text": "Here we go. It'll be okay."
+    },
+    {
+      "name": "B",
+      "timestamp": "67:51",
+      "text": "Our final voicemail is silly. I have no idea what's gonna happen."
+    },
+    {
+      "name": "C",
+      "timestamp": "68:12",
+      "text": "Just look at this."
+    },
+    {
+      "name": "A",
+      "timestamp": "68:18",
+      "text": "Give it up."
+    },
+    {
+      "name": "B",
+      "timestamp": "68:24",
+      "text": "for silly."
+    },
+    {
+      "name": "E",
+      "timestamp": "68:28",
+      "text": "Woo!"
+    },
+    {
+      "name": "B",
+      "timestamp": "68:28",
+      "text": "What's happening? Hello, hello."
+    },
+    {
+      "name": "C",
+      "timestamp": "68:34",
+      "text": "Okay, that's a bitchin' version of Pomp and Circumstance. Hell yeah, that's good."
+    },
+    {
+      "name": "B",
+      "timestamp": "68:41",
+      "text": "Hell yeah. Welcome."
+    },
+    {
+      "name": "G",
+      "timestamp": "68:43",
+      "text": "Thank you, thank you, thank you to our, our wonderful hosts, our charismatic leaders. That's us, you Thank you to everybody who's traveled here. Congratulations to the 2026 graduating class of Escape Hatch. Yes, 7 long years, but we made it."
+    },
+    {
+      "name": "C",
+      "timestamp": "69:02",
+      "text": "Oh my God."
+    },
+    {
+      "name": "A",
+      "timestamp": "69:03",
+      "text": "Wow."
+    },
+    {
+      "name": "C",
+      "timestamp": "69:04",
+      "text": "We're 3rd-year seniors."
+    },
+    {
+      "name": "G",
+      "timestamp": "69:05",
+      "text": "That's right. I think something I've always loved about the pod is, you know, in kind of a cynical world, you guys talk about things that you love, right? movies you love, you bring people on to talk about things you love. And I think that, that, that passion and that joy is infectious. And for, for 90 minutes a week, plus 40 minutes of voicemails, you know, we got to bask in that joy with you guys like a big tub of black goo. And, uh, to my other nominees, to my other voicemailers, other nominees, it's been an honor to be a part of this kind of fraternity Voicemailers and this little variety show that we get to put on every week and have this creative outlet. And I'm in awe of you guys and everything you do and your commitment. And to have this creative space has been a true joy. And I think it's serendipitous that a franchise based around the voice got to, you know, spawn this group of voicemailers."
+    },
+    {
+      "name": "C",
+      "timestamp": "70:07",
+      "text": "Oh my God, that's been a joy. Killing me."
+    },
+    {
+      "name": "G",
+      "timestamp": "70:11",
+      "text": "I'm— for those who don't know, I'm from Minnesota, and it's been an interesting year to say the least. But I think this has been a source of joy, you know, in dark times and an escape for me. And I think that joy is worth chasing, you know, it makes us joyful warriors. And I've appreciated having that through these times and And my charge to you, fellow graduates, you know, as we end this journey, is to keep chasing joy, you know, and to find, you know, like you said, creating, you know, you gave us a space to create and to have something special and to be a part of this endeavor. And I'm forever grateful. So thank you guys."
+    },
+    {
+      "name": "C",
+      "timestamp": "70:50",
+      "text": "Thank you, Silli."
+    },
+    {
+      "name": "F",
+      "timestamp": "70:51",
+      "text": "Silli!"
+    },
+    {
+      "name": "B",
+      "timestamp": "70:54",
+      "text": "Wow."
+    },
+    {
+      "name": "C",
+      "timestamp": "70:58",
+      "text": "Voicemail. That was great. Silly's voicemails are a real hoot, man. If you go back and like pull out the silly ones, they're really quite good."
+    },
+    {
+      "name": "B",
+      "timestamp": "71:06",
+      "text": "The voicemails are great. And also, he is our the chucklehead. So we have live live screenings of the movies every week, and that was one of the original things that forged the community together."
+    },
+    {
+      "name": "C",
+      "timestamp": "71:15",
+      "text": "Yeah, it was a critical thing that got people into the Discord."
+    },
+    {
+      "name": "B",
+      "timestamp": "71:18",
+      "text": "People hanging out. Jason, is that it? We did it, buddy."
+    },
+    {
+      "name": "C",
+      "timestamp": "71:23",
+      "text": "Oh my God. We did that. There's us."
+    },
+    {
+      "name": "B",
+      "timestamp": "71:26",
+      "text": "There's us. The t-shirt has not survived."
+    },
+    {
+      "name": "C",
+      "timestamp": "71:29",
+      "text": "What did you do to that? You like washed it in lye or something like that?"
+    },
+    {
+      "name": "B",
+      "timestamp": "71:33",
+      "text": "I'm just living. I'm just living life."
+    },
+    {
+      "name": "C",
+      "timestamp": "71:35",
+      "text": "You're just out there just sweating. It's like bench pressing the logo right off the shirt, getting swole."
+    },
+    {
+      "name": "B",
+      "timestamp": "71:42",
+      "text": "Can we just say thank you to our wives?"
+    },
+    {
+      "name": "C",
+      "timestamp": "71:45",
+      "text": "Thank you to our wives."
+    },
+    {
+      "name": "B",
+      "timestamp": "71:46",
+      "text": "I'm gonna say thank you to April so much."
+    },
+    {
+      "name": "C",
+      "timestamp": "71:47",
+      "text": "Thank you, Crystal."
+    },
+    {
+      "name": "B",
+      "timestamp": "71:50",
+      "text": "For being supportive and putting up with all of our nonsense all this time."
+    },
+    {
+      "name": "C",
+      "timestamp": "71:55",
+      "text": "And now that, now that we're done doing the pod, we're gonna be so much more helpful around the house. Like, just definitionally."
+    },
+    {
+      "name": "B",
+      "timestamp": "72:01",
+      "text": "That seems likely."
+    },
+    {
+      "name": "D",
+      "timestamp": "72:03",
+      "text": "Yeah."
+    },
+    {
+      "name": "B",
+      "timestamp": "72:03",
+      "text": "That seems likely. Jason, at the part 2 premiere, I said 2 premieres down, 5 to go."
+    },
+    {
+      "name": "C",
+      "timestamp": "72:13",
+      "text": "So that's 3."
+    },
+    {
+      "name": "H",
+      "timestamp": "72:14",
+      "text": "That's 3."
+    },
+    {
+      "name": "B",
+      "timestamp": "72:16",
+      "text": "That's 3."
+    },
+    {
+      "name": "C",
+      "timestamp": "72:16",
+      "text": "That's great. We got what, 4 to go? I don't know."
+    },
+    {
+      "name": "B",
+      "timestamp": "72:19",
+      "text": "We'll see. We will see. I want to just say thank you for this journey. This has been really amazing."
+    },
+    {
+      "name": "C",
+      "timestamp": "72:24",
+      "text": "Yes."
+    },
+    {
+      "name": "B",
+      "timestamp": "72:25",
+      "text": "A lot of fun. I appreciate all the hard work that you do."
+    },
+    {
+      "name": "C",
+      "timestamp": "72:27",
+      "text": "It's, it's been equal hard work, the 2 of us. We've split it right down the middle, the amount of—"
+    },
+    {
+      "name": "B",
+      "timestamp": "72:33",
+      "text": "That's why it works."
+    },
+    {
+      "name": "C",
+      "timestamp": "72:34",
+      "text": "That's why it works. There's one person who was doing all the work and one person who just showed up having watched the movie on his phone in a doctor's office 20 minutes before the podcast started, it wouldn't have been very balanced."
+    },
+    {
+      "name": "B",
+      "timestamp": "72:45",
+      "text": "But no, no, no, that wouldn't have been— that wouldn't have been as— that wouldn't have been as good. Well, let me just ask Jason, what do you have to plug, my friend?"
+    },
+    {
+      "name": "C",
+      "timestamp": "72:53",
+      "text": "I mean, I would start a podcast. I think— I think people— I would probably— I might start a podcast after this. Might like do a movie podcast, maybe like a millennial dad's podcast, see if I can get something, because I'm like kind of a cusp. Like, so I started like— I was like, you're an elder. I'm like a— I'm like a younger Gen X. And so like maybe I can sneak in on some like Millennial Dads podcast next."
+    },
+    {
+      "name": "D",
+      "timestamp": "73:14",
+      "text": "Wow."
+    },
+    {
+      "name": "C",
+      "timestamp": "73:15",
+      "text": "Might be. But no, I think people should— I would plug, I would plug making things and doing things. It's pretty fun. As someone who doesn't like leaving his house very often, this was great. And I also, of course, would plug my pod husband Matt for any of your pod producing skills. It's amazing to see what he's learned and how much he's grown over the 7 years of doing this."
+    },
+    {
+      "name": "B",
+      "timestamp": "73:37",
+      "text": "Thank you. And that's it for this episode of Escape Hatch. I want to thank Jason and all of you here in San Francisco for an amazing celebration, for taking this journey with us. If you're enjoying the show, we still need your help for another week. Take a minute to leave us a 5-star rating and review wherever you listen to your podcasts, or just tell your friends about us because it really does help new listeners find the show. We also have a Discord server where you can hang out with us online whenever you want. And we're still shutting down our Patreon, so you can't support us or unlock exclusive perks. Links are in the show notes. Escape Hatch is a Tapedeck podcast, John, a production of H Industries. Our artwork is by Catcher, and our theme music was composed by Scott Fritz at Who's the Boss Music. The episode was edited and produced by me, H. Thanks for listening. We love you. We will see you guys next time."
+    },
+    {
+      "name": "A",
+      "timestamp": "74:28",
+      "text": "Peace."
+    },
+    {
+      "name": "B",
+      "timestamp": "74:28",
+      "text": "Next time, question mark, question mark."
+    },
+    {
+      "name": "A",
+      "timestamp": "74:31",
+      "text": "Peace!"
+    },
+    {
+      "name": "B",
+      "timestamp": "74:37",
+      "text": "Let's party!"
+    },
+    {
+      "name": "A",
+      "timestamp": "74:40",
+      "text": "Thank you guys!"
+    }
+  ]
+}
