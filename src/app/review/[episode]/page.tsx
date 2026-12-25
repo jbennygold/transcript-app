@@ -5,6 +5,7 @@ import { useParams } from 'next/navigation';
 import Link from 'next/link';
 import { Transcript, DialogueEntry } from '@/types/transcript';
 import { fetchTranscript } from '@/lib/fetch-transcript';
+import { applyCleanupChanges } from '@/lib/apply-cleanup';
 import { useAudioSync } from '@/hooks/useAudioSync';
 import { useUndoRedo } from '@/hooks/useUndoRedo';
 import AudioPlayer from '@/components/AudioPlayer';
@@ -297,20 +298,13 @@ function Editor({ auth }: { auth: string }) {
   };
 
   const handleCleanupApply = useCallback((accepted: CleanupChange[], decisions: CleanupDecision[]) => {
-    const updated = [...dialogues];
-    for (const change of accepted) {
-      if (change.index < 0 || change.index >= updated.length) continue;
-      const d = { ...updated[change.index] };
-      if (change.field === 'name') {
-        d.name = change.newValue;
-      } else if (change.field === 'text') {
-        d.text = change.newValue;
-      }
-      updated[change.index] = d;
-    }
+    const { dialogues: updated, skipped } = applyCleanupChanges(dialogues, accepted);
     setDialogues(updated);
     setHasUnsavedChanges(true);
     setCleanupChanges(null);
+    setError(skipped.length === 0 ? null : `Not applied, please fix by hand: ${skipped
+      .map(c => `#${c.index} \u201c${c.oldValue}\u201d \u2192 \u201c${c.newValue}\u201d`)
+      .join('; ')}`);
 
     // Log decisions asynchronously
     fetch('/api/cleanup-feedback', {
