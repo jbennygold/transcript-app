@@ -268,20 +268,6 @@ export async function loadRawTranscript(episodeNumber: number | string): Promise
 }
 
 /**
- * Check if a transcript exists in Blob storage
- */
-export async function transcriptExists(episodeNumber: number): Promise<boolean> {
-  const pathname = `${TRANSCRIPT_PREFIX}episode_${episodeNumber}.json`;
-
-  try {
-    const result = await head(pathname);
-    return !!result;
-  } catch {
-    return false;
-  }
-}
-
-/**
  * Check if audio exists in Blob storage
  */
 export async function audioExists(episodeNumber: number | string): Promise<boolean> {
@@ -357,20 +343,6 @@ export async function listBlobTranscripts(): Promise<BlobTranscriptInfo[]> {
 }
 
 /**
- * Delete a transcript from Blob storage
- */
-export async function deleteTranscript(episodeNumber: number | string): Promise<boolean> {
-  const pathname = `${TRANSCRIPT_PREFIX}episode_${episodeNumber}.json`;
-
-  try {
-    await del(pathname);
-    return true;
-  } catch {
-    return false;
-  }
-}
-
-/**
  * Delete audio from Blob storage
  */
 export async function deleteAudio(episodeNumber: number): Promise<boolean> {
@@ -381,51 +353,6 @@ export async function deleteAudio(episodeNumber: number): Promise<boolean> {
     return true;
   } catch {
     return false;
-  }
-}
-
-/**
- * Rename a transcript by changing its episode number
- * This loads the transcript, updates the episode_number, saves with new name, and deletes the old one
- */
-export async function renameTranscript(
-  fromEpisodeNumber: number,
-  toEpisodeNumber: number
-): Promise<{ success: boolean; error?: string }> {
-  try {
-    // Load the existing transcript
-    const transcript = await loadTranscript(fromEpisodeNumber);
-    if (!transcript) {
-      return { success: false, error: `Transcript episode_${fromEpisodeNumber} not found` };
-    }
-
-    // Check if target already exists
-    const targetExists = await transcriptExists(toEpisodeNumber);
-    if (targetExists) {
-      return { success: false, error: `Transcript episode_${toEpisodeNumber} already exists` };
-    }
-
-    // Update the episode number in the transcript
-    transcript.episode_number = toEpisodeNumber;
-
-    // Save with new episode number
-    await saveTranscript(transcript);
-
-    // Verify the new transcript exists before deleting old one
-    const newExists = await transcriptExists(toEpisodeNumber);
-    if (!newExists) {
-      return { success: false, error: 'Failed to save transcript with new episode number' };
-    }
-
-    // Delete the old transcript
-    await deleteTranscript(fromEpisodeNumber);
-
-    return { success: true };
-  } catch (error) {
-    return {
-      success: false,
-      error: error instanceof Error ? error.message : 'Unknown error during rename'
-    };
   }
 }
 

@@ -1,6 +1,6 @@
 /** @type {import('next').NextConfig} */
 const nextConfig = {
-  serverExternalPackages: ['chromadb', 'googleapis'],
+  serverExternalPackages: ['googleapis'],
 };
 
 module.exports = nextConfig;

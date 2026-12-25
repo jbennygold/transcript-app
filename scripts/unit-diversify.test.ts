@@ -5,7 +5,7 @@
  * no embeddings, no network calls.
  *
  * Usage:
- *   npx tsx scripts/test-diversify.ts
+ *   node --import tsx --test scripts/unit-diversify.test.ts
  */
 
 import { diversifyByEpisode, RetrievalResult } from '../src/lib/hybrid-retrieval';

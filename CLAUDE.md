@@ -40,7 +40,7 @@ node --import tsx --test src/lib/routing-policy.test.ts
 
 ## Things that bite
 
-- `src/lib/metadata-data.ts` is written by `sync-metadata` from the Google Sheet. Fix metadata in the sheet, not the file. Don't run `npm run bundle`, which overwrites it with older data.
+- `src/lib/metadata-data.ts` is written by `sync-metadata` from the Google Sheet. Fix metadata in the sheet, not the file.
 - Scheduled GitHub Actions commit to `master` daily. Pull before you start and before you push.
 - Scripts that ingest, upload, sync, restore or notify act on production data or Discord. Don't run them to test a change unless asked.
 - `.env.local`, `.env.local.save` and `secrets/` hold credentials. Never print or commit them. `.env.local.save` isn't gitignored, so stage files by name, not with `git add -A`.

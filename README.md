@@ -101,10 +101,8 @@ The app will be available at `http://localhost:3000`.
 | `npm run lint` | Run linter |
 | `npm run ingest` | Ingest transcript data into the vector store |
 | `npm run upload-search-data` | Upload search index to Vercel Blob |
-| `npm run bundle` | Bundle data files for deployment |
 | `npm run regression:queries` | Run query regression tests |
 | `npm run perf:queries` | Run performance benchmarks |
-| `npm run ab:queries` | Run A/B query comparison tests |
 | `npm run transcribe` | Transcribe a single audio file |
 | `npm run batch-transcribe` | Batch-transcribe multiple audio files |
 | `npm run enrich-tmdb` | Enrich episode metadata via TMDB |

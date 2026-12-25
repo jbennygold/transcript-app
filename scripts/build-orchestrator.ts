@@ -65,4 +65,3 @@ for (const f of BIG_FILES) {
 
 // Note: bundle step removed. src/lib/metadata-data.ts is maintained directly
 // by sync-metadata.ts (via GitHub Action) and committed to git.
-// The old bundle-data.ts would overwrite it with stale data/episode-metadata.json.

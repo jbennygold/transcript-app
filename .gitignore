@@ -10,9 +10,6 @@ out/
 .env.local
 .env.*.local
 
-# Chroma data (we use local vector store instead)
-chroma-data/
-
 # IDE
 .idea/
 .vscode/
