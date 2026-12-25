@@ -389,8 +389,11 @@ function EpisodeSubmissions({
         headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${auth}` },
         body: JSON.stringify({ episodeNumber, apply, dismiss }),
       });
-      if (!resp.ok) throw new Error('request failed');
-      const data = await resp.json();
+      const data = await resp.json().catch(() => ({}));
+      if (!resp.ok) {
+        setError(data.error ?? 'Apply failed. Refresh to see what was saved.');
+        return;
+      }
       const applied = (data.results ?? []).filter((x: { status: string }) => x.status === 'applied').length;
       const staleN = (data.results ?? []).filter((x: { status: string }) => x.status === 'stale').length;
       setSummary(
@@ -399,7 +402,7 @@ function EpisodeSubmissions({
       // Refresh the whole list after a short beat so applied/dismissed drop out.
       setTimeout(onDone, 1200);
     } catch {
-      setError('Apply failed. Nothing was changed. Refresh and try again.');
+      setError('Apply failed. Refresh to see what was saved.');
     } finally {
       setBusy(false);
     }

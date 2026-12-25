@@ -5,9 +5,10 @@ import {
   type TranscriptionReport,
 } from '@/lib/transcription-report';
 import { applyReportToTranscript } from '@/lib/apply-report';
-import { loadTranscript, saveTranscript } from '@/lib/blob-storage';
+import { loadTranscriptForUpdate, saveTranscript } from '@/lib/blob-storage';
 import { checkAuth } from '@/lib/podreview-auth';
 import { triggerRebuild } from '@/lib/trigger-rebuild';
+import type { Transcript } from '@/types/transcript';
 
 interface ApplyItem {
   id: string;
@@ -91,6 +92,23 @@ export async function POST(request: NextRequest) {
     dismissIds.push(id);
   }
 
+  // Load before touching any report, so a failed read leaves everything pending.
+  let transcript: Transcript | null = null;
+  if (applyItems.length > 0) {
+    try {
+      transcript = await loadTranscriptForUpdate(episodeNumber);
+    } catch (err) {
+      console.error('resolve-batch: could not load a current transcript', err, { episodeNumber });
+      return NextResponse.json(
+        {
+          error:
+            'Could not load the latest transcript, which can happen just after an edit. Nothing was changed. Try again in a minute.',
+        },
+        { status: 503 },
+      );
+    }
+  }
+
   const results: ReportResult[] = [];
 
   // Dismiss path — no transcript involved.
@@ -118,8 +136,6 @@ export async function POST(request: NextRequest) {
   let rebuildError: string | undefined;
 
   if (applyItems.length > 0) {
-    const transcript = await loadTranscript(episodeNumber);
-
     // Load reports and compute per-report outcomes against the freshly loaded transcript.
     const applied: { report: TranscriptionReport; index: number; value: string }[] = [];
 
@@ -203,7 +219,13 @@ export async function POST(request: NextRequest) {
           resolvedAt: new Date().toISOString(),
           resolvedTurnIndex: a.index,
         };
-        await writeReport(updated);
+        // The transcript is already saved, so a failed status write must not
+        // report the whole batch as failed.
+        try {
+          await writeReport(updated);
+        } catch (err) {
+          console.error('resolve-batch: applied, but the report status was not saved', err, { id: a.report.id });
+        }
         results.push({ id: a.report.id, status: 'applied', index: a.index });
       }
     }

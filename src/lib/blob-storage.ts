@@ -62,11 +62,16 @@ const sleep = (ms: number) => new Promise(resolve => setTimeout(resolve, ms));
  * rather than nothing, since for read paths (review UI, synopsis) stale beats a
  * hard failure. Callers that must not proceed on stale data should pass
  * `expectedSize` and check `fresh` on the result.
+ *
+ * Size alone misses an edit that keeps the byte count ("teh" -> "the"). Pass
+ * `uploadedAt` too when that matters: the CDN sets Last-Modified to when it
+ * picked up its copy, so a copy no newer than the upload may be the old body.
  */
 export async function fetchBlobJson<T>(
   url: string,
   expectedSize?: number,
-  profile: BlobReadProfile = 'fast'
+  profile: BlobReadProfile = 'fast',
+  uploadedAt?: Date
 ): Promise<{ data: T; fresh: boolean } | null> {
   const { attempts, delayMs } = READ_PROFILES[profile];
   let lastBody: string | null = null;
@@ -78,13 +83,16 @@ export async function fetchBlobJson<T>(
     const buffer = await response.arrayBuffer();
     lastBody = new TextDecoder().decode(buffer);
 
-    if (expectedSize === undefined || buffer.byteLength === expectedSize) {
+    const cachedAt = Date.parse(response.headers.get('last-modified') ?? '');
+    const predatesUpload = uploadedAt !== undefined && cachedAt <= uploadedAt.getTime();
+
+    if ((expectedSize === undefined || buffer.byteLength === expectedSize) && !predatesUpload) {
       return { data: JSON.parse(lastBody) as T, fresh: true };
     }
 
     if (attempt < attempts - 1) {
       console.warn(
-        `[blob] stale edge copy for ${url} (served ${buffer.byteLength}B, expected ${expectedSize}B) — retrying`
+        `[blob] stale edge copy for ${url} (served ${buffer.byteLength}B, expected ${expectedSize}B${predatesUpload ? ', cached before the last upload' : ''}) — retrying`
       );
       await sleep(delayMs);
     }
@@ -166,6 +174,25 @@ export async function loadTranscriptChecked(
   } catch {
     return null;
   }
+}
+
+/**
+ * Load a transcript that will be edited and saved back. Returns null only when
+ * none exists. Throws if one exists but a current copy can't be confirmed, so
+ * callers can't write an old version over recent edits.
+ */
+export async function loadTranscriptForUpdate(
+  episodeNumber: number | string
+): Promise<Transcript | null> {
+  const pathname = `${TRANSCRIPT_PREFIX}episode_${episodeNumber}.json`;
+
+  const blobs = await list({ prefix: pathname });
+  const match = blobs.blobs.find(b => b.pathname === pathname);
+  if (!match) return null;
+
+  const result = await fetchBlobJson<Transcript>(match.url, match.size, 'fast', new Date(match.uploadedAt));
+  if (!result?.fresh) throw new Error(`Could not read a current copy of ${pathname}`);
+  return result.data;
 }
 
 /**
