@@ -1,4 +1,4 @@
-// Auto-generated - do not edit - 346 episodes - updated 2026-12-26
+// Auto-generated - do not edit - 346 episodes - updated 2026-12-27
 import { EpisodeMetadata } from '@/types/episode-metadata';
 export const episodeMetadata: EpisodeMetadata[] = [
   {
@@ -16621,7 +16621,7 @@ export const episodeMetadata: EpisodeMetadata[] = [
     "tildaGuest": null,
     "tildaCorey": null,
     "showLink": "https://www.patreon.com/EscapeHatch/posts/escape-hatch-179057054",
-    "artworkLink": "",
+    "artworkLink": "https://i.scdn.co/image/ab6765630000ba8a909870d0a8b3d7e6848b9e72",
     "letterboxdLink": "https://letterboxd.com/film/dune-part-three/",
     "imdbLink": "https://www.imdb.com/title/tt31378509/"
   }
