@@ -1,4 +1,4 @@
-// Auto-generated - do not edit - 346 episodes - updated 2026-12-27
+// Auto-generated - do not edit - 346 episodes - updated 2026-12-28
 import { EpisodeMetadata } from '@/types/episode-metadata';
 export const episodeMetadata: EpisodeMetadata[] = [
   {
