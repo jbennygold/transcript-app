@@ -16596,7 +16596,33 @@
     "showLink": "",
     "artworkLink": "https://i.scdn.co/image/ab6765630000ba8a0fa0b0666a613cee3e82710d",
     "letterboxdLink": "https://letterboxd.com/film/dune-part-three/",
-    "imdbLink": "https://www.imdb.com/title/tt31378509/"
+    "imdbLink": "https://www.imdb.com/title/tt31378509/",
+    "tmdbId": 1170608,
+    "tmdbPosterPath": "/d43fvHQsIMa4kpyhKXw0haEJIvI.jpg",
+    "genres": [
+      "Science Fiction",
+      "Drama",
+      "Action"
+    ],
+    "directors": [
+      "Denis Villeneuve"
+    ],
+    "cinematographers": [
+      "Linus Sandgren"
+    ],
+    "cast": [
+      "Timothée Chalamet",
+      "Zendaya",
+      "Jason Momoa",
+      "Florence Pugh",
+      "Anya Taylor-Joy",
+      "Robert Pattinson",
+      "Dave Whitehead",
+      "Ida Brooke"
+    ],
+    "composers": [
+      "Hans Zimmer"
+    ]
   },
   {
     "pod": "EH",
